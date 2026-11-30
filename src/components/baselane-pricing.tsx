@@ -129,14 +129,16 @@ type Plan = (typeof plans)[number];
 function PlanLink({
   plan,
   compact = false,
+  card = false,
 }: {
   plan: Plan;
   compact?: boolean;
+  card?: boolean;
 }) {
   const enterprise = plan.name === "Enterprise";
   return (
     <TrackedLink
-      data-site-cta="primary"
+      data-site-cta={card && plan !== pro ? "secondary" : "primary"}
       className={compact ? `${styles.button} ${styles.compactButton}` : styles.button}
       destination={
         enterprise ? siteConfig.contactUrl : siteConfig.signupUrl
@@ -148,7 +150,7 @@ function PlanLink({
           : `Get started with ${plan.name}`
       }
     >
-      {enterprise ? "Talk to sales" : "Get started"}
+      {card ? (plan === pricingCatalog.plans.free ? "Start free" : `Choose ${plan.name}`) : enterprise ? "Talk to sales" : "Get started"}
       {!compact && (
         // biome-ignore lint/performance/noImgElement: Exact, local Figma control asset.
         <img
@@ -208,6 +210,25 @@ function previewHighlights(plan: SelfServePlan) {
         items: [`${plan.workspaces} workspaces`, `${plan.rowsPerTable} rows per table`, `${plan.runHistory} run history`],
       };
   }
+}
+
+const planDescriptions = {
+  Basic: "For trying your first workflows.",
+  Pro: "For running workflows every week.",
+  Business: "For teams automating work across the company.",
+};
+
+const integrationIcons = ["slack", "notion", "google-sheets", "google-drive", "gmail"];
+
+function planFeatures(plan: SelfServePlan) {
+  const credits = `${plan.monthlyCredits} monthly credits`;
+  if (plan.name === "Basic") {
+    return [credits, `${plan.workspaces} workspace`, `${plan.deployedWorkflows} deployed workflows`, `${plan.tables} tables`];
+  }
+  const capacity = [`${plan.tables} tables`, `${plan.rowsPerTable} rows per table`, `${plan.runHistory} of run history`];
+  return plan.name === "Pro"
+    ? [credits, `${plan.workspaces} workspaces`, `${plan.deployedWorkflows} deployed workflows`, ...capacity, "Premium workflow nodes"]
+    : [credits, `${plan.workspaces} workspaces`, ...capacity, "Exclusive AI models"];
 }
 
 function PreviewPlanCard({ plan, annual }: { plan: SelfServePlan; annual: boolean }) {
@@ -280,9 +301,6 @@ export function BaselanePricing({ preview = false, offer }: {
     const rates = plan === pro ? proRates : plan;
     return money(annual ? rates.commitmentMonthlyPrice : rates.monthlyPrice);
   };
-  const referencePrice = (plan: Plan) => money(
-    promotion && plan === pro && annual ? pro.commitmentMonthlyPrice : plan.monthlyPrice,
-  );
   function billingNote(plan: Plan) {
     if (plan.name === "Basic") return "No payment required";
     if (plan.name === "Enterprise") return "Custom agreement";
@@ -293,18 +311,15 @@ export function BaselanePricing({ preview = false, offer }: {
   }
   return (
     <InnerPageShell>
-      <div className={styles.page}>
+      <div className={preview ? styles.page : `${styles.page} ${styles.livePricing}`}>
         <section className={preview ? `${styles.hero} ${styles.previewHero}` : styles.hero} aria-labelledby="pricing-title">
           <SectionHeading
             id="pricing-title"
             as="h1"
             size="hero"
-            title={preview ? "Plans for your AI team" : "Pick a plan."}
-            emphasis={preview ? undefined : "Your AI team is waiting."}
+            title={preview ? "Plans for your AI team" : "A plan for the way your team works."}
             subtitle={preview ? "Start with a single workflow. Add capacity as more of your team’s work runs in Innflow." : (
-              <>
-                Agents, workflows and knowledge. <strong>One workspace.</strong>
-              </>
+              "Start with one workflow. Add credits and workspaces as your team grows."
             )}
           >
             <fieldset
@@ -349,7 +364,7 @@ export function BaselanePricing({ preview = false, offer }: {
             </p>
           </SectionHeading>
           <nav className={styles.planNav} aria-label="Jump to a plan">
-            {plans.map((plan) => (
+            {(preview ? plans : selfServePlans).map((plan) => (
               <a key={plan.name} href={`#plan-${plan.name.toLowerCase()}`}>
                 {plan.name}
               </a>
@@ -358,162 +373,39 @@ export function BaselanePricing({ preview = false, offer }: {
           <div className={preview ? styles.previewGrid : styles.planGrid}>
             {preview ? selfServePlans.map((plan) => (
               <PreviewPlanCard key={plan.name} plan={plan} annual={annual} />
-            )) : plans.map((plan, index) => (
-              <article
-                id={`plan-${plan.name.toLowerCase()}`}
-                className={`${styles.plan} ${index === 1 ? styles.featured : ""}`}
-                key={plan.name}
-                aria-label={`${plan.name} plan`}
-              >
-                {index === 1 && (
-                  <div className={styles.popular}>POPULAR PLAN</div>
-                )}
-                <div className={styles.planTop}>
-                  <div>
-                    <div className={styles.planTitle}>
-                      <h2 data-mixed-heading>
-                        <MixedHeadingText>{plan.name}</MixedHeadingText>
-                      </h2>
-                      {(annual || (promotion && plan === pro)) &&
-                        plan.monthlyPrice !== null &&
-                        plan.monthlyPrice > 0 && (
-                          <span className={styles.discountTag}>
-                            {promotion && plan === pro ? blackFridayDiscountPercent : annualSavingsPercent(
-                              plan.monthlyPrice,
-                              plan.commitmentMonthlyPrice ?? 0,
-                            )}
-                            % OFF
-                          </span>
-                        )}
-                    </div>
-                    <p className={styles.planDescription}>
-                      {
-                        [
-                          "Explore your AI workspace and build your first workflows.",
-                          "Bring more capacity to your agents, knowledge and workflows.",
-                          "Scale team automation with higher credit and data limits.",
-                          "Shape your workspace and commercial terms around your team.",
-                        ][index]
-                      }
-                    </p>
-                  </div>
-                  <div>
-                    <div
-                      className={styles.price}
-                      data-custom={index === 3}
-                      data-business={index === 2}
-                      aria-live="polite"
-                      aria-atomic="true"
-                    >
-                      <strong>
-                        {value(plan).split(".")[0]}
-                        {value(plan).includes(".") && (
-                          <span className={styles.cents}>
-                            .{value(plan).split(".")[1]}
-                          </span>
-                        )}
-                      </strong>
-                      {index > 0 && index < 3 && (
-                        <span className={styles.priceAside}>
-                          {(annual || (promotion && plan === pro)) && (
-                            <>
-                              <span className={styles.srOnly}>
-                                {promotion && plan === pro ? "Standard rate after the offer" : "Regular monthly price"}{" "}
-                              </span>
-                              <del>
-                                {referencePrice(plan).split(".")[0]}
-                                <span className={styles.oldCents}>
-                                  .{referencePrice(plan).split(".")[1]}
-                                </span>
-                                <svg
-                                  className={styles.priceStrike}
-                                  viewBox="0 0 100 28"
-                                  preserveAspectRatio="none"
-                                  aria-hidden="true"
-                                  focusable="false"
-                                >
-                                  <path d="M1 26 L99 4" />
-                                </svg>
-                              </del>
-                            </>
-                          )}
-                          <span>/month</span>
-                        </span>
-                      )}
-                    </div>
-                    <p className={styles.planNote}>
-                      {billingNote(plan)}
-                    </p>
-                    {promotion && plan === pro && (
-                      <p className={styles.planNote}>
-                        Use code <strong>{promotion.promoCode}</strong>. After the offer, {annual ? `${money(pro.commitmentValue)}/year` : `${money(pro.monthlyPrice)}/month`}.
-                      </p>
-                    )}
-                    <PlanLink plan={plan} />
-                  </div>
+            )) : selfServePlans.map((plan) => (
+              <article id={`plan-${plan.name.toLowerCase()}`} className={styles.liveCard} data-plan={plan.name} key={plan.name} aria-label={`${plan.name} plan`}>
+                <div className={styles.previewTitle}>
+                  <h2>{plan.name}</h2>
+                  {plan === pro && <span>Recommended</span>}
                 </div>
-                <div className={styles.planFeatures}>
-                  <p className={styles.includes}>
-                    {
-                      [
-                        "Includes:",
-                        "More capacity, plus premium nodes:",
-                        "More room for your team:",
-                        "A plan built around your team:",
-                      ][index]
-                    }
+                <p className={styles.cardAudience}>{planDescriptions[plan.name]}</p>
+                <div className={styles.cardPrice} aria-live="polite" aria-atomic="true">
+                  <strong>{value(plan)}</strong>
+                  {plan.monthlyPrice > 0 && <span>/ month</span>}
+                </div>
+                <p className={styles.paymentTerm}>{billingNote(plan)}</p>
+                {promotion && plan === pro && (
+                  <p className={styles.offerNote}>
+                    {blackFridayDiscountPercent}% off with <strong>{promotion.promoCode}</strong>. After the offer, {annual ? `${money(pro.commitmentValue)}/year` : `${money(pro.monthlyPrice)}/month`}.
                   </p>
-                  {groups.map((group, groupIndex) => (
-                    <div className={styles.featureSection} key={group.title}>
-                      <h3 data-mixed-heading>
-                        <span
-                          className={styles.featureIcon}
-                          data-category={groupIndex}
-                          aria-hidden="true"
-                        >
-                          <group.icon size={16} />
-                        </span>
-                        <MixedHeadingText>
-                          {
-                            [
-                              "Workflows",
-                              "Data & history",
-                              "AI & capabilities",
-                            ][groupIndex]
-                          }
-                        </MixedHeadingText>
-                      </h3>
-                      <ul>
-                        {group.rows.map(([label, key]) => (
-                          <li key={key} data-unavailable={plan[key] === "No"}>
-                            {plan[key] === "Yes" || plan[key] === "No" ? (
-                              label
-                            ) : (
-                              <>
-                                <strong>{plan[key]}</strong>{" "}
-                                {key === "workspaces" && plan[key] === "1"
-                                  ? "workspace"
-                                  : label.toLowerCase()}
-                              </>
-                            )}
-                            {plan[key] === "No" && (
-                              <span className={styles.srOnly}>
-                                {" "}
-                                (not included)
-                              </span>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
+                )}
+                <PlanLink plan={plan} compact card />
+                <h3 className={styles.cardIncludes}>{plan.name === "Basic" ? "What’s included" : `Everything in ${plan === pro ? "Basic" : "Pro"}, plus`}</h3>
+                <ul className={styles.highlights}>
+                  {planFeatures(plan).map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                {plan.monthlyPrice > 0 && (
+                  <div className={styles.appRow}>
+                    Access to over 1,400 apps
+                    <div aria-label="Slack, Notion, Google Sheets, Google Drive, and Gmail" role="img">
+                      {integrationIcons.map((icon) => (
+                        // biome-ignore lint/performance/noImgElement: Small local SVG brand marks.
+                        <img key={icon} src={`/integrations/${icon}.svg`} alt="" width={20} height={20} />
+                      ))}
                     </div>
-                  ))}
-                  {index === 3 && (
-                    <p className={styles.enterpriseNote}>
-                      Talk with us about security, deployment, onboarding, and
-                      service levels.
-                    </p>
-                  )}
-                </div>
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -528,12 +420,6 @@ export function BaselanePricing({ preview = false, offer }: {
               </TrackedLink>
             </div>
           )}
-          {!preview && <p className={styles.capacityNote}>
-            AI and workflow activity consume credits. Credits are not a fixed
-            message count.
-            <br />
-            {enterpriseNote}
-          </p>}
           <a className={styles.compareLink} href="#compare-features">
             Compare all features <MageArrowDown size={18} />
           </a>
@@ -544,7 +430,7 @@ export function BaselanePricing({ preview = false, offer }: {
           aria-labelledby="comparison-title"
         >
           <h2 id="comparison-title" data-mixed-heading>
-            <MixedHeadingText>Compare features</MixedHeadingText>
+            {preview ? <MixedHeadingText>Compare features</MixedHeadingText> : "Compare plans"}
           </h2>
           <div className={styles.compareControls}>
             <button
@@ -573,7 +459,7 @@ export function BaselanePricing({ preview = false, offer }: {
               <div className={styles.comparePlans}>
                 <span className={styles.comparePlanLabel}>Find your fit</span>
                 {plans.map((plan) => (
-                  <div key={plan.name}>
+                  <div key={plan.name} id={!preview && plan.name === "Enterprise" ? "plan-enterprise" : undefined}>
                     <h3 data-mixed-heading>
                       <MixedHeadingText>{plan.name}</MixedHeadingText>
                     </h3>

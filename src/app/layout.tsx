@@ -64,13 +64,13 @@ export const metadata: Metadata = {
         type: "image/x-icon",
       },
       {
-        url: "/favicon-light.svg?v=20261127c",
+        url: "/favicon-dark.svg?v=20261129",
         type: "image/svg+xml",
         sizes: "any",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/favicon-dark.svg?v=20261127c",
+        url: "/favicon-light.svg?v=20261129",
         type: "image/svg+xml",
         sizes: "any",
         media: "(prefers-color-scheme: dark)",

@@ -140,7 +140,7 @@ export function ScrollShowcase() {
 
   return (
     <div className={styles.page}>
-      <header className={styles.intro} data-home-intro>
+      <header className={styles.intro}>
         <p className={styles.heroTagline}>
           <span className={`${styles.tagBadge} ${badgeStyles.lime}`}>New</span>
           <span className={styles.tagDetail}>Cloud computers for your agents</span>
@@ -218,7 +218,7 @@ export function ScrollShowcase() {
           >
             <div className={styles.gradient} aria-hidden="true" />
             <div className={styles.showcase}>
-              <div className={styles.tabs} data-home-reveal role="tablist" aria-label="Features">
+              <div className={styles.tabs} role="tablist" aria-label="Features">
                 {states.map((state, index) => (
                   <button
                     key={state.id}
@@ -256,7 +256,7 @@ export function ScrollShowcase() {
                   </button>
                 ))}
               </div>
-              <div className={styles.card} data-home-reveal>
+              <div className={styles.card}>
                 {states.map((state, index) => (
                   <section
                     key={state.id}

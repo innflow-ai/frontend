@@ -15,7 +15,6 @@ import { SectionHeading } from "@/components/section-heading";
 import { coverImageUrl, formatPostDate, getLatestBlogPosts } from "@/lib/sanity";
 import { ShowcaseTheme } from "@/components/showcase-theme";
 import { getPageTestimonials } from "@/lib/testimonials";
-import { HomepageEntrances } from "./homepage-entrances";
 import { TrustedByMarquee } from "./trusted-by-marquee";
 import typography from "./homepage-typography.module.css";
 
@@ -50,7 +49,6 @@ export async function ShowcaseHomepage({
   ]);
   return (
     <main id="main-content" className={`${styles.page} ${typography.headings}`}>
-      <HomepageEntrances />
       <ScrollShowcase />
       <TrustedByMarquee />
       <ShowcaseTheme>
@@ -66,13 +64,13 @@ export async function ShowcaseHomepage({
         )}
         <HomepageCollaboration />
         {faq.items.length > 0 && (
-          <section className={styles.homeFaq} aria-labelledby="home-faq-title" data-home-reveal>
+          <section className={styles.homeFaq} aria-labelledby="home-faq-title">
             <SectionHeading id="home-faq-title" title={faq.heading || "Frequently asked questions"} />
             <FaqList items={faq.items} />
           </section>
         )}
         {posts.length > 0 && (
-          <div className={styles.recentPosts} data-home-reveal>
+          <div className={styles.recentPosts}>
             <SectionHeading title="Recent blog posts" align="start" />
             <BlogCarousel posts={posts.map((post) => ({
               slug: post.slug,

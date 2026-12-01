@@ -27,6 +27,18 @@
   padding: 65px 24px 32px;
   text-align: center;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: introFade 240ms ease-out;
+  }
+  .intro:focus-within {
+    animation-duration: 0s;
+  }
+}
+@keyframes introFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .outro > p {
   font-size: 11px;
   letter-spacing: 0.16em;

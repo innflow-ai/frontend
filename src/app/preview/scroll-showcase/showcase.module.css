@@ -162,7 +162,7 @@
   place-items: center;
 }
 
-:global(header[data-showcase-hidden="true"]) {
+.page :global(header[data-showcase-hidden="true"]) {
   opacity: 0;
   transform: translateY(calc(-100% - 64px));
   transition-delay: 0s, 0s, 460ms;

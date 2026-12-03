@@ -126,41 +126,44 @@ html {
   scrollbar-color: white black;
 }
 
-/* Pixel sizing in Chromium/Safari; Firefox uses the thin fallback above. */
-@supports selector(::-webkit-scrollbar) {
-  html,
-  * {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
-  }
+/* Use custom scrollbar dimensions only for precision pointers. Touch browsers
+   use native overlay scrollbars so the bar doesn't consume viewport width. */
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    html,
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
 
-  *::-webkit-scrollbar {
-    width: 5px;
-    height: 5px;
-  }
+    *::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
 
-  *::-webkit-scrollbar-track,
-  *::-webkit-scrollbar-corner {
-    background: transparent;
-  }
+    *::-webkit-scrollbar-track,
+    *::-webkit-scrollbar-corner {
+      background: transparent;
+    }
 
-  *::-webkit-scrollbar-thumb {
-    background: var(--page-scrollbar-thumb);
-    border-radius: 999px;
-  }
+    *::-webkit-scrollbar-thumb {
+      background: var(--page-scrollbar-thumb);
+      border-radius: 999px;
+    }
 
-  *::-webkit-scrollbar-thumb:hover {
-    background: var(--page-scrollbar-hover);
-  }
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--page-scrollbar-hover);
+    }
 
-  html::-webkit-scrollbar-track,
-  html::-webkit-scrollbar-corner {
-    background: black;
-  }
+    html::-webkit-scrollbar-track,
+    html::-webkit-scrollbar-corner {
+      background: black;
+    }
 
-  html::-webkit-scrollbar-thumb,
-  html::-webkit-scrollbar-thumb:hover {
-    background: white;
+    html::-webkit-scrollbar-thumb,
+    html::-webkit-scrollbar-thumb:hover {
+      background: white;
+    }
   }
 }
 

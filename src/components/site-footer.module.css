@@ -1,6 +1,7 @@
 .shell {
   --workspace-overlap: clamp(16px, 3vw, 38px);
   isolation: isolate;
+  overflow-x: clip;
   padding-inline: 24px;
   background: var(--marketing-paper);
   color: white;

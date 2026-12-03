@@ -254,6 +254,7 @@
   gap: 4px;
 }
 .promoViewport {
+  position: relative;
   width: 100%;
   min-width: 0;
   container-type: inline-size;

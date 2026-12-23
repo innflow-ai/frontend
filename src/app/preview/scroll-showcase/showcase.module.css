@@ -73,10 +73,10 @@
   flex-wrap: wrap;
   justify-content: center;
 }
-:global(html[data-announcement-campaign="black-friday-2026"][data-website-offer="active"]) p.heroTagline {
+:global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) p.heroTagline {
   display: none;
 }
-:global(html[data-announcement-campaign="black-friday-2026"][data-website-offer="active"]) .holidayTag {
+:global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) .holidayTag {
   display: flex;
 }
 .holidayTag:focus-visible {

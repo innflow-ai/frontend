@@ -115,6 +115,23 @@
   width: 95px;
   height: auto;
 }
+/* Sits on the dot of the "i" in the wordmark while the Christmas sale runs. */
+.santaHat {
+  display: none;
+}
+:global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) .logo {
+  position: relative;
+}
+:global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) .santaHat {
+  display: block;
+  position: absolute;
+  left: 3px;
+  top: -7px;
+  width: 19px;
+  height: 15px;
+  background: url("/brand/announcement/santa-hat.svg") center / contain no-repeat;
+  pointer-events: none;
+}
 .nav {
   display: flex;
   align-items: center;
@@ -864,6 +881,12 @@
   .header .logo img {
     width: 72px;
   }
+  :global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) .santaHat {
+    left: 4px;
+    top: -6px;
+    width: 14px;
+    height: 11px;
+  }
   .headerActions {
     gap: 8px;
   }
@@ -875,6 +898,9 @@
   }
   .header .logo {
     padding-left: 0;
+  }
+  :global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) .santaHat {
+    left: -4px;
   }
   .header .logo img {
     width: 64px;

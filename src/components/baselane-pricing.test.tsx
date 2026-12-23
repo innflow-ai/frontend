@@ -1,7 +1,7 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { act } from "react";
-import { blackFridayCampaign } from "@/config/website-announcement";
+import { christmasCampaign } from "@/config/website-announcement";
 import { afterEach, expect, it, vi } from "vitest";
 import { BaselanePricing } from "./baselane-pricing";
 
@@ -115,25 +115,25 @@ it("shows annual discounts only for paid plans and removes them on monthly billi
   ).not.toBeChecked();
 });
 
-it("shows both Black Friday Pro rates until the campaign expires", async () => {
-  const offer = blackFridayCampaign.offer!;
+it("shows both Christmas Pro rates until the campaign expires", async () => {
+  const offer = christmasCampaign.offer!;
   vi.useFakeTimers();
   try {
     vi.setSystemTime(new Date(Date.parse(offer.targetTime) - 1000));
     render(<BaselanePricing offer={offer} />);
     const card = screen.getByRole("article", { name: "Pro plan" });
     expect(card).toHaveTextContent("$155.88 billed yearly");
-    expect(card).toHaveTextContent("BLACKFRIDAY");
-    expect(card.querySelector("del")).toHaveTextContent("$36.08");
+    expect(card).toHaveTextContent("CHRISTMAS");
+    expect(card).toHaveTextContent("After the offer, $433/year");
     expect(screen.getByText("$12.99/mo.")).toBeInTheDocument();
     expect(screen.getByText(/Pay once upfront/)).toHaveTextContent("$155.88 for Pro");
     act(() => screen.getByRole("radio", { name: "Monthly" }).click());
-    expect(card).toHaveTextContent("64% OFF");
-    expect(card.querySelector("del")).toHaveTextContent("$41.64");
+    expect(card).toHaveTextContent("64% off with CHRISTMAS");
+    expect(card).toHaveTextContent("After the offer, $41.64/month");
     expect(screen.getByText("$14.99/mo.")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1000));
     expect(card).toHaveTextContent("$41.64 billed monthly");
-    expect(card).not.toHaveTextContent("BLACKFRIDAY");
+    expect(card).not.toHaveTextContent("CHRISTMAS");
     expect(screen.getByText("$41.64/mo.")).toBeInTheDocument();
   } finally {
     vi.useRealTimers();

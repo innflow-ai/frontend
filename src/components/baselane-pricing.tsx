@@ -17,7 +17,7 @@ import {
   pricingCatalog,
 } from "@/config/pricing";
 import { siteConfig } from "@/config/site";
-import { blackFridayDiscountPercent, type WebsiteAnnouncement } from "@/config/website-announcement";
+import type { WebsiteAnnouncement } from "@/config/website-announcement";
 import styles from "./baselane-pricing.module.css";
 import { InnerPageShell } from "./inner-page-shell";
 import { SectionHeading } from "./section-heading";
@@ -29,13 +29,15 @@ const money = (value: number | null) =>
     ? "Custom"
     : `$${value.toLocaleString("en-US", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 // Discount the billed amount first, then round its monthly equivalent for display.
-const discounted = (price: number) =>
-  Math.round(price * (100 - blackFridayDiscountPercent)) / 100;
-const discountedYear = discounted(pro.commitmentValue);
-const blackFridayProRates = {
-  monthlyPrice: discounted(pro.monthlyPrice),
-  commitmentValue: discountedYear,
-  commitmentMonthlyPrice: Math.round(discountedYear * 100 / 12) / 100,
+const discountedProRates = (percent: number) => {
+  const discounted = (price: number) =>
+    Math.round(price * (100 - percent)) / 100;
+  const discountedYear = discounted(pro.commitmentValue);
+  return {
+    monthlyPrice: discounted(pro.monthlyPrice),
+    commitmentValue: discountedYear,
+    commitmentMonthlyPrice: Math.round(discountedYear * 100 / 12) / 100,
+  };
 };
 
 const groups = [
@@ -102,7 +104,7 @@ const toolGroups = [
   },
 ] as const;
 const allGroupTitles = [...groups, ...toolGroups].map((group) => group.title);
-const questionsFor = (proRates: typeof blackFridayProRates) => [
+const questionsFor = (proRates: ReturnType<typeof discountedProRates>) => [
   [
     "What are Innflow credits?",
     "AI and workflow activity consume credits. Basic includes 500 credits per month, Pro 10,000 and Business 140,000. Credits are not a fixed number of messages.",
@@ -291,8 +293,8 @@ export function BaselanePricing({ preview = false, offer }: {
       document.removeEventListener("visibilitychange", expire);
     };
   }, [offer]);
-  const promotion = offer && offer.targetTime !== expiredAt ? offer : undefined;
-  const proRates = promotion ? blackFridayProRates : pro;
+  const promotion = offer?.discountPercent && offer.targetTime !== expiredAt ? offer : undefined;
+  const proRates = promotion?.discountPercent ? discountedProRates(promotion.discountPercent) : pro;
   const questions = questionsFor(proRates);
   const [annual, setAnnual] = useState(true);
   const [expanded, setExpanded] = useState<string[]>(allGroupTitles);
@@ -387,7 +389,7 @@ export function BaselanePricing({ preview = false, offer }: {
                 <p className={styles.paymentTerm}>{billingNote(plan)}</p>
                 {promotion && plan === pro && (
                   <p className={styles.offerNote}>
-                    {blackFridayDiscountPercent}% off with <strong>{promotion.promoCode}</strong>. After the offer, {annual ? `${money(pro.commitmentValue)}/year` : `${money(pro.monthlyPrice)}/month`}.
+                    {promotion.discountPercent}% off with <strong>{promotion.promoCode}</strong>. After the offer, {annual ? `${money(pro.commitmentValue)}/year` : `${money(pro.monthlyPrice)}/month`}.
                   </p>
                 )}
                 <PlanLink plan={plan} compact card />

@@ -21,6 +21,7 @@ import { featureAccents, featureIconSrc } from "@/config/feature-identity";
 const states = [
   {
     demo: "bot",
+    href: "/features/teammates",
     id: "scheduling",
     label: "Bot mode",
     heading: <><strong>AI Agents</strong> are now part of your team.</>,
@@ -29,6 +30,7 @@ const states = [
   },
   {
     demo: "flow",
+    href: "/features/workflows",
     id: "callie",
     label: "Flows",
     heading: "AI Agents that keep work moving.",
@@ -37,6 +39,7 @@ const states = [
   },
   {
     demo: "channels",
+    href: "/features/communications",
     id: "notetaker",
     label: "Channels",
     heading: "A channel for every team.",
@@ -45,6 +48,7 @@ const states = [
   },
   {
     demo: "computer",
+    href: "/features/computer",
     id: "payments",
     label: "Computer",
     heading: "Let your bot handle the clicks.",
@@ -179,7 +183,7 @@ export function ScrollShowcase() {
           <TrackedLink
             data-site-cta="primary"
             className={`${googleButtonStyles.button} ${googleButtonStyles.raisedSignIn}`}
-            destination={siteConfig.loginUrl}
+            destination="#feature-showcase"
             eventLabel="homepage_hero_learn_more"
           >
             <span className={googleButtonStyles.content}>Learn more</span>
@@ -289,7 +293,7 @@ export function ScrollShowcase() {
                       <h2 data-reference-heading>{state.heading}</h2>
                       <p data-home-copy>{state.body}</p>
                       <a
-                        href={siteConfig.loginUrl}
+                        href={state.href}
                         data-site-cta="secondary"
                         data-cta-compact
                         aria-label={`Learn more about ${state.label}`}

@@ -129,7 +129,9 @@ it("shows both Christmas Pro rates until the campaign expires", async () => {
     expect(card).toHaveTextContent("CHRISTMAS");
     expect(card).toHaveTextContent("After the offer, $433/year");
     expect(screen.getByText("$12.99/mo.")).toBeInTheDocument();
-    expect(screen.getByText(/Pay once upfront/)).toHaveTextContent("$155.88 for Pro");
+    expect(screen.getByText(/Pay once upfront/)).toHaveTextContent(
+      "$155.88 for Pro",
+    );
     act(() => screen.getByRole("radio", { name: "Monthly" }).click());
     expect(card).toHaveTextContent("64% off with CHRISTMAS");
     expect(card).toHaveTextContent("After the offer, $41.64/month");

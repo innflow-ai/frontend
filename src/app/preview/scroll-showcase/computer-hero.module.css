@@ -216,7 +216,7 @@
   position: absolute;
   inset: 0;
   background:
-    url("/preview/scroll-showcase/computer-desktop/light.png") center / contain
+    url("/preview/scroll-showcase/computer-desktop/light.webp") center / contain
     no-repeat;
 }
 .cursor {

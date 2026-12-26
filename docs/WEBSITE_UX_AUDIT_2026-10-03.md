@@ -20,7 +20,7 @@ Effort estimates include focused implementation and verification, but exclude co
 
 ### F01 · High · Primary button text disappears on `/landlord-banking`
 
-**Verified defect.** The hero's “Explore innflow” link renders text and background as `rgb(1, 34, 50)`. The later “See what's possible” link has the same computed colors. A real button is present, but it looks empty. [Mobile evidence](../output/playwright/website-ux-audit-2026-10-03/banking-recheck-mobile.jpg).
+**Verified defect.** The hero's “Explore innflow” link renders text and background as `rgb(1, 34, 50)`. The later “See what's possible” link has the same computed colors. A real button is present, but it looks empty. [Mobile evidence](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/playwright/website-ux-audit-2026-10-03/banking-recheck-mobile.jpg).
 
 **Change:** Make the banking button foreground explicit at sufficient specificity. Inspect the interaction between `.page a { color: inherit; }` in `site-shell.module.css` and `.button { color: #fff; }` in `baselane-banking.module.css`; avoid changing every link globally. **Benefit:** Visitors can see and understand the primary action. **Acceptance:** Both labels and arrows remain readable in default, hover, and keyboard-focus states at 320, 390, and 1440 pixels. Check other consumers of the shared shell. **Effort:** 1–2 hours.
 
@@ -32,11 +32,11 @@ Effort estimates include focused implementation and verification, but exclude co
 - `/blog/shopify-automation-with-innflowai-six-workflows`
 - `/blog/unlock-ai-orchestration-automate-90-of-manual-work` (two links)
 
-**Change:** Correct those CMS destinations to the configured application signup URL. Consider a marketing `/signup` redirect as compatibility protection for already-shared URLs. **Benefit:** Readers can continue from the article to signup. **Acceptance:** No published article links to the broken destination; the compatibility redirect, if implemented, uses the configured application origin and preserves attribution. Verify navigation without creating an account. **Effort:** 1–2 hours. [Exact link evidence](../output/website-ux-audit-2026-10-03/signup-link-sources.json).
+**Change:** Correct those CMS destinations to the configured application signup URL. Consider a marketing `/signup` redirect as compatibility protection for already-shared URLs. **Benefit:** Readers can continue from the article to signup. **Acceptance:** No published article links to the broken destination; the compatibility redirect, if implemented, uses the configured application origin and preserves attribution. Verify navigation without creating an account. **Effort:** 1–2 hours. [Exact link evidence](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/signup-link-sources.json).
 
 ### F03 · High · The blog introduction delays the content
 
-**Measured observation; design recommendation.** At 390 × 844, the first article artwork starts approximately **829 pixels** below the document top after cookie dismissal. Breadcrumb spacing, a three-line heading, description, search, topic row, and section heading consume almost the entire first screen. [Mobile page](../output/playwright/website-ux-audit-2026-10-03/blog-mobile.jpg).
+**Measured observation; design recommendation.** At 390 × 844, the first article artwork starts approximately **829 pixels** below the document top after cookie dismissal. Breadcrumb spacing, a three-line heading, description, search, topic row, and section heading consume almost the entire first screen. [Mobile page](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/playwright/website-ux-audit-2026-10-03/blog-mobile.jpg).
 
 **Change:** Reduce top padding and introduction margins, shorten the headline and supporting copy, and tighten space around search and topic controls. Preserve clear artwork, titles below images, the featured story, and the approved open grid. **Benefit:** Readers encounter an actual story sooner. **Acceptance:** At 390 × 844, aim for first artwork to begin within 560 pixels and its title to be visible by the end of the first screen; retain readable controls, no overlap, and no page overflow at 320 pixels. **Effort:** 3–5 hours. Source: `src/app/blog/page.tsx` and its CSS module.
 
@@ -60,7 +60,7 @@ Effort estimates include focused implementation and verification, but exclude co
 
 ### F07 · Medium · Solutions is a long menu, and icon removal is still local
 
-**Verified current state plus recommendation.** Production still shows the repeated building icons. The existing local change sets `hideIcon: true` and gives icon-free mega-menu links a full-width text column. The menu contains **26 solution links** in four groups; mobile also places a testimonial before later menu items. [Live desktop menu](../output/playwright/website-ux-audit-2026-10-03/solutions-menu-desktop.jpg).
+**Verified current state plus recommendation.** Production still shows the repeated building icons. The existing local change sets `hideIcon: true` and gives icon-free mega-menu links a full-width text column. The menu contains **26 solution links** in four groups; mobile also places a testimonial before later menu items. [Live desktop menu](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/playwright/website-ux-audit-2026-10-03/solutions-menu-desktop.jpg).
 
 **Change:** Verify and release the already-authored icon change through the normal release workflow. As a separate refinement, put “Browse all solutions” at the beginning on mobile and make the four groups collapsible, rather than forcing a scroll through every link. Keep every existing route accessible. **Benefit:** Faster scanning and shorter paths to later navigation choices. **Acceptance:** Desktop and mobile have text-only solution entries; long names fit; all 26 destinations remain reachable; keyboard and touch open/close behavior works. **Effort:** 1–2 hours for validation/release preparation; 1–2 days for group interaction changes.
 
@@ -72,7 +72,7 @@ Effort estimates include focused implementation and verification, but exclude co
 
 ### F09 · Medium · The cookie panel obscures the discovery controls
 
-**Verified visual observation.** Before consent selection, the panel covers much of the lower first screen on mobile and overlaps blog search/topics on desktop. [Mobile](../output/playwright/website-ux-audit-2026-10-03/cookie-mobile.jpg), [desktop](../output/playwright/website-ux-audit-2026-10-03/cookie-desktop.jpg).
+**Verified visual observation.** Before consent selection, the panel covers much of the lower first screen on mobile and overlaps blog search/topics on desktop. [Mobile](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/playwright/website-ux-audit-2026-10-03/cookie-mobile.jpg), [desktop](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/playwright/website-ux-audit-2026-10-03/cookie-desktop.jpg).
 
 **Change:** Use a more compact provider-supported layout and concise approved first-layer copy. Keep Accept, Decline, and Preferences easy to find and retain the current consent behavior. **Benefit:** Visitors can understand both their choices and the page underneath. **Acceptance:** Test first visit, dismissal, and preference reopening at 320, 390, and 1440 pixels; all controls remain visible and keyboard usable. This is a presentation recommendation, not a legal-compliance conclusion. **Effort:** 2–4 hours plus any required copy review.
 
@@ -116,7 +116,7 @@ Effort estimates include focused implementation and verification, but exclude co
 
 ### F16 · Low · Solutions repeats its introduction before the directory
 
-**Verified layout observation; design recommendation.** `/solutions` presents “Your industry. Your way of working,” then another substantial introduction, “Different industries. One connected flow,” before the first industry card. [Mobile](../output/playwright/website-ux-audit-2026-10-03/solutions-mobile.jpg).
+**Verified layout observation; design recommendation.** `/solutions` presents “Your industry. Your way of working,” then another substantial introduction, “Different industries. One connected flow,” before the first industry card. [Mobile](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/playwright/website-ux-audit-2026-10-03/solutions-mobile.jpg).
 
 **Change:** Keep the hero and shorten the following directory introduction to a compact section label; bring useful choices upward. **Benefit:** Faster discovery without changing the approved visual language. **Acceptance:** At 390 pixels, the first industry choice is visible within the initial viewport, with both industry and team/use-case sections still clearly labeled. **Effort:** 2–4 hours.
 
@@ -155,13 +155,13 @@ Effort estimates include focused implementation and verification, but exclude co
 
 ### Evidence files
 
-- [Prioritized backlog CSV](../output/website-ux-audit-2026-10-03/prioritized-backlog.csv)
-- [Complete route coverage checklist](../output/website-ux-audit-2026-10-03/coverage.csv)
-- [HTTP/HTML crawl results](../output/website-ux-audit-2026-10-03/route-audit.json)
-- [Desktop/mobile DOM measurements](../output/website-ux-audit-2026-10-03/browser-metrics.json)
-- [Route-to-template inventory](../output/website-ux-audit-2026-10-03/static-route-templates.json)
-- [Screenshot index for all 90 rendered routes](../output/website-ux-audit-2026-10-03/visual-evidence.md)
-- [Signup-link source records](../output/website-ux-audit-2026-10-03/signup-link-sources.json)
-- [Recorded interaction checks](../output/website-ux-audit-2026-10-03/interaction-checks.json)
+- [Prioritized backlog CSV](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/prioritized-backlog.csv)
+- [Complete route coverage checklist](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/coverage.csv)
+- [HTTP/HTML crawl results](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/route-audit.json)
+- [Desktop/mobile DOM measurements](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/browser-metrics.json)
+- [Route-to-template inventory](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/static-route-templates.json)
+- [Screenshot index for all 90 rendered routes](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/visual-evidence.md)
+- [Signup-link source records](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/signup-link-sources.json)
+- [Recorded interaction checks](https://github.com/innflow-ai/frontend/blob/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/output/website-ux-audit-2026-10-03/interaction-checks.json)
 
 No application code or CMS records were changed by this audit. The recommended fixes still need implementation and release verification.

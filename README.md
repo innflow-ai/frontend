@@ -64,4 +64,6 @@ No deployment was performed. When explicitly authorized:
 
 ## Source provenance
 
-Approved logo and product media were copied into `public/` from read-only sources listed in `docs/DISCOVERY.md`. Third-party reference screenshots remain untouched in `output/playwright/` and are not shipped as site assets.
+Approved logo and product media were copied into `public/` from read-only sources listed in `docs/DISCOVERY.md`. Third-party reference screenshots are not shipped as site assets.
+
+`output/` and `outputs/` are local working folders and are not tracked. Older docs mention files there; every file tracked up to December 26, 2026 is still in the git history, for example `git show 0bb6262:output/playwright/axe-home.json`.

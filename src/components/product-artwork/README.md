@@ -1,7 +1,7 @@
 # Product artwork
 
 113 static illustration compositions cover the Create and Rework entries in
-`outputs/product-asset-inventory-2026-09-27/product-assets.csv`. The shared
+`scripts/data/product-assets.csv`. The shared
 Calendly product renderer places them across 16 Product navigation pages.
 The eight Reuse assets retain their existing SVG backgrounds and workspace scenes.
 

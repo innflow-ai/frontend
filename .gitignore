@@ -8,3 +8,10 @@ coverage
 .DS_Store
 .playwright-cli
 .vercel
+
+# Local QA captures, audits and design exports. Keep originals in Dropbox, not git.
+/output/
+/outputs/
+/.playwright-mcp/
+/.launch-audit/
+/.codex-*

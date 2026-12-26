@@ -8,5 +8,6 @@
 .launch-audit/
 .codex*
 output/
+outputs/
 *.log
 *.tsbuildinfo

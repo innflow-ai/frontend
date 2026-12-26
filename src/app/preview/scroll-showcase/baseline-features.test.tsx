@@ -162,15 +162,31 @@ describe("numbered homepage storyboards", () => {
         expect(item.src).toBeUndefined();
         continue;
       }
-      expect(existsSync(`public${item.poster}`)).toBe(true);
       if (item.number === 3) {
         expect(item.title).toBe("Give your team a task to finish.");
+        expect(item.status).toBe("native");
+        expect(item.scene).toBe("agent-activity");
         expect(item.presentation).toBe("unframed");
         expect(item.duration).toBe(11.2);
-        expect(item.src).toMatch(/\.mp4$/);
-        expect(existsSync(`public${item.src}`)).toBe(true);
+        expect(item.src).toBeUndefined();
         continue;
       }
+      if (item.section === "Computer") {
+        expect(item.status).toBe("native");
+        expect(item.scene).toBe(
+          ["browser-task", "record", "form-review", "session-log"][item.number - 15],
+        );
+        expect(item.src).toBeUndefined();
+        continue;
+      }
+      if (item.number === 2) {
+        expect(item.status).toBe("native");
+        expect(item.scene).toBe("bot-access");
+        expect(item.presentation).toBe("unframed");
+        expect(item.src).toBeUndefined();
+        continue;
+      }
+      expect(existsSync(`public${item.poster}`)).toBe(true);
       expect(item.status).toBe("lottie");
       expect(item.duration).toBe(6);
       const animation = JSON.parse(readFileSync(`public${item.src}`, "utf8"));

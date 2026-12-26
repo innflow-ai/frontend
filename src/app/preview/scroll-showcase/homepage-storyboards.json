@@ -5,12 +5,9 @@
     "body": "Give your bot a brief, a deadline and an example of what a finished report should look like.",
     "section": "Bot mode",
     "heading": "Your team and your AI Agents. One place to get work done.",
-    "poster": "/brand/homepage/agent-activity-three-rows.webp",
-    "src": "/brand/homepage/agent-activity-three-rows.mp4",
+    "status": "native",
+    "scene": "agent-activity",
     "duration": 11.2,
-    "status": "video",
-    "bytes": 2075658,
-    "sha256": "ff8e1ea2c8d5c5f1291089e74bab22ae856e11da8cc3eb591086c3d580a05d95",
     "presentation": "unframed"
   },
   {
@@ -19,12 +16,10 @@
     "body": "Point your bot to the records it needs and specify which tools it can use for this task.",
     "section": "Bot mode",
     "heading": "Your team and your AI Agents. One place to get work done.",
-    "poster": "/brand/homepage/feature-lotties/choose-what-it-can-use.png",
-    "status": "lottie",
-    "src": "/brand/homepage/feature-lotties/choose-what-it-can-use.json",
+    "status": "native",
+    "scene": "bot-access",
     "duration": 6,
-    "bytes": 58068,
-    "sha256": "aca43d2c63fdda0289e2b4beb01be430e550dedf8219663e53c70f83a3e8fcf9"
+    "presentation": "unframed"
   },
   {
     "number": 1,
@@ -176,12 +171,9 @@
     "body": "Walk through a weekly report so your agent can see which dashboard, filters and export you use.",
     "section": "Computer",
     "heading": "Put your agent to work in the browser.",
-    "poster": "/brand/homepage/feature-lotties/show-it-a-browser-task.png",
-    "src": "/brand/homepage/feature-lotties/show-it-a-browser-task.json",
-    "duration": 6,
-    "status": "lottie",
-    "bytes": 52202,
-    "sha256": "ed0cda5a0559794fe9d09bf4772cc273f5f8d6375d33e344c3e9f27167ce43cd"
+    "status": "native",
+    "scene": "browser-task",
+    "duration": 10
   },
   {
     "number": 16,
@@ -189,12 +181,9 @@
     "body": "Name the site and the ticket or order to look up. Ask for the details you need from that page.",
     "section": "Computer",
     "heading": "Put your agent to work in the browser.",
-    "poster": "/brand/homepage/feature-lotties/send-it-to-the-right-record.png",
-    "src": "/brand/homepage/feature-lotties/send-it-to-the-right-record.json",
-    "duration": 6,
-    "status": "lottie",
-    "bytes": 49194,
-    "sha256": "7b22526c5345b76a1fbbf9a088ebd22a899292ea792feccfa9b8d4bbcaa1ba55"
+    "status": "native",
+    "scene": "record",
+    "duration": 8
   },
   {
     "number": 17,
@@ -202,12 +191,9 @@
     "body": "Give your agent the values to enter and a stopping point before it submits the form.",
     "section": "Computer",
     "heading": "Put your agent to work in the browser.",
-    "poster": "/brand/homepage/feature-lotties/prepare-a-form-for-review.png",
-    "src": "/brand/homepage/feature-lotties/prepare-a-form-for-review.json",
-    "duration": 6,
-    "status": "lottie",
-    "bytes": 48071,
-    "sha256": "6f0fd97dc39cb997ace5c89627d4abe1f883a74e913c06c8237918870570500d"
+    "status": "native",
+    "scene": "form-review",
+    "duration": 9
   },
   {
     "number": 18,
@@ -215,11 +201,8 @@
     "body": "Review the exported report or the prepared fields. Resolve any missing information before the next step.",
     "section": "Computer",
     "heading": "Put your agent to work in the browser.",
-    "poster": "/brand/homepage/feature-lotties/check-what-came-back.png",
-    "src": "/brand/homepage/feature-lotties/check-what-came-back.json",
-    "duration": 6,
-    "status": "lottie",
-    "bytes": 56626,
-    "sha256": "654ffcdc1fe4abf2e79a716f011b5fea8e1bd73751b2f15e0f7b3ce03b6e9f2a"
+    "status": "native",
+    "scene": "session-log",
+    "duration": 10
   }
 ]

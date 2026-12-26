@@ -1,9 +1,12 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { act } from "react";
-import { blackFridayCampaign } from "@/config/website-announcement";
 import { afterEach, expect, it, vi } from "vitest";
+import { blackFridayCampaign } from "@/config/website-announcement";
 import { BaselanePricing } from "./baselane-pricing";
+
+// The animated agent icons are decorative and covered by their own test.
+vi.mock("./pricing-agent-icons", () => ({ PricingAgentIcons: () => null }));
 
 afterEach(cleanup);
 
@@ -126,7 +129,9 @@ it("shows both Black Friday Pro rates until the campaign expires", async () => {
     expect(card).toHaveTextContent("BLACKFRIDAY");
     expect(card.querySelector("del")).toHaveTextContent("$36.08");
     expect(screen.getByText("$12.99/mo.")).toBeInTheDocument();
-    expect(screen.getByText(/Pay once upfront/)).toHaveTextContent("$155.88 for Pro");
+    expect(screen.getByText(/Pay once upfront/)).toHaveTextContent(
+      "$155.88 for Pro",
+    );
     act(() => screen.getByRole("radio", { name: "Monthly" }).click());
     expect(card).toHaveTextContent("64% OFF");
     expect(card.querySelector("del")).toHaveTextContent("$41.64");

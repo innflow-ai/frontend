@@ -68,21 +68,6 @@
   border: 1px solid #dedede;
   background: white;
 }
-.holidayTag {
-  display: none;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-:global(html[data-announcement-campaign="black-friday-2026"][data-website-offer="active"]) p.heroTagline {
-  display: none;
-}
-:global(html[data-announcement-campaign="black-friday-2026"][data-website-offer="active"]) .holidayTag {
-  display: flex;
-}
-.holidayTag:focus-visible {
-  outline: 2px solid #006bff;
-  outline-offset: 3px;
-}
 .intro h1 {
   font-weight: 500;
   font-size: clamp(40px, 5.75vw, 84px);

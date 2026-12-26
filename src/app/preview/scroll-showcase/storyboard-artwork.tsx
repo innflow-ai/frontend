@@ -4,6 +4,9 @@ import { useInView, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { AgentActivityScene } from "./agent-activity-scene";
+import { BotAccessScene } from "./bot-access-scene";
+import { ComputerScene, isComputerScene } from "./computer-scenes";
 import { FlowScene } from "./flow-scene";
 import { LottieArtwork } from "./lottie-artwork";
 import styles from "./storyboard-artwork.module.css";
@@ -50,6 +53,49 @@ export function StoryboardArtwork({ storyboard }: { storyboard: Storyboard }) {
     document.addEventListener("visibilitychange", sync);
     return () => document.removeEventListener("visibilitychange", sync);
   }, []);
+
+  if (storyboard.scene === "agent-activity") {
+    return (
+      <div
+        ref={container}
+        className={styles.artwork}
+        data-storyboard={storyboard.number}
+        data-storyboard-source="native"
+      >
+        <AgentActivityScene playing={playing} reducedMotion={reducedMotion === true} />
+      </div>
+    );
+  }
+
+  if (storyboard.scene && isComputerScene(storyboard.scene)) {
+    return (
+      <div
+        ref={container}
+        className={styles.artwork}
+        data-storyboard={storyboard.number}
+        data-storyboard-source="native"
+      >
+        <ComputerScene
+          scene={storyboard.scene}
+          playing={playing}
+          reducedMotion={reducedMotion === true}
+        />
+      </div>
+    );
+  }
+
+  if (storyboard.scene === "bot-access") {
+    return (
+      <div
+        ref={container}
+        className={styles.artwork}
+        data-storyboard={storyboard.number}
+        data-storyboard-source="native"
+      >
+        <BotAccessScene playing={playing} reducedMotion={reducedMotion === true} />
+      </div>
+    );
+  }
 
   if (storyboard.scene) {
     return (

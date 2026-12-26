@@ -87,7 +87,7 @@ it.each([false, true])(
     if (reduced) expect(pan()).toBe(0);
   },
 );
-it("links every hero Learn more button to the login page", () => {
+it("links each Learn more button to the content it describes", () => {
   vi.stubGlobal("matchMedia", () => ({
     matches: true,
     addEventListener: vi.fn(),
@@ -121,7 +121,7 @@ it("links every hero Learn more button to the login page", () => {
   ).toHaveAttribute("href", siteConfig.signupUrl);
   expect(screen.getByRole("link", { name: "Learn more" })).toHaveAttribute(
     "href",
-    siteConfig.loginUrl,
+    "#feature-showcase",
   );
   expect(screen.queryByRole("dialog", { hidden: true })).toBeNull();
   expect(
@@ -133,12 +133,12 @@ it("links every hero Learn more button to the login page", () => {
   expect(screen.queryByText("Scroll to explore ↓")).not.toBeInTheDocument();
   expect(screen.queryByText(/01 \/ 04/)).not.toBeInTheDocument();
   const tabs = [
-    ["Bot mode", "AI Agents are now part of your team."],
-    ["Flows", "AI Agents that keep work moving."],
-    ["Channels", "A channel for every team."],
-    ["Computer", "Let your bot handle the clicks."],
+    ["Bot mode", "AI Agents are now part of your team.", "/features/teammates"],
+    ["Flows", "AI Agents that keep work moving.", "/features/workflows"],
+    ["Channels", "A channel for every team.", "/features/communications"],
+    ["Computer", "Let your bot handle the clicks.", "/features/computer"],
   ];
-  for (const [label, heading] of tabs) {
+  for (const [label, heading, href] of tabs) {
     fireEvent.click(screen.getByRole("tab", { name: label }));
     const panel = screen.getByRole("tabpanel", { name: label });
     expect(
@@ -149,7 +149,7 @@ it("links every hero Learn more button to the login page", () => {
     ).toBeVisible();
     expect(
       screen.getByRole("link", { name: `Learn more about ${label}` }),
-    ).toHaveAttribute("href", siteConfig.loginUrl);
+    ).toHaveAttribute("href", href);
   }
   fireEvent.click(screen.getByRole("tab", { name: "Bot mode" }));
   const bot = screen.getByRole("tabpanel", { name: "Bot mode" });

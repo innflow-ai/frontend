@@ -1,0 +1,523 @@
+/*
+ * Every length is in Figma pixels times --u, so the 680-unit stage scales with the
+ * artwork slot. Cards are 262 x 164 with a 16-unit gap, matching frame 1047:3349.
+ */
+.stage {
+  --u: calc(100cqi / 680);
+  --text: #1a1a1a;
+  --secondary: #4d4d4d;
+  --border: #0e213e1a;
+  --subtle: #f9f9f9;
+  --mint: #78aea4;
+  --fade: 260ms ease;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sized here, not on .stage: container units resolve against the stage only in its descendants. */
+.rows {
+  font-size: calc(var(--u) * 12);
+  line-height: 1.25;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--u) * 20);
+}
+
+.row {
+  margin-left: calc(var(--u) * var(--offset));
+}
+
+.track {
+  display: flex;
+  gap: calc(var(--u) * 16);
+  width: max-content;
+  animation: drift-left 11.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.row[data-direction="right"] .track {
+  animation-name: drift-right;
+}
+
+.stage[data-playing="true"] .track {
+  animation-play-state: running;
+}
+
+@keyframes drift-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--u) * -834));
+  }
+}
+
+@keyframes drift-right {
+  from {
+    transform: translateX(calc(var(--u) * -834));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.card {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--u) * 262);
+  height: calc(var(--u) * 164);
+  padding: calc(var(--u) * 12);
+  border: max(1px, calc(var(--u) * 1)) solid var(--border);
+  border-radius: calc(var(--u) * 30);
+  background: #fff;
+}
+
+.panel {
+  height: calc(var(--u) * 105);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 18);
+  background: var(--subtle);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+  height: calc(var(--u) * 31);
+  padding: 0 calc(var(--u) * 12);
+  border-bottom: max(1px, calc(var(--u) * 1)) solid var(--border);
+  box-sizing: border-box;
+}
+
+.title {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--secondary);
+  font-size: calc(var(--u) * 11);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.panelBody {
+  position: relative;
+  height: calc(var(--u) * 73);
+}
+
+/* Agent row */
+
+.agent {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 6);
+  margin-top: calc(var(--u) * 11);
+  padding: 0 calc(var(--u) * 4);
+  white-space: nowrap;
+}
+
+.agent img {
+  width: calc(var(--u) * 22);
+  height: calc(var(--u) * 22);
+  border-radius: 50%;
+  flex: none;
+}
+
+.agent strong {
+  font-size: calc(var(--u) * 13);
+  font-weight: 600;
+}
+
+.status {
+  margin-left: auto;
+  color: var(--secondary);
+}
+
+.swap {
+  display: inline-grid;
+  justify-items: end;
+}
+
+.swap > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--fade),
+    transform var(--fade);
+}
+
+.swap > span:last-child,
+.swap[data-done="true"] > span:first-child {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 3));
+}
+
+.swap[data-done="true"] > span:last-child {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lists */
+
+.checklist,
+.rowsList,
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist,
+.rowsList {
+  padding: calc(var(--u) * 10) calc(var(--u) * 12) 0;
+}
+
+.checklist li,
+.rowsList li,
+.tasks li {
+  display: flex;
+  align-items: center;
+  height: calc(var(--u) * 21);
+  white-space: nowrap;
+}
+
+.checklist li {
+  gap: calc(var(--u) * 8);
+}
+
+.rowsList li {
+  justify-content: space-between;
+  gap: calc(var(--u) * 8);
+}
+
+.check {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--u) * 11);
+  height: calc(var(--u) * 11);
+  border: max(1px, calc(var(--u) * 1.25)) solid #0e213e40;
+  border-radius: 50%;
+  transition:
+    background-color var(--fade),
+    border-color var(--fade);
+}
+
+.check::after {
+  content: "";
+  position: absolute;
+  left: 31%;
+  top: 20%;
+  width: 22%;
+  height: 42%;
+  border: solid #fff;
+  border-width: 0 max(1px, calc(var(--u) * 1.4)) max(1px, calc(var(--u) * 1.4))
+    0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.6);
+  transition:
+    opacity var(--fade),
+    transform var(--fade);
+}
+
+.check[data-done="true"] {
+  border-color: var(--mint);
+  background: var(--mint);
+}
+
+.check[data-done="true"]::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--u) * 54);
+  height: calc(var(--u) * 18);
+  padding: 0 calc(var(--u) * 10);
+  box-sizing: border-box;
+  border-radius: calc(var(--u) * 9);
+  font-size: calc(var(--u) * 10);
+  font-weight: 500;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity var(--fade),
+    transform var(--fade);
+}
+
+.tag[data-tone="success"] {
+  background: #dcf1e8;
+  color: #245540;
+}
+
+.tag[data-tone="agent"] {
+  background: #eaf4fe;
+  color: #2673b8;
+}
+
+.tag[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Claude brief */
+
+.brief {
+  display: grid;
+  gap: calc(var(--u) * 5);
+  padding: calc(var(--u) * 10) calc(var(--u) * 12) 0;
+}
+
+.brief span {
+  color: var(--secondary);
+  font-size: calc(var(--u) * 11);
+}
+
+.brief strong {
+  font-size: calc(var(--u) * 14);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 3));
+  transition:
+    opacity var(--fade),
+    transform var(--fade);
+}
+
+.brief strong[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Planner */
+
+.viewport {
+  height: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
+}
+
+.tasks {
+  padding: calc(var(--u) * 6) calc(var(--u) * 12) 0;
+  transform: translateY(calc(var(--u) * var(--scroll)));
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tasks li {
+  gap: calc(var(--u) * 8);
+}
+
+.task {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: calc(var(--u) * 10);
+  height: calc(var(--u) * 10);
+  border: max(1px, calc(var(--u) * 1.25)) solid #0e213e33;
+  border-radius: 50%;
+  transition:
+    background-color var(--fade),
+    border-color var(--fade);
+}
+
+.task[data-state="done"] {
+  border-color: var(--mint);
+  background: var(--mint);
+}
+
+.task[data-state="working"] {
+  border-color: #0e213e26;
+  border-top-color: var(--text);
+  animation: spin 0.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.stage[data-playing="true"] .task[data-state="working"] {
+  animation-play-state: running;
+}
+
+.tasks li:has(> .task[data-state="pending"]) {
+  color: var(--secondary);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Code panels */
+
+.code {
+  position: relative;
+  display: grid;
+  padding: calc(var(--u) * 6) calc(var(--u) * 12) 0;
+  font-family:
+    ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+  font-size: calc(var(--u) * 11);
+  transition: opacity 450ms ease;
+}
+
+.code[data-fading="true"] {
+  opacity: 0;
+}
+
+.code code {
+  font: inherit;
+  position: relative;
+  height: calc(var(--u) * 19);
+  line-height: calc(var(--u) * 19);
+  color: var(--secondary);
+  white-space: pre;
+}
+
+.code code[data-tone="keyword"] {
+  color: #325e9b;
+}
+
+.code code[data-tone="tag"] {
+  color: #386f63;
+}
+
+.highlight {
+  position: absolute;
+  left: calc(var(--u) * 6);
+  right: calc(var(--u) * 6);
+  top: calc(var(--u) * 7);
+  height: calc(var(--u) * 17);
+  border-radius: calc(var(--u) * 4);
+  background: #cfebfa;
+  transform: translateY(calc(var(--u) * 19 * var(--line)));
+  transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.diff {
+  display: inline-flex;
+  gap: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 12);
+}
+
+.diff [data-tone="add"] {
+  color: #19704b;
+}
+
+.diff [data-tone="remove"] {
+  color: #9e3b47;
+}
+
+.typed {
+  clip-path: inset(0 100% 0 0);
+}
+
+.typed[data-typed="true"] {
+  clip-path: inset(0);
+  animation: type 0.85s steps(var(--chars), end);
+}
+
+@keyframes type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.stage[data-reduced="true"] *,
+.stage[data-reduced="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/*
+ * Light-mode explorations of the layered reference style (Figma 1038:11499).
+ * Shared: the inner panel has no bottom edge and fades into the card under a
+ * quieter agent row. Variants differ only in how the surfaces are layered.
+ */
+.stage:not([data-variant="current"]) .card {
+  padding: calc(var(--u) * 20) calc(var(--u) * 20) 0;
+  border-radius: calc(var(--u) * 24);
+}
+
+.stage:not([data-variant="current"]) .panel {
+  height: calc(var(--u) * 112);
+  border-radius: calc(var(--u) * 14) calc(var(--u) * 14) 0 0;
+  mask-image: linear-gradient(to bottom, #000 42%, transparent 90%);
+}
+
+.stage:not([data-variant="current"]) .panelHead {
+  height: calc(var(--u) * 30);
+}
+
+.stage:not([data-variant="current"]) .panelBody {
+  height: calc(var(--u) * 82);
+}
+
+.stage:not([data-variant="current"]) .viewport {
+  mask-image: none;
+}
+
+.stage:not([data-variant="current"]) .agent {
+  position: absolute;
+  right: calc(var(--u) * 16);
+  bottom: calc(var(--u) * 16);
+  left: calc(var(--u) * 16);
+  margin: 0;
+  padding: 0;
+}
+
+.stage:not([data-variant="current"]) .agent img {
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+}
+
+.stage:not([data-variant="current"]) .agent strong {
+  font-size: calc(var(--u) * 12);
+}
+
+.stage:not([data-variant="current"]) .status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Soft: white card, light gray panel. */
+.stage[data-variant="soft"] .panel {
+  background: #f4f4f5;
+}
+
+/* Well: the dark reference inverted. Gray card, raised white panel. */
+.stage[data-variant="well"] .card {
+  border-color: #0e213e0f;
+  background: #f4f4f5;
+}
+
+.stage[data-variant="well"] .panel {
+  box-sizing: border-box;
+  border: max(1px, calc(var(--u) * 1)) solid #0e213e14;
+  border-bottom: 0;
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2) #0e213e0d;
+}
+
+/* Open: no panel fill. Content sits on the card and fades out. */
+.stage[data-variant="open"] .card {
+  padding: calc(var(--u) * 14) calc(var(--u) * 8) 0;
+}
+
+.stage[data-variant="open"] .panel {
+  background: transparent;
+}

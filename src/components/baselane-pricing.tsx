@@ -10,6 +10,7 @@ import {
   StarsA,
 } from "@/components/icons/mage";
 import { MixedHeadingText } from "@/components/mixed-heading-text";
+import { PricingAgentIcons } from "@/components/pricing-agent-icons";
 import { TrackedLink } from "@/components/tracked-link";
 import {
   annualSavingsPercent,
@@ -315,6 +316,7 @@ export function BaselanePricing({ preview = false, offer }: {
     <InnerPageShell>
       <div className={preview ? styles.page : `${styles.page} ${styles.livePricing}`}>
         <section className={preview ? `${styles.hero} ${styles.previewHero}` : styles.hero} aria-labelledby="pricing-title">
+          <PricingAgentIcons />
           <SectionHeading
             id="pricing-title"
             as="h1"

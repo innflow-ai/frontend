@@ -10,6 +10,8 @@ import { MixedHeadingContent } from "@/components/section-heading";
 import { TrackedLink } from "@/components/tracked-link";
 import { siteConfig } from "@/config/site";
 import badgeStyles from "@/components/promo-badge.module.css";
+import { SaleBadge } from "@/components/sale-badge";
+import { christmasCampaign } from "@/config/website-announcement";
 import { HeroDemo } from "./hero-demo";
 import { chapterScrollProgress, showcaseMotion } from "./scroll-showcase-motion";
 import styles from "./showcase.module.css";
@@ -147,6 +149,17 @@ export function ScrollShowcase() {
           <span className={`${styles.tagBadge} ${badgeStyles.lime}`}>New</span>
           <span className={styles.tagDetail}>Cloud computers for your agents</span>
         </p>
+        {christmasCampaign.offer && (
+          <a className={`${styles.heroTagline} ${styles.holidayTag}`} href={christmasCampaign.offer.action.href}>
+            {christmasCampaign.offer.badgeLabel && <SaleBadge label={christmasCampaign.offer.badgeLabel} />}
+            <span className={styles.tagDetail}>
+              {christmasCampaign.offer.qualifier && <><small>{christmasCampaign.offer.qualifier}</small>{" "}</>}
+              {christmasCampaign.offer.message}{" "}
+              <small>{christmasCampaign.offer.planScope} with code</small>{" "}
+              {christmasCampaign.offer.promoCode}
+            </span>
+          </a>
+        )}
         <h1 data-reference-heading data-mixed-heading>
           <MixedHeadingContent
             title="Turn conversations"

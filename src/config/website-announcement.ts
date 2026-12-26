@@ -11,6 +11,8 @@ export type WebsiteAnnouncement = {
     planScope?: string;
     mobileMessage?: string;
     promoCode?: string;
+    /** Percentage taken off the regular Pro price on the pricing page. */
+    discountPercent?: number;
     startsAt?: string;
     targetTime: string;
     displayTimeZone: string;
@@ -23,21 +25,22 @@ export type WebsiteAnnouncement = {
     action?: AnnouncementAction;
   };
 };
-export const blackFridayDiscountPercent = 64;
-export const blackFridayCampaign: WebsiteAnnouncement = {
+const christmasDiscountPercent = 64;
+export const christmasCampaign: WebsiteAnnouncement = {
   enabled: true,
-  id: "black-friday-2026",
+  id: "christmas-2026",
   pinned: true,
   offer: {
-    badgeLabel: "BLACK FRIDAY",
-    qualifier: "Up to",
-    message: `${blackFridayDiscountPercent}% OFF`,
-    planScope: "selected plans",
-    promoCode: "BLACKFRIDAY",
-    startsAt: "2026-11-27T14:30:00-05:00",
-    targetTime: "2026-12-05T14:30:00-05:00",
+    badgeLabel: "CHRISTMAS",
+    message: `${christmasDiscountPercent}% OFF`,
+    discountPercent: christmasDiscountPercent,
+    planScope: "Pro",
+    // The code must exist in Dodo for checkout to apply the discount.
+    promoCode: "CHRISTMAS",
+    startsAt: "2026-12-23T00:00:00-05:00",
+    targetTime: "2026-12-25T23:59:00-05:00",
     displayTimeZone: "America/New_York",
-    action: { label: "View Black Friday pricing", href: "/pricing" },
+    action: { label: "View Christmas pricing", href: "/pricing" },
   },
 };
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");

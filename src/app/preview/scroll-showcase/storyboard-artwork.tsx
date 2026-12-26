@@ -8,6 +8,7 @@ import { AgentActivityScene } from "./agent-activity-scene";
 import { BotAccessScene } from "./bot-access-scene";
 import { ComputerScene, isComputerScene } from "./computer-scenes";
 import { FlowScene } from "./flow-scene";
+import { HomepageSlotAnimation } from "./homepage-slot-animation";
 import { LottieArtwork } from "./lottie-artwork";
 import styles from "./storyboard-artwork.module.css";
 
@@ -41,7 +42,7 @@ export function StoryboardArtwork({ storyboard }: { storyboard: Storyboard }) {
     if (!player) return;
     if (playing) void player.play().catch(() => {});
     else player.pause();
-  }, [playing, entered]);
+  }, [playing]);
 
   useEffect(() => {
     if (inView && reducedMotion === false) setEntered(true);
@@ -97,6 +98,20 @@ export function StoryboardArtwork({ storyboard }: { storyboard: Storyboard }) {
     );
   }
 
+  if (storyboard.number !== 3) {
+    return (
+      <div
+        ref={container}
+        className={styles.artwork}
+        data-storyboard={storyboard.number}
+        data-storyboard-source="homepage-animation"
+        aria-hidden="true"
+      >
+        <HomepageSlotAnimation number={storyboard.number} playing={playing} />
+      </div>
+    );
+  }
+
   if (storyboard.scene) {
     return (
       <div
@@ -135,11 +150,29 @@ export function StoryboardArtwork({ storyboard }: { storyboard: Storyboard }) {
 
   if (storyboard.src?.endsWith(".mp4")) {
     return (
-      <div ref={container} className={styles.artwork} data-storyboard={storyboard.number} aria-hidden="true">
-        <Image src={storyboard.poster} alt="" fill sizes="(max-width: 800px) 100vw, 580px" />
+      <div
+        ref={container}
+        className={styles.artwork}
+        data-storyboard={storyboard.number}
+        aria-hidden="true"
+      >
+        <Image
+          src={storyboard.poster}
+          alt=""
+          fill
+          sizes="(max-width: 800px) 100vw, 580px"
+        />
         {entered && reducedMotion === false && (
-          <video ref={video} className={styles.canvas} src={storyboard.src}
-            poster={storyboard.poster} muted playsInline loop preload="metadata" />
+          <video
+            ref={video}
+            className={styles.canvas}
+            src={storyboard.src}
+            poster={storyboard.poster}
+            muted
+            playsInline
+            loop
+            preload="metadata"
+          />
         )}
       </div>
     );

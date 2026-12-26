@@ -23,8 +23,8 @@ the pricing heading (`src/components/pricing-agent-icons.tsx`).
   and copy from its `build/` folder when an agent changes.
 - `<name>-tile.webp`: the colored tile behind each agent, exported from the
   Agent_icons Figma components without the character.
-- `<name>-still.webp`: the full Figma icon, shown before the Rive file loads
-  and for reduced motion.
+- `<name>-still.webp`: the Rive agent at rest on its tile, shown before the
+  Rive file loads and for reduced motion.
 - `innflow-icon.webp`: the Innflow icon from the pricing Figma proposal.
 
 The public WebGL2 runtime does not draw the agents' feathered layers (soft

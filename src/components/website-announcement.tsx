@@ -154,7 +154,7 @@ export function WebsiteAnnouncementBar({
       className={styles.bar}
       data-pinned={config.pinned || undefined}
       data-promo={offer?.promoCode ? "" : undefined}
-      data-pink-promo={offer?.badgeLabel ? "" : undefined}
+      data-holiday-promo={offer?.badgeLabel ? "" : undefined}
       aria-label="Innflow announcement"
       data-website-announcement-slot=""
       onFocusCapture={() => {

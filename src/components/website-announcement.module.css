@@ -226,26 +226,26 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .bar[data-promo]::before {
-    animation: fridaySweep 6s cubic-bezier(.18,.65,.28,1) infinite;
+    animation: promoSweep 6s cubic-bezier(.18,.65,.28,1) infinite;
   }
 }
-@keyframes fridaySweep {
+@keyframes promoSweep {
   0%, 100% { background-position: -120% bottom, center; opacity: 0; }
   9% { opacity: 1; }
   38%, 42% { background-position: 143% bottom, center; opacity: 1; }
   62%, 88% { background-position: 73% bottom, center; opacity: 1; }
   98% { background-position: 73% bottom, center; opacity: 0; }
 }
-.bar[data-pink-promo] {
-  --announcement-edge: #42102f;
-  background: linear-gradient(90deg, var(--announcement-edge), #821c55 48%, var(--announcement-edge));
+.bar[data-holiday-promo] {
+  --announcement-edge: #4a0a10;
+  background: linear-gradient(90deg, var(--announcement-edge), #9b1720 48%, var(--announcement-edge));
 }
-.bar[data-pink-promo]::before {
+.bar[data-holiday-promo]::before {
   background-image:
-    radial-gradient(ellipse 50% 115% at 50% 120%, #ffadd9, #be417f 22%, transparent 77%),
-    radial-gradient(ellipse 48% 100% at 16% 145%, #a42b6d, transparent);
+    radial-gradient(ellipse 50% 115% at 50% 120%, #8fe0ae, #1f7a4c 22%, transparent 77%),
+    radial-gradient(ellipse 48% 100% at 16% 145%, #1f6b45, transparent);
 }
-.bar[data-pink-promo] a { gap: 8px; }
+.bar[data-holiday-promo] a { gap: 8px; }
 .promotion a > svg { flex-shrink: 0; }
 .promotion, .promotion a, .codeGroup, .codeButton {
   display: inline-flex;
@@ -313,7 +313,7 @@
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
-.bar[data-pink-promo] .countdownValue {
+.bar[data-holiday-promo] .countdownValue {
   color: #634109;
   background: #f6d579 linear-gradient(110deg, #e8bf60 5%, #f6d579 32%, #fff1ba 50%, #f6d579 68%, #e8bf60 95%) center / 200% 100%;
 }
@@ -321,7 +321,7 @@
   font-weight: 400;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .bar[data-pink-promo] .countdownValue {
+  .bar[data-holiday-promo] .countdownValue {
     animation: countdownShine 4s ease-in-out infinite alternate;
   }
 }

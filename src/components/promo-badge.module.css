@@ -1,4 +1,4 @@
-.lime, .blackFriday {
+.lime, .holidaySale {
   flex-shrink: 0;
   border-radius: 999px;
 }
@@ -7,12 +7,12 @@
   background-size: 250% 100%;
   color: #171717;
 }
-.blackFriday {
+.holidaySale {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   background: #fff;
-  color: #ad175e;
+  color: #b3161f;
   padding: 3px 10px;
   font-size: 12px;
   font-weight: 600;

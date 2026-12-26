@@ -287,6 +287,7 @@ export function SiteHeader() {
             height={80}
             preload
           />
+          <span className={styles.santaHat} aria-hidden="true" />
         </a>
         <nav
           id="baselane-preview-nav"

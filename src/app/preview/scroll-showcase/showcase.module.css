@@ -68,6 +68,21 @@
   border: 1px solid #dedede;
   background: white;
 }
+.holidayTag {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+:global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) p.heroTagline {
+  display: none;
+}
+:global(html[data-announcement-campaign="christmas-2026"][data-website-offer="active"]) .holidayTag {
+  display: flex;
+}
+.holidayTag:focus-visible {
+  outline: 2px solid #006bff;
+  outline-offset: 3px;
+}
 .intro h1 {
   font-weight: 500;
   font-size: clamp(40px, 5.75vw, 84px);
@@ -147,7 +162,7 @@
   place-items: center;
 }
 
-:global(header[data-showcase-hidden="true"]) {
+.page :global(header[data-showcase-hidden="true"]) {
   opacity: 0;
   transform: translateY(calc(-100% - 64px));
   transition-delay: 0s, 0s, 460ms;

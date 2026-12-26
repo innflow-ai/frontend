@@ -5,6 +5,9 @@ import { christmasCampaign } from "@/config/website-announcement";
 import { afterEach, expect, it, vi } from "vitest";
 import { BaselanePricing } from "./baselane-pricing";
 
+// The animated agent icons are decorative and covered by their own test.
+vi.mock("./pricing-agent-icons", () => ({ PricingAgentIcons: () => null }));
+
 afterEach(cleanup);
 
 it("keeps comparison disclosure state and keyboard activation synchronized", async () => {

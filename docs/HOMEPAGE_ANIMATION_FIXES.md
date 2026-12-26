@@ -175,7 +175,7 @@ Source file availability and import into animation 03 verified on 2026-10-03.
 
 - Revised runtime files are installed at `public/brand/homepage/01.riv` through `03.riv`.
 - Updated editable `.rev` files and runtime `.riv` files are also in `outputs/riv-animations/Rive animations/Numbered current exports`.
-- Before/after exports, source SVGs, review frames, and loop comparison results are retained in [the revision folder](../outputs/homepage-animation-fixes-2026-10-03/).
+- Before/after exports, source SVGs, review frames, and loop comparison results are retained in [the revision folder](https://github.com/innflow-ai/frontend/tree/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/outputs/homepage-animation-fixes-2026-10-03).
 - All three completed a playback loop, and their opening/closing frame comparisons matched exactly in captured WebGL2 output. The focused homepage animation suite passed: 8 tests.
 - These are local changes, ready for visual review. No deployment is implied.
 
@@ -197,7 +197,7 @@ The user-supplied `/Users/ak/Documents/03_-_put_ai_to_work_your_way.riv` is now 
 
 - Revised `.riv` files and matching WebP fallback artwork are installed in `public/brand/homepage`. Both manifests record current durations, export sizes, and SHA-256 checksums.
 - Editable `.rev` and runtime `.riv` copies are in the numbered export collection and `/Users/ak/Library/CloudStorage/Dropbox/finished_rive_homepage/2026-10-03-remaining-revisions/`. Existing Dropbox originals are retained.
-- Before/after files, readable-state captures, endpoint captures, implementation scripts, and verification metadata are in [the revision folder](../outputs/homepage-animation-fixes-2026-10-03/remaining/).
+- Before/after files, readable-state captures, endpoint captures, implementation scripts, and verification metadata are in [the revision folder](https://github.com/innflow-ai/frontend/tree/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/outputs/homepage-animation-fixes-2026-10-03/remaining).
 - All five revised exports loaded and completed loops in the website's WebGL2 runtime. Readable intermediate states were visually checked.
 - For all five, editor renders of the authored opening and closing poses matched byte-for-byte. These comparisons sampled native keyed properties at the settled endpoints; they are distinct from the separately observed runtime playback checks.
 - The focused baseline-feature and storyboard-artwork suites passed: 2 files, 10 tests. Delivered runtime/source copies were checked against the final exports.

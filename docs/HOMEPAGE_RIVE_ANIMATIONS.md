@@ -112,7 +112,7 @@ The user-supplied `/Users/ak/Documents/03_-_put_ai_to_work_your_way.riv` is now 
 
 New component styling follows Innflow storyboarding and the supplied Calendly design markdown. This supersedes Dub as the default design reference; historical 03 notes above do not prescribe new work. Approved Innflow gradients and artwork remain. Timeline names are preserved for compatibility, so 13 still says “8.2s” and 15 still says “10s” despite their updated durations.
 
-All five exports loaded and completed loops in WebGL2 playback, and intermediate states were visually checked. Separately, editor-rendered native opening and closing poses matched byte-for-byte for all five. Two focused integration suites passed all 10 tests. Source/runtime exports are retained in the numbered collection and the Dropbox `finished_rive_homepage/2026-10-03-remaining-revisions` folder. The [revision artifacts](../outputs/homepage-animation-fixes-2026-10-03/remaining/) include before/after exports, captures, and verification metadata. No deployment is implied.
+All five exports loaded and completed loops in WebGL2 playback, and intermediate states were visually checked. Separately, editor-rendered native opening and closing poses matched byte-for-byte for all five. Two focused integration suites passed all 10 tests. Source/runtime exports are retained in the numbered collection and the Dropbox `finished_rive_homepage/2026-10-03-remaining-revisions` folder. The [revision artifacts](https://github.com/innflow-ai/frontend/tree/0bb6262d5e41511f7a21524d6df5dd67a6297bcd/outputs/homepage-animation-fixes-2026-10-03/remaining) include before/after exports, captures, and verification metadata. No deployment is implied.
 
 ## 06 single-component revision
 

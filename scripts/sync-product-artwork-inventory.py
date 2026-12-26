@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / 'outputs/product-asset-inventory-2026-09-27/product-assets.csv'
+SOURCE = ROOT / 'scripts/data/product-assets.csv'
 rows = list(csv.DictReader(SOURCE.open(encoding='utf-8-sig', newline='')))
 assets = {}
 pages = {}

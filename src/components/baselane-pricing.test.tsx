@@ -52,12 +52,12 @@ it("updates both plan cards and comparison prices from the selected billing term
     screen.getByRole("radio", { name: "Yearly (up to 24% off)" }),
   ).toBeChecked();
   expect(screen.getByRole("article", { name: "Pro plan" })).toHaveTextContent(
-    "$36.08",
+    "$35.99",
   );
   expect(
     screen.getByRole("article", { name: "Business plan" }),
   ).toHaveTextContent("$149.99");
-  expect(screen.getByText("$36.08/mo.")).toBeInTheDocument();
+  expect(screen.getByText("$35.99/mo.")).toBeInTheDocument();
   await user.click(screen.getByRole("radio", { name: "Monthly" }));
   expect(screen.getByRole("article", { name: "Pro plan" })).toHaveTextContent(
     "$41.64",
@@ -74,7 +74,7 @@ it("updates both plan cards and comparison prices from the selected billing term
     screen.getByRole("radio", { name: "Yearly (up to 24% off)" }),
   ).toBeChecked();
   expect(screen.getByRole("article", { name: "Pro plan" })).toHaveTextContent(
-    "$36.08",
+    "$35.99",
   );
   expect(screen.getByRole("article", { name: "Basic plan" })).toHaveTextContent(
     "$0",
@@ -93,7 +93,7 @@ it("shows annual discounts only for paid plans and removes them on monthly billi
   expect(within(business).getByText("24% OFF")).toBeInTheDocument();
   expect(pro.querySelector("del")).toHaveTextContent("$41.64");
   expect(business.querySelector("del")).toHaveTextContent("$197.99");
-  expect(pro).toHaveTextContent("$433 billed yearly");
+  expect(pro).toHaveTextContent("$431.88 billed yearly");
   expect(business).toHaveTextContent("$1,799.88 billed yearly");
   for (const name of ["Basic plan", "Enterprise plan"]) {
     expect(
@@ -127,7 +127,7 @@ it("shows both sale Pro rates until the campaign expires", async () => {
     const card = screen.getByRole("article", { name: "Pro plan" });
     expect(card).toHaveTextContent("$155.88 billed yearly");
     expect(card).toHaveTextContent("NEWYEAR");
-    expect(card).toHaveTextContent("After the offer, $433/year");
+    expect(card).toHaveTextContent("After the offer, $431.88/year");
     expect(screen.getByText("$12.99/mo.")).toBeInTheDocument();
     expect(screen.getByText(/Pay once upfront/)).toHaveTextContent(
       "$155.88 for Pro",

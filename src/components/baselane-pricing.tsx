@@ -25,15 +25,15 @@ import { SectionHeading } from "./section-heading";
 
 const plans = Object.values(pricingCatalog.plans);
 const { pro, business } = pricingCatalog.plans;
-const money = (value: number | null) =>
+export const money = (value: number | null) =>
   value === null
     ? "Custom"
     : `$${value.toLocaleString("en-US", { minimumFractionDigits: value % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 // Discount the billed amount first, then round its monthly equivalent for display.
-const discountedProRates = (percent: number) => {
+export const discountedProRates = (percent: number, yearlyPrice?: number) => {
   const discounted = (price: number) =>
     Math.round(price * (100 - percent)) / 100;
-  const discountedYear = discounted(pro.commitmentValue);
+  const discountedYear = yearlyPrice ?? discounted(pro.commitmentValue);
   return {
     monthlyPrice: discounted(pro.monthlyPrice),
     commitmentValue: discountedYear,
@@ -41,7 +41,7 @@ const discountedProRates = (percent: number) => {
   };
 };
 
-const groups = [
+export const groups = [
   {
     title: "WORKFLOW CAPACITY",
     label: "Workflow capacity",
@@ -73,8 +73,8 @@ const groups = [
     ],
   },
 ] as const;
-const enterpriseNote = "Enterprise limits can be tailored by agreement.";
-const toolGroups = [
+export const enterpriseNote = "Enterprise limits can be tailored by agreement.";
+export const toolGroups = [
   {
     title: "KNOWLEDGE, AGENTS AND CONNECTED WORK",
     label: "Knowledge, agents and connected work",
@@ -105,7 +105,7 @@ const toolGroups = [
   },
 ] as const;
 const allGroupTitles = [...groups, ...toolGroups].map((group) => group.title);
-const questionsFor = (proRates: ReturnType<typeof discountedProRates>) => [
+export const questionsFor = (proRates: ReturnType<typeof discountedProRates>) => [
   [
     "What are Innflow credits?",
     "AI and workflow activity consume credits. Basic includes 500 credits per month, Pro 10,000 and Business 140,000. Credits are not a fixed number of messages.",
@@ -215,7 +215,7 @@ function previewHighlights(plan: SelfServePlan) {
   }
 }
 
-const planDescriptions = {
+export const planDescriptions = {
   Basic: "For trying your first workflows.",
   Pro: "For running workflows every week.",
   Business: "For teams automating work across the company.",
@@ -295,7 +295,7 @@ export function BaselanePricing({ preview = false, offer }: {
     };
   }, [offer]);
   const promotion = offer?.discountPercent && offer.targetTime !== expiredAt ? offer : undefined;
-  const proRates = promotion?.discountPercent ? discountedProRates(promotion.discountPercent) : pro;
+  const proRates = promotion?.discountPercent ? discountedProRates(promotion.discountPercent, promotion.proYearlyPrice) : pro;
   const questions = questionsFor(proRates);
   const [annual, setAnnual] = useState(true);
   const [expanded, setExpanded] = useState<string[]>(allGroupTitles);

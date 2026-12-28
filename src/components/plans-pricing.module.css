@@ -1,0 +1,546 @@
+/* Pricing design: Figma K7G3iFqNng67WsTlx52Ypy / 181:318. */
+.page {
+  --text: rgb(0 0 0 / 85%);
+  --muted: rgb(0 0 0 / 50%);
+  --line: rgb(0 0 0 / 10%);
+  --sans: var(--pricing-sans), Arial, sans-serif;
+  --serif: var(--pricing-serif), Georgia, serif;
+  --mono: var(--pricing-mono), ui-monospace, monospace;
+  --surface: #fbfaf6;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--sans);
+  letter-spacing: 0;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 20px 120px;
+}
+.agents {
+  position: relative;
+  width: min(780px, 100%);
+  aspect-ratio: 780 / 180;
+}
+.agents img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: auto;
+  transform: rotate(var(--r));
+}
+.page .hero h1 {
+  margin-top: 0;
+  color: var(--text);
+  font-family: var(--font-satoshi), Arial, sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.billing {
+  display: flex;
+  margin: 20px 0 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 5%);
+  font-size: 13px;
+  line-height: 18px;
+}
+.billing label {
+  position: relative;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: rgb(0 0 0 / 60%);
+  cursor: pointer;
+}
+.billing input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.billing label:has(:checked) {
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  color: #000;
+}
+.billing label:has(:focus-visible) {
+  outline: 2px solid #327fc4;
+  outline-offset: 2px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 340fr 367fr 340fr;
+  align-items: center;
+  gap: 16px;
+  width: min(1080px, 100%);
+  margin-top: 28px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 36px;
+  background: rgb(255 255 255 / 75%);
+}
+.card[data-plan="Pro"] {
+  min-height: 518px;
+  padding-block: 28px;
+  background: #fff;
+  box-shadow:
+    0 4px 12px rgb(0 0 0 / 4%),
+    0 20px 48px rgb(0 0 0 / 14%);
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 22px;
+}
+.page .cardTitle h2 {
+  color: #000;
+  font-family: var(--sans);
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  line-height: 22px;
+}
+.cardTitle span {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 95%);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.audience,
+.features {
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  line-height: 21px;
+}
+.price {
+  font-family: var(--serif);
+  line-height: 49px;
+}
+.price strong {
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: -0.1px;
+}
+.price span {
+  font-size: 21px;
+}
+.regular {
+  position: relative;
+  margin-left: 12px;
+  color: #c81e1e;
+  text-decoration: none;
+}
+.price .regular {
+  font-size: 31px;
+}
+.regular::after {
+  content: "";
+  position: absolute;
+  inset: 50% -3px auto;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(-12deg);
+}
+.discount {
+  margin: 0 auto 0 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fdecec;
+  color: #b01818;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 14px;
+}
+.price .term,
+.offer {
+  color: rgb(0 0 0 / 60%);
+  font-family: var(--sans);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  line-height: 18px;
+}
+.offer strong {
+  color: #000;
+  font-weight: 500;
+}
+.card[data-plan="Basic"] .price strong {
+  font-style: italic;
+}
+.page .cardButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  border-radius: 16px;
+  background: rgb(0 0 0 / 5%);
+  color: #000;
+  font-family: var(--sans);
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 21px;
+  transition: background 160ms ease;
+}
+.page .cardButton:hover {
+  background: rgb(0 0 0 / 10%);
+}
+.page .cardButton[data-plan="Pro"] {
+  background: #000;
+  color: #fff;
+}
+.page .cardButton[data-plan="Pro"]:hover {
+  background: #2b2b2b;
+}
+.features {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 25px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.features img {
+  flex: none;
+  margin-top: 2px;
+}
+.apps {
+  overflow: hidden;
+  margin-top: -6px;
+}
+.apps img {
+  max-width: none;
+}
+
+.page .note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 36px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 2%),
+    0 12px 32px rgb(0 0 0 / 8%);
+  font-family: var(--serif);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  line-height: 26.6px;
+}
+.note img {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.note em {
+  font-style: italic;
+}
+.page .terms {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+  color: rgb(0 0 0 / 55%);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  line-height: 15px;
+  text-transform: uppercase;
+}
+.terms span + span {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgb(0 0 0 / 45%);
+}
+.page .terms a {
+  color: var(--text);
+  font-family: inherit;
+}
+.page .terms a:hover {
+  text-decoration: underline;
+}
+
+.comparison,
+.faq {
+  width: min(800px, 100%);
+  margin-inline: auto;
+  padding: 80px 20px 0;
+  scroll-margin-top: 80px;
+}
+.page .comparison h2 {
+  width: min-content;
+  color: #000;
+  font-family: var(--font-satoshi), Arial, sans-serif;
+  font-size: 40px;
+  letter-spacing: 0;
+  line-height: 54px;
+}
+.tableScroll {
+  position: relative;
+  margin-top: 36px;
+  overflow-x: auto;
+}
+.tableScroll:focus-visible {
+  outline: 2px solid #327fc4;
+  outline-offset: 4px;
+}
+.tableScroll table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: rgb(0 0 0 / 90%);
+  font-size: 14px;
+  line-height: 17px;
+}
+.tableScroll :is(th, td) {
+  height: 46px;
+  padding: 6px 4px;
+  text-align: center;
+}
+.tableScroll thead :is(th, td) {
+  height: 118px;
+}
+.tableScroll thead td,
+.tableScroll tbody th {
+  width: 252px;
+  padding-left: 0;
+  font-weight: 600;
+  text-align: left;
+}
+.tableScroll tbody tr:not(.groupRow) {
+  border-top: 1px solid var(--line);
+}
+.page .tableScroll .groupRow th {
+  height: 48px;
+  padding: 0 0 8px;
+  color: rgb(0 0 0 / 55%);
+  font-weight: 400;
+  vertical-align: bottom;
+}
+.tableCheck {
+  margin-inline: auto;
+}
+.planName,
+.planPrice {
+  display: block;
+}
+.planName {
+  color: #000;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+}
+.planPrice {
+  margin: 2px 0 12px;
+  color: rgb(0 0 0 / 55%);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.page .tableButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 30px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: background 160ms ease;
+}
+.page .tableButton:hover {
+  background: #2b2b2b;
+}
+.page .tableButton[data-plan="Enterprise"] {
+  background: #f6f5f4;
+  color: #000;
+}
+.page .tableButton[data-plan="Enterprise"]:hover {
+  background: #e9e7e5;
+}
+.footnotes {
+  display: grid;
+  gap: 8px;
+  margin-top: 28px;
+  color: rgb(0 0 0 / 55%);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.faq {
+  padding-block: 120px 160px;
+}
+.page .faq h2 {
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 40px;
+  letter-spacing: -0.05em;
+  line-height: 43.2px;
+  text-align: center;
+}
+.page .faq h3 {
+  margin: 72px 0 12px;
+  color: rgb(0 0 0 / 55%);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+.questions {
+  border-top: 1px solid var(--line);
+}
+.questions details {
+  border-bottom: 1px solid var(--line);
+}
+.questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding-block: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 21.6px;
+  list-style: none;
+  cursor: pointer;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary:focus-visible {
+  outline: 2px solid #327fc4;
+  outline-offset: 2px;
+}
+.questions summary img {
+  flex: none;
+  transition: transform 160ms ease;
+}
+.questions details[open] summary img {
+  transform: rotate(45deg);
+}
+.questions details p {
+  max-width: 660px;
+  padding-bottom: 20px;
+  color: rgb(0 0 0 / 60%);
+  font-size: 15px;
+  line-height: 23px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 32px 16px 72px;
+  }
+  .cards {
+    grid-template-columns: minmax(0, 440px);
+    justify-content: center;
+  }
+  .card[data-plan="Pro"] {
+    min-height: 0;
+    order: -1;
+  }
+  .comparison {
+    padding-top: 40px;
+  }
+}
+@media (max-width: 600px) {
+  .page .hero h1 {
+    margin-top: 12px;
+    font-size: 32px;
+    line-height: 1.15;
+  }
+  .page .note {
+    border-radius: 28px;
+    font-size: 18px;
+    line-height: 23px;
+  }
+  .page .terms {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+  .terms span + span {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .tableScroll table {
+    min-width: 640px;
+  }
+  .tableScroll thead td,
+  .tableScroll tbody tr:not(.groupRow) th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 140px;
+    padding-right: 10px;
+    background: var(--surface);
+  }
+  .tableScroll .groupRow span {
+    position: sticky;
+    left: 0;
+  }
+  .faq {
+    padding-block: 80px 96px;
+  }
+  .page .faq h2 {
+    font-size: 36px;
+  }
+  .page .faq h3 {
+    margin-top: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .questions summary img,
+  .page .cardButton,
+  .page .tableButton {
+    transition: none;
+  }
+}

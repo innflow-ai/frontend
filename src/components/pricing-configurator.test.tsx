@@ -18,7 +18,7 @@ describe("PricingConfigurator", () => {
     expect(screen.getByText("500")).toBeInTheDocument();
     expect(screen.getByText("10,000")).toBeInTheDocument();
     expect(screen.getByText("140,000")).toBeInTheDocument();
-    expect(screen.getByText("$36.08")).toBeInTheDocument();
+    expect(screen.getByText("$35.99")).toBeInTheDocument();
     expect(screen.getByText("$149.99")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Monthly" }));
@@ -29,10 +29,10 @@ describe("PricingConfigurator", () => {
       "aria-pressed",
       "true",
     );
-    expect(screen.queryByText("$36.08")).not.toBeInTheDocument();
+    expect(screen.queryByText("$35.99")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /Annual plan/ }));
-    expect(screen.getByText("$36.08")).toBeInTheDocument();
+    expect(screen.getByText("$35.99")).toBeInTheDocument();
     expect(screen.getByText("$149.99")).toBeInTheDocument();
     expect(
       screen.getAllByText("Annual plan, billed yearly upfront"),

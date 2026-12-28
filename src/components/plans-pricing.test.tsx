@@ -36,16 +36,17 @@ it("states the offer conditions and restores regular prices at expiry", () => {
   try {
     vi.setSystemTime(new Date(Date.parse(offer.targetTime) - 1000));
     render(<PlansPricing offer={offer} />);
-    expect(card("Pro").querySelector("s")).toHaveTextContent("$14.99");
+    expect(card("Pro").querySelector("s")).toBeNull();
+    expect(card("Pro")).not.toHaveTextContent("% off");
     expect(card("Business").querySelector("s")).toBeNull();
     expect(card("Pro")).toHaveTextContent("$11.24/month");
     fireEvent.click(screen.getByRole("radio", { name: "Monthly" }));
-    expect(card("Pro").querySelector("s")).toHaveTextContent("$19.99");
+    expect(card("Pro").querySelector("s")).toBeNull();
     expect(card("Pro")).toHaveTextContent("$14.99/month");
     fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
     expect(card("Pro")).toHaveTextContent("$134.91 billed yearly");
     expect(card("Pro")).toHaveTextContent(
-      `25% off with code ${offer.promoCode}. Renews at $134.91/year while you stay subscribed. Pro goes up to $431.88/year for new subscribers after the sale.`,
+      `New Year’s price with code ${offer.promoCode}: $134.91/year for as long as you stay subscribed. Without the code, $179.88/year. Goes up to $431.88/year for new subscribers on January 5.`,
     );
     act(() => vi.advanceTimersByTime(1000));
     expect(card("Pro")).toHaveTextContent("$14.99/month");

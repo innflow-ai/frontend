@@ -41,7 +41,7 @@ export const discountedProRates = (percent: number, yearlyPrice?: number) => {
   };
 };
 
-// The code discounts every renewal, so say so next to the price that follows the sale.
+// The code applies to every renewal. The later price is announced, never shown as a saving.
 export function offerTerms(
   offer: NonNullable<WebsiteAnnouncement["offer"]>,
   annual: boolean,
@@ -49,9 +49,10 @@ export function offerTerms(
   const rates = discountedProRates(offer.discountPercent ?? 0, offer.proYearlyPrice);
   const term = annual ? "year" : "month";
   const sale = money(annual ? rates.commitmentValue : rates.monthlyPrice);
+  const now = money(annual ? pro.commitmentValue : pro.monthlyPrice);
   const after = offer.proPriceAfter;
   const later = after && money(annual ? after.yearly : after.monthly);
-  return `Renews at ${sale}/${term} while you stay subscribed.${later ? ` Pro goes up to ${later}/${term} for new subscribers after the sale.` : ""}`;
+  return `${sale}/${term} for as long as you stay subscribed. Without the code, ${now}/${term}.${later ? ` Goes up to ${later}/${term} for new subscribers on ${after.startsOn}.` : ""}`;
 }
 
 export const groups = [
@@ -404,7 +405,7 @@ export function BaselanePricing({ preview = false, offer }: {
                 <p className={styles.paymentTerm}>{billingNote(plan)}</p>
                 {promotion && plan === pro && (
                   <p className={styles.offerNote}>
-                    {promotion.discountPercent}% off with <strong>{promotion.promoCode}</strong>. {offerTerms(promotion, annual)}
+                    New Year’s price with code <strong>{promotion.promoCode}</strong>: {offerTerms(promotion, annual)}
                   </p>
                 )}
                 <PlanLink plan={plan} compact card />

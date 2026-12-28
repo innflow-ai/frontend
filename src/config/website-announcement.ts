@@ -15,8 +15,11 @@ export type WebsiteAnnouncement = {
     discountPercent?: number;
     /** Exact yearly Pro charge during the sale, when it is not the plain percentage. */
     proYearlyPrice?: number;
-    /** Regular Pro prices that take effect once the sale ends. */
-    proPriceAfter?: { monthly: number; yearly: number };
+    /**
+     * Higher Pro prices that start once the sale ends. When set, the page announces
+     * the rise and shows no percentage or crossed-out price.
+     */
+    proPriceAfter?: { monthly: number; yearly: number; startsOn: string };
     startsAt?: string;
     targetTime: string;
     displayTimeZone: string;
@@ -29,16 +32,16 @@ export type WebsiteAnnouncement = {
     action?: AnnouncementAction;
   };
 };
-const saleDiscountPercent = 25;
 export const saleCampaign: WebsiteAnnouncement = {
   enabled: true,
   id: "new-year-2027",
   pinned: true,
   offer: {
     badgeLabel: "NEW YEAR’S",
-    message: `${saleDiscountPercent}% OFF`,
-    discountPercent: saleDiscountPercent,
-    proPriceAfter: { monthly: 41.64, yearly: 431.88 },
+    message: "$14.99/MONTH",
+    // Takes $19.99 to $14.99. Used for the maths only, not advertised.
+    discountPercent: 25,
+    proPriceAfter: { monthly: 41.64, yearly: 431.88, startsOn: "January 5" },
     planScope: "Pro",
     // The code must exist in Dodo for checkout to apply the discount.
     promoCode: "NEWYEAR",

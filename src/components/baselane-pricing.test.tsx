@@ -127,14 +127,14 @@ it("shows both sale Pro rates until the campaign expires", async () => {
     const card = screen.getByRole("article", { name: "Pro plan" });
     expect(card).toHaveTextContent("$134.91 billed yearly");
     expect(card).toHaveTextContent("NEWYEAR");
-    expect(card).toHaveTextContent("Pro goes up to $431.88/year");
+    expect(card).toHaveTextContent("Goes up to $431.88/year");
     expect(screen.getByText("$11.24/mo.")).toBeInTheDocument();
     expect(screen.getByText(/Pay once upfront/)).toHaveTextContent(
       "$134.91 for Pro",
     );
     act(() => screen.getByRole("radio", { name: "Monthly" }).click());
-    expect(card).toHaveTextContent("25% off with NEWYEAR");
-    expect(card).toHaveTextContent("Pro goes up to $41.64/month");
+    expect(card).toHaveTextContent("New Year’s price with code NEWYEAR: $14.99/month");
+    expect(card).toHaveTextContent("Goes up to $41.64/month");
     expect(screen.getByText("$14.99/mo.")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1000));
     expect(card).toHaveTextContent("$19.99 billed monthly");

@@ -15,7 +15,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { WebsiteAnnouncementBar } from "@/components/website-announcement";
 import { siteConfig } from "@/config/site";
 import {
-  christmasCampaign,
+  saleCampaign,
   announcementIdentity,
   announcementState,
   websiteAnnouncementBootScript,
@@ -143,8 +143,8 @@ export default async function RootLayout({
       getWebsiteAnnouncement(),
     ]);
   const announcementNow = Date.now();
-  const announcement = announcementState(christmasCampaign, announcementNow).visible
-    ? christmasCampaign
+  const announcement = announcementState(saleCampaign, announcementNow).visible
+    ? saleCampaign
     : cmsAnnouncement;
   const announcementVisible = announcement
     ? announcementState(announcement, announcementNow).visible

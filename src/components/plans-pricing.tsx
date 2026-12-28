@@ -10,6 +10,7 @@ import {
   enterpriseNote,
   groups,
   money,
+  offerTerms,
   planDescriptions,
   questionsFor,
   toolGroups,
@@ -277,11 +278,8 @@ export function PlansPricing({
                 {promotion && plan === pro && (
                   <p className={styles.offer}>
                     {promotion.discountPercent}% off with code{" "}
-                    <strong>{promotion.promoCode}</strong>. After the offer,{" "}
-                    {annual
-                      ? `${money(pro.commitmentValue)}/year`
-                      : `${money(pro.monthlyPrice)}/month`}
-                    .
+                    <strong>{promotion.promoCode}</strong>.{" "}
+                    {offerTerms(promotion, annual)}
                   </p>
                 )}
                 <ul className={styles.features}>

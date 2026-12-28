@@ -19,14 +19,14 @@ it("updates card and comparison prices with the billing term", async () => {
   const user = userEvent.setup();
   render(<PlansPricing />);
   const pro = screen.getByRole("columnheader", { name: /Pro/ });
-  expect(card("Pro")).toHaveTextContent("$35.99/month");
-  expect(card("Pro")).toHaveTextContent("$431.88 billed yearly");
+  expect(card("Pro")).toHaveTextContent("$14.99/month");
+  expect(card("Pro")).toHaveTextContent("$179.88 billed yearly");
   expect(card("Business")).toHaveTextContent("$1,799.88 billed yearly");
-  expect(pro).toHaveTextContent("$35.99/month");
+  expect(pro).toHaveTextContent("$14.99/month");
   await user.click(screen.getByRole("radio", { name: "Monthly" }));
-  expect(card("Pro")).toHaveTextContent("$41.64/month");
+  expect(card("Pro")).toHaveTextContent("$19.99/month");
   expect(card("Business")).toHaveTextContent("$197.99/month");
-  expect(pro).toHaveTextContent("$41.64/month");
+  expect(pro).toHaveTextContent("$19.99/month");
 });
 
 it("states the offer conditions and restores regular prices at expiry", () => {
@@ -36,19 +36,19 @@ it("states the offer conditions and restores regular prices at expiry", () => {
   try {
     vi.setSystemTime(new Date(Date.parse(offer.targetTime) - 1000));
     render(<PlansPricing offer={offer} />);
-    expect(card("Pro").querySelector("s")).toHaveTextContent("$35.99");
+    expect(card("Pro").querySelector("s")).toHaveTextContent("$14.99");
     expect(card("Business").querySelector("s")).toBeNull();
-    expect(card("Pro")).toHaveTextContent("$12.99/month");
+    expect(card("Pro")).toHaveTextContent("$11.24/month");
     fireEvent.click(screen.getByRole("radio", { name: "Monthly" }));
-    expect(card("Pro").querySelector("s")).toHaveTextContent("$41.64");
+    expect(card("Pro").querySelector("s")).toHaveTextContent("$19.99");
     expect(card("Pro")).toHaveTextContent("$14.99/month");
     fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
-    expect(card("Pro")).toHaveTextContent("$155.88 billed yearly");
+    expect(card("Pro")).toHaveTextContent("$134.91 billed yearly");
     expect(card("Pro")).toHaveTextContent(
-      `64% off with code ${offer.promoCode}. After the offer, $431.88/year.`,
+      `25% off with code ${offer.promoCode}. Renews at $134.91/year while you stay subscribed. Pro goes up to $431.88/year for new subscribers after the sale.`,
     );
     act(() => vi.advanceTimersByTime(1000));
-    expect(card("Pro")).toHaveTextContent("$35.99/month");
+    expect(card("Pro")).toHaveTextContent("$14.99/month");
     expect(card("Pro")).not.toHaveTextContent("NEWYEAR");
     expect(card("Pro").querySelector("s")).toBeNull();
   } finally {

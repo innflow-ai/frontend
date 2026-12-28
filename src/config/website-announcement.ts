@@ -41,7 +41,7 @@ export const saleCampaign: WebsiteAnnouncement = {
     message: "$14.99/MONTH",
     // Takes $19.99 to $14.99. Used for the maths only, not advertised.
     discountPercent: 25,
-    proPriceAfter: { monthly: 41.64, yearly: 431.88, startsOn: "January 5" },
+    proPriceAfter: { monthly: 39.99, yearly: 431.88, startsOn: "January 5" },
     planScope: "Pro",
     // The code must exist in Dodo for checkout to apply the discount.
     promoCode: "NEWYEAR",

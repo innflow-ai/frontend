@@ -134,7 +134,7 @@ it("shows both sale Pro rates until the campaign expires", async () => {
     );
     act(() => screen.getByRole("radio", { name: "Monthly" }).click());
     expect(card).toHaveTextContent("New Year’s price with code NEWYEAR: $14.99/month");
-    expect(card).toHaveTextContent("Goes up to $41.64/month");
+    expect(card).toHaveTextContent("Goes up to $39.99/month");
     expect(screen.getByText("$14.99/mo.")).toBeInTheDocument();
     act(() => vi.advanceTimersByTime(1000));
     expect(card).toHaveTextContent("$19.99 billed monthly");

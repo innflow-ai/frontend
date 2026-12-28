@@ -8,7 +8,7 @@ import {
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import {
   announcementState,
-  christmasCampaign,
+  saleCampaign,
   normalizeAnnouncement,
   remainingSeconds,
   type WebsiteAnnouncement,
@@ -156,10 +156,10 @@ it("normalizes invalid offers independently and rejects unsafe destinations", ()
     })?.modelRelease?.name,
   ).toBe("Example model");
 });
-it("ends the Christmas sale at 11:59 PM Eastern on December 25", () => {
-  const end = Date.parse("2026-12-26T04:59:00Z");
-  expect(announcementState(christmasCampaign, end - 1).offer?.message).toBe(
+it("ends the New Year sale at 11:59 PM Eastern on January 4", () => {
+  const end = Date.parse("2027-01-05T04:59:00Z");
+  expect(announcementState(saleCampaign, end - 1).offer?.message).toBe(
     "64% OFF",
   );
-  expect(announcementState(christmasCampaign, end).visible).toBe(false);
+  expect(announcementState(saleCampaign, end).visible).toBe(false);
 });

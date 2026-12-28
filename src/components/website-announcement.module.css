@@ -237,13 +237,13 @@
   98% { background-position: 73% bottom, center; opacity: 0; }
 }
 .bar[data-holiday-promo] {
-  --announcement-edge: #4a0a10;
-  background: linear-gradient(90deg, var(--announcement-edge), #9b1720 48%, var(--announcement-edge));
+  --announcement-edge: #0a1230;
+  background: linear-gradient(90deg, var(--announcement-edge), #24357c 48%, var(--announcement-edge));
 }
 .bar[data-holiday-promo]::before {
   background-image:
-    radial-gradient(ellipse 50% 115% at 50% 120%, #8fe0ae, #1f7a4c 22%, transparent 77%),
-    radial-gradient(ellipse 48% 100% at 16% 145%, #1f6b45, transparent);
+    radial-gradient(ellipse 50% 115% at 50% 120%, #ffe6a3, #b98a2c 22%, transparent 77%),
+    radial-gradient(ellipse 48% 100% at 16% 145%, #3b4fa8, transparent);
 }
 .bar[data-holiday-promo] a { gap: 8px; }
 .promotion a > svg { flex-shrink: 0; }

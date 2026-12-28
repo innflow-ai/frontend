@@ -25,22 +25,22 @@ export type WebsiteAnnouncement = {
     action?: AnnouncementAction;
   };
 };
-const christmasDiscountPercent = 64;
-export const christmasCampaign: WebsiteAnnouncement = {
+const saleDiscountPercent = 64;
+export const saleCampaign: WebsiteAnnouncement = {
   enabled: true,
-  id: "christmas-2026",
+  id: "new-year-2027",
   pinned: true,
   offer: {
-    badgeLabel: "CHRISTMAS",
-    message: `${christmasDiscountPercent}% OFF`,
-    discountPercent: christmasDiscountPercent,
+    badgeLabel: "NEW YEAR’S",
+    message: `${saleDiscountPercent}% OFF`,
+    discountPercent: saleDiscountPercent,
     planScope: "Pro",
     // The code must exist in Dodo for checkout to apply the discount.
-    promoCode: "CHRISTMAS",
-    startsAt: "2026-12-23T00:00:00-05:00",
-    targetTime: "2026-12-25T23:59:00-05:00",
+    promoCode: "NEWYEAR",
+    startsAt: "2026-12-28T00:00:00-05:00",
+    targetTime: "2027-01-04T23:59:00-05:00",
     displayTimeZone: "America/New_York",
-    action: { label: "View Christmas pricing", href: "/pricing" },
+    action: { label: "View New Year’s pricing", href: "/pricing" },
   },
 };
 const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");

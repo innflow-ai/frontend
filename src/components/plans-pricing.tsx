@@ -10,6 +10,7 @@ import {
   enterpriseNote,
   groups,
   money,
+  offerTerms,
   planDescriptions,
   questionsFor,
   toolGroups,
@@ -183,7 +184,7 @@ export function PlansPricing({
   };
   // The price before the sale, shown crossed out while the offer runs.
   const regularPrice = (plan: Plan) =>
-    promotion && plan === pro
+    promotion && !promotion.proPriceAfter && plan === pro
       ? money(annual ? pro.commitmentMonthlyPrice : pro.monthlyPrice)
       : undefined;
   const billingTerm = (plan: Plan) => {
@@ -253,7 +254,7 @@ export function PlansPricing({
               >
                 <div className={styles.cardTitle}>
                   <h2>{plan.name}</h2>
-                  {promotion && plan === pro && (
+                  {promotion && !promotion.proPriceAfter && plan === pro && (
                     <b className={styles.discount}>
                       {promotion.discountPercent}% off
                     </b>
@@ -276,12 +277,9 @@ export function PlansPricing({
                 <PlanLink plan={plan} />
                 {promotion && plan === pro && (
                   <p className={styles.offer}>
-                    {promotion.discountPercent}% off with code{" "}
-                    <strong>{promotion.promoCode}</strong>. After the offer,{" "}
-                    {annual
-                      ? `${money(pro.commitmentValue)}/year`
-                      : `${money(pro.monthlyPrice)}/month`}
-                    .
+                    New Year’s price with code{" "}
+                    <strong>{promotion.promoCode}</strong>:{" "}
+                    {offerTerms(promotion, annual)}
                   </p>
                 )}
                 <ul className={styles.features}>

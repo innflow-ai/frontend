@@ -159,7 +159,7 @@ it("normalizes invalid offers independently and rejects unsafe destinations", ()
 it("ends the New Year sale at 11:59 PM Eastern on January 4", () => {
   const end = Date.parse("2027-01-05T04:59:00Z");
   expect(announcementState(saleCampaign, end - 1).offer?.message).toBe(
-    "64% OFF",
+    "$14.99/MONTH",
   );
   expect(announcementState(saleCampaign, end).visible).toBe(false);
 });

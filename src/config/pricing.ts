@@ -18,9 +18,9 @@ export const pricingCatalog = {
     },
     pro: {
       name: "Pro",
-      monthlyPrice: 41.64,
-      commitmentMonthlyPrice: 35.99,
-      commitmentValue: 431.88,
+      monthlyPrice: 19.99,
+      commitmentMonthlyPrice: 14.99,
+      commitmentValue: 179.88,
       monthlyCredits: "10,000",
       workspaces: "3",
       deployedWorkflows: "Unlimited",

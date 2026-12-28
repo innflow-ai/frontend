@@ -178,6 +178,11 @@ export function WebsiteAnnouncementBar({
             <small>{offer.planScope && `${offer.planScope} `}with code</small>{" "}
             <PromoCodeButton code={offer.promoCode} />
           </span>
+          {offer.proPriceAfter && (
+            <small>
+              Goes up to ${offer.proPriceAfter.monthly} on {offer.proPriceAfter.startsOn}
+            </small>
+          )}
           <span className={styles.ends} role="timer" aria-label={`Offer ends ${deadline}`}>
             <small>expires:</small>
             <strong className={styles.countdownValue}>

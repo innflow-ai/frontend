@@ -241,9 +241,20 @@
   background: linear-gradient(90deg, var(--announcement-edge), #24357c 48%, var(--announcement-edge));
 }
 .bar[data-holiday-promo]::before {
-  background-image:
-    radial-gradient(ellipse 50% 115% at 50% 120%, #ffe6a3, #b98a2c 22%, transparent 77%),
-    radial-gradient(ellipse 48% 100% at 16% 145%, #3b4fa8, transparent);
+  /* White light shining down from the top centre. */
+  background:
+    radial-gradient(ellipse 9% 40% at 50% 0%, #ffffffd9, transparent 100%),
+    radial-gradient(ellipse 30% 150% at 50% -30%, #e9eeffa6, #aab6e04d 45%, transparent 80%),
+    radial-gradient(ellipse 60% 120% at 50% -20%, #4a5fb5, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar[data-holiday-promo]::before {
+    animation: holidayGlow 3.5s ease-in-out infinite alternate;
+  }
+}
+@keyframes holidayGlow {
+  from { opacity: .7; }
+  to { opacity: 1; }
 }
 .bar[data-holiday-promo] a { gap: 8px; }
 .promotion a > svg { flex-shrink: 0; }
@@ -314,8 +325,8 @@
   font-variant-numeric: tabular-nums;
 }
 .bar[data-holiday-promo] .countdownValue {
-  color: #634109;
-  background: #f6d579 linear-gradient(110deg, #e8bf60 5%, #f6d579 32%, #fff1ba 50%, #f6d579 68%, #e8bf60 95%) center / 200% 100%;
+  color: #1b2550;
+  background: #eef1fa linear-gradient(110deg, #dfe4f2 5%, #f1f4fc 32%, #fff 50%, #f1f4fc 68%, #dfe4f2 95%) center / 200% 100%;
 }
 .countdownUnit {
   font-weight: 400;

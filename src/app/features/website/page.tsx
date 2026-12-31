@@ -1,14 +1,13 @@
-import { CalendlyFeaturePage } from "@/components/calendly-product-adapters";
-import { getFeaturePageDesign } from "@/content/feature-pages";
+import { ProductOverviewPage } from "@/components/product-overview/product-overview-page";
+import { aiWebsiteBuilderOverview } from "@/content/product-overviews/ai-website-builder";
 import { createPageMetadata } from "@/lib/metadata";
 
-const page = getFeaturePageDesign("websites");
 export const metadata = createPageMetadata({
-  title: `${page.name} | Innflow`,
-  description: page.description,
-  path: page.path,
+  title: `${aiWebsiteBuilderOverview.name} | Innflow`,
+  description: aiWebsiteBuilderOverview.description,
+  path: aiWebsiteBuilderOverview.path,
 });
 
 export default function Page() {
-  return <CalendlyFeaturePage page={page} />;
+  return <ProductOverviewPage page={aiWebsiteBuilderOverview} />;
 }

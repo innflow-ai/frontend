@@ -68,6 +68,8 @@ export const retiredBlogPosts: Record<string, string> = {
     "/blog/ai-integrations-boost-roi-why-most-fail-and-how-to-fix",
   "investors-spill-what-they-aren-t-looking-for-anymore-in-ai-saas": "/blog",
   "jensen-huang-reinstated-nvidia-ceo": "/blog",
+  "introducing-innflow-v0.69-openclaw-shopify-linkedin-instagram-elevenlabs":
+    "/blog",
   "master-ai-driven-crm-automation-close-30-more-deals":
     "/blog/automate-lead-routing-in-4-clicks",
   "maximize-efficiency-with-ai-productivity-tools":

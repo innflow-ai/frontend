@@ -1,0 +1,985 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Storyboards</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@600&family=JetBrains+Mono:wght@500&display=swap"><style>
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Inter;color:#1a1a1a;font-size:14px;line-height:1.3;-webkit-font-smoothing:antialiased}b{font-weight:600}i{font-style:normal}
+.board{width:3080px;padding:80px;background:#f7f7f8;border-radius:0}
+.bh{display:flex;align-items:center;gap:24px;margin-bottom:56px}.bh h1{font:600 52px/1.15 'Source Serif 4';letter-spacing:-.02em;margin:0}.bh .lab{font:500 22px/1.3 Inter;color:#4d4d4d}
+.sb{display:flex;gap:24px;padding:40px 0 44px;border-top:1px solid #dcdee2}
+.info{width:376px;flex:none;padding-right:16px}.info h2{font:600 34px/1.15 'Source Serif 4';letter-spacing:-.015em;margin:0 0 16px}.info p{font-size:18px;line-height:1.45;margin:0 0 24px;color:#1a1a1a}.info dl{margin:0;font-size:15px;line-height:1.45}.info dt{color:#6b6d72;margin-top:12px}.info dd{margin:2px 0 0;color:#1a1a1a}
+.fr{width:480px;flex:none}.stage{position:relative;width:480px;height:480px;border-radius:32px;overflow:hidden}
+.cap{display:flex;gap:14px;margin-top:16px}.cap time{font:500 15px/1.5 'JetBrains Mono';color:#d6177a;flex:none;width:44px}.cap span{font-size:16px;line-height:1.45;color:#1a1a1a}
+.bot{background:linear-gradient(181.487deg,#4fb2ff 6.4541%,#69bbff 18.736%,#b0e5ff 32.655%,#aee9f1 49.441%,#7acced 67.381%,#2184cf 84.293%,#004077 98.856%)}
+.flow{background:linear-gradient(180deg,#f6e6c8,#f6dab0 16%,#f5ceaa 34%,#e9b2a4 52%,#d9a3ab 69%,#9fa2c4 86%,#456ba8)}
+.channels{background:linear-gradient(180deg,#315fa5,#8295da 15%,#f4c2e5 36%,#ffe1df 48%,#ffc9e7 65%,#e4a9ee 82%,#cba8f3)}
+.computer{background:linear-gradient(180deg,#badbff,#e8f5e8 42%,#3dcfad 68%,#051f29)}
+.abs{position:absolute}.ic{flex:none;display:block}.row{display:flex;align-items:center;gap:10px}.card{background:#fff;border-radius:20px;border:1px solid #0e213e1a;box-shadow:0 12px 30px #0e213e24}
+.pad{padding:18px}.pad12{padding:14px}.pop{box-shadow:0 20px 44px #0e213e40}.tile{display:flex;align-items:center;gap:10px;padding:0 12px;font-size:14px;border-radius:16px;white-space:nowrap}
+.gl{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}.slot{border:2px dashed #c4c8cf}
+.mut{color:#6b6d72;font-size:14px}.t16{font-size:16px}.t20{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.25}.p16{font-size:16px;line-height:1.45}.blue{color:#2673b8}
+.hr{height:1px;background:#0e213e1a;margin:14px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;font-size:13px;font-weight:500;white-space:nowrap}.chip.n{background:#f1f2f4;color:#3f4146}.chip.g{background:#dff3ea;color:#1d5b43}.chip.w{background:#fff0c9;color:#7a5000}.chip.b{background:#eaf4fe;color:#1f639f}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border-radius:14px;font-size:15px;font-weight:500;white-space:nowrap}.btn.pri{background:#202020;color:#fff}.btn.sec{background:#f1f2f4}
+.who{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:600;flex:none}
+.sk{display:block;border-radius:4px;background:#e6e8ec;margin-top:9px}
+.msg{display:flex;align-items:flex-end;gap:8px}.msg.end{justify-content:flex-end}.bub{background:#fff;border-radius:18px;padding:11px 15px;font-size:16px;line-height:1.35;box-shadow:0 6px 18px #0e213e1f;white-space:nowrap}.bub.me{background:#202020;color:#fff}
+.comp{display:flex;align-items:center;padding:0 9px 0 18px;border-radius:26px}.send{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}.caret{display:inline-block;width:2px;height:20px;background:#01aeff;margin-left:2px;vertical-align:-4px}
+.old{text-decoration:line-through;color:#a03a41}.new{background:#dff3ea;color:#1d5b43;border-radius:6px;padding:1px 6px}.tgt{background:#eaf4fe;border-radius:6px;padding:2px 6px;margin-left:-6px}
+.tag{position:absolute;left:18px;top:22px;background:#1a1a1a;color:#fff;font-size:13px;font-weight:500;padding:4px 10px;border-radius:12px;white-space:nowrap}.tag.ag{background:#2aa06a;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 4px}
+.blk{border-radius:14px;padding:12px;background:#f7f8f9;margin-top:12px;height:90px;overflow:hidden}.blk.on{background:#eef6fd}.blk.miss{background:#fff6de;border:2px dashed #e0b04a}.bars{display:flex;align-items:flex-end;gap:8px;height:50px;margin-top:4px}.bars i{width:22px;border-radius:5px;background:#5aaaf8}
+.ring{box-shadow:0 0 0 3px #01aeff,0 12px 30px #0e213e24}.ringw{box-shadow:0 0 0 3px #e0b04a,0 12px 30px #0e213e24}.spin{width:18px;height:18px;border-radius:50%;border:3px solid #01aeff}
+.toast{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 9px;background:#fff;border-radius:22px;box-shadow:0 12px 30px #0e213e33;font-size:15px;white-space:nowrap}
+.gap{display:inline-block;border:2px dashed #e0b04a;background:#fff6de;border-radius:8px;padding:0 22px;color:#8a5a00;font-weight:600}.gap.full{border:2px solid #dff3ea;background:#dff3ea;color:#1d5b43;padding:0 8px}
+.foot{position:absolute;left:18px;bottom:16px}.hl{background:#d8efff;border-radius:4px}.hlw{background:#fff0c9;border-radius:4px}.hlg{background:#dff3ea;border-radius:4px}
+.say{font-size:24px;font-weight:500;margin-top:20px;letter-spacing:-.01em;white-space:nowrap}.pick{display:inline-block;border:2px dashed #c4c8cf;border-radius:10px;padding:2px 12px;color:#6b6d72}.pick.open{border:2px solid #01aeff}.pick.on{border:2px solid #ffe3c4;background:#ffe3c4;color:#7a3f08}
+.wh{height:40px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500;border-radius:12px}.wh.sel{background:#ffe3c4;color:#7a3f08;font-weight:600}
+.cal{display:flex;justify-content:space-between;margin-top:5px}.cal span{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#4d4d4d}.cal.hd{margin-top:0}.cal.hd span{height:22px;font-size:13px;color:#6b6d72}.cal .lit{background:#ff9d3d;color:#fff;font-weight:600}
+.orb{border-radius:50%;background:#ff9d3d;border:3px solid #fff;box-shadow:0 0 0 6px #ff9d3d50}.ringo{box-shadow:0 0 0 3px #ff9d3d,0 12px 30px #0e213e24}.ringg{box-shadow:0 0 0 3px #78aea4,0 12px 30px #0e213e24}
+.ph{border-radius:7px;padding:1px 5px;margin:0 -2px}.ph.a{background:#ffe3c4;color:#8a4a08}.ph.b{background:#eee6fd;color:#5a34a6}.ph.c{background:#e0effd;color:#1f5f99}.ph.d{background:#dff3ea;color:#1d5b43}
+.prev{background:#f7f8f9;border-radius:14px;padding:14px;margin-top:16px}
+.chip.v{background:#eee6fd;color:#5a34a6}.cm{display:flex;gap:10px;align-items:flex-start}.fil{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 14px 0 11px;background:#f6f2fe;border-radius:12px;margin-right:8px}
+.stack{display:flex}.stack>*{margin-left:-7px!important;border:2px solid #fff;border-radius:50%}.pinrow{display:flex;align-items:center;gap:10px;background:#f6f2fe;border-radius:14px;height:52px;padding:0 12px 0 14px}
+.pk{display:flex;align-items:center;gap:12px;height:50px;padding:0 12px;border-radius:14px}.pk.sel{background:#f1ebfe}.men{background:#eee6fd;color:#5a34a6;border-radius:7px;padding:2px 6px;font-weight:600;margin-left:-6px}
+.qi{display:flex;align-items:center;gap:9px;font-size:15px;padding:7px 0}.qi .mut{margin-left:auto}.rep{display:flex;align-items:center;gap:5px;margin:7px 0 0 40px}.hlrow{background:#f1ebfe;border-radius:12px;margin:8px -10px 0;padding:1px 10px 10px}.hlrow .cm{margin-top:9px!important}
+.ans{display:flex;gap:10px;background:#f1ebfe;border-radius:14px;padding:11px;margin:14px -6px 0}.ringv{box-shadow:0 0 0 3px #9b74f5,0 16px 36px #0e213e33}.hv{background:#eee6fd;border-radius:5px;font-weight:600;padding:1px 4px;margin-left:-4px}
+.chr{display:flex;align-items:center;height:44px;padding:0 14px;border-bottom:1px solid #0e213e1a}.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#dcdfe4}.url{margin-left:14px;font-size:13px;color:#6b6d72;white-space:nowrap}
+.ctl{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:11px;background:#f1f2f4;font-size:13px;font-weight:500;white-space:nowrap}.ctl.hot{box-shadow:0 0 0 2px #01aeff}.ctl.dark{background:#202020;color:#fff}
+.cht{display:flex;align-items:flex-end;justify-content:space-between;height:128px;margin-top:16px;border-bottom:1px solid #0e213e1a}.cht i{background:#5aded7;border-radius:6px 6px 0 0}
+.stp{flex:1;height:70px;border-radius:14px;background:#e6f9f7;padding:11px 12px;display:flex;flex-direction:column;gap:7px;white-space:nowrap}.stp.ghost{background:none;border:2px dashed #cfd4da}.stp.ok{background:#dff3ea}.stp.now{box-shadow:0 0 0 3px #2aa06a}
+.ord{display:flex;gap:16px;align-items:center;height:48px;padding:0 12px;font-size:15px;border-radius:12px}.ord.hit{background:#dff7f5;box-shadow:0 0 0 2px #35bdb5}.ord.dim{opacity:.4}.scan{background:#5aded755;border:2px solid #35bdb5;border-radius:14px}
+.kv{display:flex;justify-content:space-between;align-items:center;height:44px;border-bottom:1px solid #0e213e12;font-size:15px;color:#4d4d4d}.kv b{color:#1a1a1a}.tk{background:#c9f4f1;border-radius:7px;padding:2px 7px;white-space:nowrap}
+.fld{margin-top:10px}.inp{height:36px;border-radius:11px;background:#f4f5f7;margin-top:3px;display:flex;align-items:center;padding:0 12px;font-size:15px;font-weight:500}.inp.fill{background:#dff7f5}.btn.ok{background:#dff3ea;color:#1d5b43}
+.val{background:#c9f4f1;border-radius:9px;padding:7px 11px;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 12px 24px #0e213e33}.val.in{box-shadow:none;font-size:11.5px;letter-spacing:-.02em;padding:0 6px;height:32px;display:flex;align-items:center;margin-top:6px}.val.off{background:none;border:2px dashed #cfd4da}
+.stopring{border:4px solid #f0b429;border-radius:18px}.tr{display:flex;gap:8px;margin-top:8px}.ce{flex:1;height:40px;border-radius:10px;background:#f6f7f8;display:flex;align-items:center;padding:0 12px;font-size:15px;font-weight:500}.th{margin-top:14px}.th .ce{height:20px;background:none;font-size:13px;color:#6b6d72}.ce.seen{background:#dff3ea}.ce.miss{background:#fff0c9;color:#7a5000;box-shadow:0 0 0 2px #e0b04a}.ce.edit{background:#fff;box-shadow:0 0 0 2px #01aeff}.beam{background:#35bdb5;border-radius:3px;box-shadow:0 0 0 6px #5aded755}
+.fld{margin-top:9px}
+.info h2{font-size:32px}.info .body{font-size:18px;margin-bottom:22px}.flag{display:flex;gap:9px;background:#fff0c9;color:#5f4000;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.4;margin-top:18px}
+.bh .old2{font-size:18px;color:#6b6d72;margin-top:12px}
+.intro h1{font:600 72px/1.1 'Source Serif 4';letter-spacing:-.025em;margin:0 0 20px}.intro .lead{font-size:24px;line-height:1.45;max-width:1240px;margin:0 0 56px}.cols{display:flex;gap:56px}.cols>div{flex:1}.cols h2{font:600 32px/1.2 'Source Serif 4';margin:0 0 18px}.cols p{font-size:18px;line-height:1.5;margin:0 0 16px}
+.key{display:flex;align-items:center;gap:18px;font-size:18px;line-height:1.4;margin-bottom:20px}.key>svg,.key>span:first-child{width:92px;flex:none}
+</style></head><body><section class="board" id="channels"><div class="bh"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" style="flex:none;display:block;">
+  <rect width="48" height="48" rx="20" fill="#BA9DFF"/>
+  <g transform="scale(2)" fill="none">
+    <path d="M11.9692 5.70215C7.18257 5.70215 5.30786 6.83458 5.30786 11.0027V11.4309C5.30786 14.7188 6.67344 16.0082 9.1334 16.1129V17.9115C9.1334 18.2779 9.39509 18.4111 9.68058 18.1922L12.5878 16.1082C13.3444 16.0891 14.1009 16.1129 14.8527 16.0511C17.403 15.8322 18.6877 14.4571 18.6925 11.4975V11.0027C18.6925 6.82982 16.813 5.70215 11.9692 5.70215Z" stroke-width="1.38462" stroke-linecap="round" stroke-linejoin="round" stroke="#0E1837"/>
+  </g>
+</svg>
+<div><div class="lab">Channels</div><h1>One conversation. People and agents, building together.</h1><div class="old2">On the site today: Work with agents in one conversation.</div></div></div><div class="sb"><div class="info"><h2>Open a channel. Get a whole team.</h2><p class="body">Name the project and everyone’s in the room: your teammates, your agents and the brief that drives them.</p><dl><dt>Replaces</dt><dd>Give a project its own channel</dd><dt>The idea</dt><dd>You name it, and the room fills up: people, agents, then the brief.</dd><dt>What plays there now</dt><dd>A finished channel card with a “Members joined” notice.</dd><dt>Loop length and still image</dt><dd>7 s. Last frame for reduced motion.</dd></dl></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:50px;top:190px;width:380px;height:96px;"><b class="mut">New channel</b><div style="font-size:26px;font-weight:600;margin-top:8px"><span style="font-size:26px;color:#7650c9;font-weight:600">#</span> launch-plan<i class="caret" style="height:28px"></i></div></div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M240 300 C 240 330 240 340 240 360" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M240 300 C 240 330 240 340 240 360" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(240 364) rotate(90)"/></svg></div><div class="cap"><time>0.0s</time><span>A channel name types itself in.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:50px;top:70px;width:380px;height:300px;"><div class="row" style=""><b style="font-size:20px"><span style="font-size:20px;color:#7650c9;font-weight:600">#</span> launch-plan</b><span style="flex:1"></span></div><div class="hr" style="margin:14px 0"></div><div class="empty"></div></div><div class="abs " style="left:66px;top:392px;"><span class="who" style="width:56px;height:56px;font-size:24px;background:#e9b89a;color:#3a2c22;border:3px solid #fff">M</span></div><div class="abs " style="left:158px;top:410px;"><span class="who" style="width:56px;height:56px;font-size:24px;background:#9db7e0;color:#3a2c22;border:3px solid #fff">S</span></div><div class="abs " style="left:262px;top:404px;"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="60" height="60" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_357u50)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_357u50)"/>
+<path d="M225.739 85.4986C245.913 60.8613 266.087 60.8613 286.261 85.4986C333.333 145.972 403.942 229.963 403.942 307.234C403.942 379.467 350.145 444.979 306.435 444.979C286.261 444.979 282.899 433.221 282.899 416.422C282.899 382.826 229.101 382.826 229.101 416.422C229.101 433.221 225.739 444.979 205.565 444.979C161.855 444.979 108.058 379.467 108.058 307.234C108.058 229.963 178.667 145.972 225.739 85.4986ZM188.821 251.33C178.23 253.715 169.286 259.259 162.864 267.456C159.636 271.555 156.341 277.972 154.828 283.179C153.954 286.169 153.55 289.361 153.348 295.14C153.113 301.624 153.248 303.908 154.155 308.175C157.182 322.454 165.621 333.843 177.322 339.453C180.079 340.764 184.08 342.242 186.198 342.712C191.275 343.854 200.152 343.888 204.96 342.746C217.905 339.756 228.026 331.76 234.246 319.665C236.162 315.869 238.146 309.049 238.146 306.126C238.146 304.547 237.978 304.312 237.171 304.647C231.959 306.764 225.033 307.537 220.09 306.562C218.275 306.193 215.215 305.151 213.299 304.278C209.768 302.665 204.254 297.895 204.254 296.484C204.254 296.08 206.204 293.258 208.558 290.235C214.038 283.213 214.475 282.642 214.206 282.373C214.072 282.272 210.138 281.97 205.431 281.701C198.336 281.332 196.79 281.096 196.285 280.357C195.882 279.685 195.882 277.972 196.353 274.377C196.857 270.48 197.496 268.397 199.042 265.273C201.362 260.67 204.926 256.907 208.86 254.891C210.306 254.152 211.483 253.379 211.483 253.144C211.483 252.943 210.172 252.372 208.558 251.901C204.456 250.658 193.293 250.356 188.821 251.33ZM310.301 251.532C304.451 252.741 297.693 255.832 292.515 259.696C285.185 265.105 278.527 275.284 275.972 284.96C274.325 291.108 273.955 300.952 275.098 307.335C277.754 322.118 285.79 333.708 297.424 339.487C303.846 342.679 313.126 344.19 320.825 343.35C326.104 342.779 332.863 340.562 337.469 337.908C341.638 335.556 350.178 327.191 352.566 323.159C353.608 321.446 355.054 318.556 355.827 316.675C357.34 313.013 359.223 305.051 358.685 304.547C358.483 304.345 356.769 304.748 354.818 305.42C352.028 306.361 349.977 306.596 345.169 306.63C340.192 306.63 338.41 306.428 335.72 305.454C331.618 303.976 327.113 300.985 325.129 298.466C323.919 296.92 323.751 296.349 324.221 295.375C324.524 294.737 326.81 291.679 329.298 288.555C331.787 285.43 333.703 282.642 333.602 282.306C333.468 281.903 330.509 281.668 325.163 281.567C319.783 281.466 316.623 281.164 316.118 280.76C315.479 280.257 315.378 279.215 315.647 276.023C316.32 268.296 318.371 263.794 323.549 258.721C325.499 256.806 328.223 254.791 329.702 254.152L332.392 252.976L330.643 252.271C328.189 251.297 322.439 250.457 318.505 250.49C316.656 250.524 312.991 250.994 310.301 251.532Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_357u50" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#486BED"/>
+<stop offset="0.932692" stop-color="#A2B4F6"/>
+</linearGradient>
+<clipPath id="clip0_17_357u50">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div><div class="abs " style="left:360px;top:388px;"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="60" height="60" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u51)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u51)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u51" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u51">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M290 398 C 280 300 300 190 366 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M290 398 C 280 300 300 190 366 120" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(369 117) rotate(-45)"/></svg></div><div class="cap"><time>1.0s</time><span>The name field grows into the channel. People and agents wait below, then hop in one by one.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:50px;top:48px;width:380px;height:384px;"><div class="row" style=""><b style="font-size:20px"><span style="font-size:20px;color:#7650c9;font-weight:600">#</span> launch-plan</b><span style="flex:1"></span><span class="stack"><span class="who" style="width:30px;height:30px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_357u52)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_357u52)"/>
+<path d="M225.739 85.4986C245.913 60.8613 266.087 60.8613 286.261 85.4986C333.333 145.972 403.942 229.963 403.942 307.234C403.942 379.467 350.145 444.979 306.435 444.979C286.261 444.979 282.899 433.221 282.899 416.422C282.899 382.826 229.101 382.826 229.101 416.422C229.101 433.221 225.739 444.979 205.565 444.979C161.855 444.979 108.058 379.467 108.058 307.234C108.058 229.963 178.667 145.972 225.739 85.4986ZM188.821 251.33C178.23 253.715 169.286 259.259 162.864 267.456C159.636 271.555 156.341 277.972 154.828 283.179C153.954 286.169 153.55 289.361 153.348 295.14C153.113 301.624 153.248 303.908 154.155 308.175C157.182 322.454 165.621 333.843 177.322 339.453C180.079 340.764 184.08 342.242 186.198 342.712C191.275 343.854 200.152 343.888 204.96 342.746C217.905 339.756 228.026 331.76 234.246 319.665C236.162 315.869 238.146 309.049 238.146 306.126C238.146 304.547 237.978 304.312 237.171 304.647C231.959 306.764 225.033 307.537 220.09 306.562C218.275 306.193 215.215 305.151 213.299 304.278C209.768 302.665 204.254 297.895 204.254 296.484C204.254 296.08 206.204 293.258 208.558 290.235C214.038 283.213 214.475 282.642 214.206 282.373C214.072 282.272 210.138 281.97 205.431 281.701C198.336 281.332 196.79 281.096 196.285 280.357C195.882 279.685 195.882 277.972 196.353 274.377C196.857 270.48 197.496 268.397 199.042 265.273C201.362 260.67 204.926 256.907 208.86 254.891C210.306 254.152 211.483 253.379 211.483 253.144C211.483 252.943 210.172 252.372 208.558 251.901C204.456 250.658 193.293 250.356 188.821 251.33ZM310.301 251.532C304.451 252.741 297.693 255.832 292.515 259.696C285.185 265.105 278.527 275.284 275.972 284.96C274.325 291.108 273.955 300.952 275.098 307.335C277.754 322.118 285.79 333.708 297.424 339.487C303.846 342.679 313.126 344.19 320.825 343.35C326.104 342.779 332.863 340.562 337.469 337.908C341.638 335.556 350.178 327.191 352.566 323.159C353.608 321.446 355.054 318.556 355.827 316.675C357.34 313.013 359.223 305.051 358.685 304.547C358.483 304.345 356.769 304.748 354.818 305.42C352.028 306.361 349.977 306.596 345.169 306.63C340.192 306.63 338.41 306.428 335.72 305.454C331.618 303.976 327.113 300.985 325.129 298.466C323.919 296.92 323.751 296.349 324.221 295.375C324.524 294.737 326.81 291.679 329.298 288.555C331.787 285.43 333.703 282.642 333.602 282.306C333.468 281.903 330.509 281.668 325.163 281.567C319.783 281.466 316.623 281.164 316.118 280.76C315.479 280.257 315.378 279.215 315.647 276.023C316.32 268.296 318.371 263.794 323.549 258.721C325.499 256.806 328.223 254.791 329.702 254.152L332.392 252.976L330.643 252.271C328.189 251.297 322.439 250.457 318.505 250.49C316.656 250.524 312.991 250.994 310.301 251.532Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_357u52" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#486BED"/>
+<stop offset="0.932692" stop-color="#A2B4F6"/>
+</linearGradient>
+<clipPath id="clip0_17_357u52">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u53)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u53)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u53" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u53">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</span></div><div class="hr" style="margin:14px 0"></div><div class="empty"></div></div><div class="abs card row pop" style="left:116px;top:290px;width:248px;height:64px;padding:0 18px;transform:rotate(-4deg);"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b class="t16">Project brief.pdf</b></div><div class="abs " style="left:330px;top:336px;"><svg style="position:relative;display:block" width="24" height="26" viewBox="0 0 24 26"><path d="M3 2.5v18l5-4.4 3.3 7.2 4.3-2-3.2-7 6.6-.4z" fill="#1a1a1a" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="tag">You</span></div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M240 280 C 250 230 240 190 200 146" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M240 280 C 250 230 240 190 200 146" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(197 142) rotate(-128)"/></svg></div><div class="cap"><time>2.6s</time><span>Everyone is in. You drop the brief onto the header.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:50px;top:48px;width:380px;height:384px;"><div class="row" style=""><b style="font-size:20px"><span style="font-size:20px;color:#7650c9;font-weight:600">#</span> launch-plan</b><span style="flex:1"></span><span class="stack"><span class="who" style="width:30px;height:30px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_357u54)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_357u54)"/>
+<path d="M225.739 85.4986C245.913 60.8613 266.087 60.8613 286.261 85.4986C333.333 145.972 403.942 229.963 403.942 307.234C403.942 379.467 350.145 444.979 306.435 444.979C286.261 444.979 282.899 433.221 282.899 416.422C282.899 382.826 229.101 382.826 229.101 416.422C229.101 433.221 225.739 444.979 205.565 444.979C161.855 444.979 108.058 379.467 108.058 307.234C108.058 229.963 178.667 145.972 225.739 85.4986ZM188.821 251.33C178.23 253.715 169.286 259.259 162.864 267.456C159.636 271.555 156.341 277.972 154.828 283.179C153.954 286.169 153.55 289.361 153.348 295.14C153.113 301.624 153.248 303.908 154.155 308.175C157.182 322.454 165.621 333.843 177.322 339.453C180.079 340.764 184.08 342.242 186.198 342.712C191.275 343.854 200.152 343.888 204.96 342.746C217.905 339.756 228.026 331.76 234.246 319.665C236.162 315.869 238.146 309.049 238.146 306.126C238.146 304.547 237.978 304.312 237.171 304.647C231.959 306.764 225.033 307.537 220.09 306.562C218.275 306.193 215.215 305.151 213.299 304.278C209.768 302.665 204.254 297.895 204.254 296.484C204.254 296.08 206.204 293.258 208.558 290.235C214.038 283.213 214.475 282.642 214.206 282.373C214.072 282.272 210.138 281.97 205.431 281.701C198.336 281.332 196.79 281.096 196.285 280.357C195.882 279.685 195.882 277.972 196.353 274.377C196.857 270.48 197.496 268.397 199.042 265.273C201.362 260.67 204.926 256.907 208.86 254.891C210.306 254.152 211.483 253.379 211.483 253.144C211.483 252.943 210.172 252.372 208.558 251.901C204.456 250.658 193.293 250.356 188.821 251.33ZM310.301 251.532C304.451 252.741 297.693 255.832 292.515 259.696C285.185 265.105 278.527 275.284 275.972 284.96C274.325 291.108 273.955 300.952 275.098 307.335C277.754 322.118 285.79 333.708 297.424 339.487C303.846 342.679 313.126 344.19 320.825 343.35C326.104 342.779 332.863 340.562 337.469 337.908C341.638 335.556 350.178 327.191 352.566 323.159C353.608 321.446 355.054 318.556 355.827 316.675C357.34 313.013 359.223 305.051 358.685 304.547C358.483 304.345 356.769 304.748 354.818 305.42C352.028 306.361 349.977 306.596 345.169 306.63C340.192 306.63 338.41 306.428 335.72 305.454C331.618 303.976 327.113 300.985 325.129 298.466C323.919 296.92 323.751 296.349 324.221 295.375C324.524 294.737 326.81 291.679 329.298 288.555C331.787 285.43 333.703 282.642 333.602 282.306C333.468 281.903 330.509 281.668 325.163 281.567C319.783 281.466 316.623 281.164 316.118 280.76C315.479 280.257 315.378 279.215 315.647 276.023C316.32 268.296 318.371 263.794 323.549 258.721C325.499 256.806 328.223 254.791 329.702 254.152L332.392 252.976L330.643 252.271C328.189 251.297 322.439 250.457 318.505 250.49C316.656 250.524 312.991 250.994 310.301 251.532Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_357u54" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#486BED"/>
+<stop offset="0.932692" stop-color="#A2B4F6"/>
+</linearGradient>
+<clipPath id="clip0_17_357u54">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u55)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u55)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u55" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u55">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</span></div><div class="hr" style="margin:14px 0"></div><div class="pinrow"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b class="t16">Project brief.pdf</b><span style="flex:1"></span><span class="chip v" style="">Pinned</span></div><i class="sk" style="width:70%;height:10px;margin-top:24px"></i><i class="sk" style="width:88%;height:10px;margin-top:12px"></i><i class="sk" style="width:52%;height:10px;margin-top:12px"></i></div></div><div class="cap"><time>3.4s</time><span>The brief pins itself under the name.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:50px;top:48px;width:380px;height:384px;"><div class="row" style=""><b style="font-size:20px"><span style="font-size:20px;color:#7650c9;font-weight:600">#</span> launch-plan</b><span style="flex:1"></span><span class="stack"><span class="who" style="width:30px;height:30px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_357u56)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_357u56)"/>
+<path d="M225.739 85.4986C245.913 60.8613 266.087 60.8613 286.261 85.4986C333.333 145.972 403.942 229.963 403.942 307.234C403.942 379.467 350.145 444.979 306.435 444.979C286.261 444.979 282.899 433.221 282.899 416.422C282.899 382.826 229.101 382.826 229.101 416.422C229.101 433.221 225.739 444.979 205.565 444.979C161.855 444.979 108.058 379.467 108.058 307.234C108.058 229.963 178.667 145.972 225.739 85.4986ZM188.821 251.33C178.23 253.715 169.286 259.259 162.864 267.456C159.636 271.555 156.341 277.972 154.828 283.179C153.954 286.169 153.55 289.361 153.348 295.14C153.113 301.624 153.248 303.908 154.155 308.175C157.182 322.454 165.621 333.843 177.322 339.453C180.079 340.764 184.08 342.242 186.198 342.712C191.275 343.854 200.152 343.888 204.96 342.746C217.905 339.756 228.026 331.76 234.246 319.665C236.162 315.869 238.146 309.049 238.146 306.126C238.146 304.547 237.978 304.312 237.171 304.647C231.959 306.764 225.033 307.537 220.09 306.562C218.275 306.193 215.215 305.151 213.299 304.278C209.768 302.665 204.254 297.895 204.254 296.484C204.254 296.08 206.204 293.258 208.558 290.235C214.038 283.213 214.475 282.642 214.206 282.373C214.072 282.272 210.138 281.97 205.431 281.701C198.336 281.332 196.79 281.096 196.285 280.357C195.882 279.685 195.882 277.972 196.353 274.377C196.857 270.48 197.496 268.397 199.042 265.273C201.362 260.67 204.926 256.907 208.86 254.891C210.306 254.152 211.483 253.379 211.483 253.144C211.483 252.943 210.172 252.372 208.558 251.901C204.456 250.658 193.293 250.356 188.821 251.33ZM310.301 251.532C304.451 252.741 297.693 255.832 292.515 259.696C285.185 265.105 278.527 275.284 275.972 284.96C274.325 291.108 273.955 300.952 275.098 307.335C277.754 322.118 285.79 333.708 297.424 339.487C303.846 342.679 313.126 344.19 320.825 343.35C326.104 342.779 332.863 340.562 337.469 337.908C341.638 335.556 350.178 327.191 352.566 323.159C353.608 321.446 355.054 318.556 355.827 316.675C357.34 313.013 359.223 305.051 358.685 304.547C358.483 304.345 356.769 304.748 354.818 305.42C352.028 306.361 349.977 306.596 345.169 306.63C340.192 306.63 338.41 306.428 335.72 305.454C331.618 303.976 327.113 300.985 325.129 298.466C323.919 296.92 323.751 296.349 324.221 295.375C324.524 294.737 326.81 291.679 329.298 288.555C331.787 285.43 333.703 282.642 333.602 282.306C333.468 281.903 330.509 281.668 325.163 281.567C319.783 281.466 316.623 281.164 316.118 280.76C315.479 280.257 315.378 279.215 315.647 276.023C316.32 268.296 318.371 263.794 323.549 258.721C325.499 256.806 328.223 254.791 329.702 254.152L332.392 252.976L330.643 252.271C328.189 251.297 322.439 250.457 318.505 250.49C316.656 250.524 312.991 250.994 310.301 251.532Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_357u56" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#486BED"/>
+<stop offset="0.932692" stop-color="#A2B4F6"/>
+</linearGradient>
+<clipPath id="clip0_17_357u56">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u57)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u57)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u57" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u57">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</span></div><div class="hr" style="margin:14px 0"></div><div class="pinrow"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b class="t16">Project brief.pdf</b><span style="flex:1"></span><span class="chip v" style="">Pinned</span></div><div class="cm" style="margin-top:16px"><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b><div style="font-size:15px;line-height:1.4">What do we need before launch?</div></div></div><div class="cm" style="margin-top:14px"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_357u58)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_357u58)"/>
+<path d="M225.739 85.4986C245.913 60.8613 266.087 60.8613 286.261 85.4986C333.333 145.972 403.942 229.963 403.942 307.234C403.942 379.467 350.145 444.979 306.435 444.979C286.261 444.979 282.899 433.221 282.899 416.422C282.899 382.826 229.101 382.826 229.101 416.422C229.101 433.221 225.739 444.979 205.565 444.979C161.855 444.979 108.058 379.467 108.058 307.234C108.058 229.963 178.667 145.972 225.739 85.4986ZM188.821 251.33C178.23 253.715 169.286 259.259 162.864 267.456C159.636 271.555 156.341 277.972 154.828 283.179C153.954 286.169 153.55 289.361 153.348 295.14C153.113 301.624 153.248 303.908 154.155 308.175C157.182 322.454 165.621 333.843 177.322 339.453C180.079 340.764 184.08 342.242 186.198 342.712C191.275 343.854 200.152 343.888 204.96 342.746C217.905 339.756 228.026 331.76 234.246 319.665C236.162 315.869 238.146 309.049 238.146 306.126C238.146 304.547 237.978 304.312 237.171 304.647C231.959 306.764 225.033 307.537 220.09 306.562C218.275 306.193 215.215 305.151 213.299 304.278C209.768 302.665 204.254 297.895 204.254 296.484C204.254 296.08 206.204 293.258 208.558 290.235C214.038 283.213 214.475 282.642 214.206 282.373C214.072 282.272 210.138 281.97 205.431 281.701C198.336 281.332 196.79 281.096 196.285 280.357C195.882 279.685 195.882 277.972 196.353 274.377C196.857 270.48 197.496 268.397 199.042 265.273C201.362 260.67 204.926 256.907 208.86 254.891C210.306 254.152 211.483 253.379 211.483 253.144C211.483 252.943 210.172 252.372 208.558 251.901C204.456 250.658 193.293 250.356 188.821 251.33ZM310.301 251.532C304.451 252.741 297.693 255.832 292.515 259.696C285.185 265.105 278.527 275.284 275.972 284.96C274.325 291.108 273.955 300.952 275.098 307.335C277.754 322.118 285.79 333.708 297.424 339.487C303.846 342.679 313.126 344.19 320.825 343.35C326.104 342.779 332.863 340.562 337.469 337.908C341.638 335.556 350.178 327.191 352.566 323.159C353.608 321.446 355.054 318.556 355.827 316.675C357.34 313.013 359.223 305.051 358.685 304.547C358.483 304.345 356.769 304.748 354.818 305.42C352.028 306.361 349.977 306.596 345.169 306.63C340.192 306.63 338.41 306.428 335.72 305.454C331.618 303.976 327.113 300.985 325.129 298.466C323.919 296.92 323.751 296.349 324.221 295.375C324.524 294.737 326.81 291.679 329.298 288.555C331.787 285.43 333.703 282.642 333.602 282.306C333.468 281.903 330.509 281.668 325.163 281.567C319.783 281.466 316.623 281.164 316.118 280.76C315.479 280.257 315.378 279.215 315.647 276.023C316.32 268.296 318.371 263.794 323.549 258.721C325.499 256.806 328.223 254.791 329.702 254.152L332.392 252.976L330.643 252.271C328.189 251.297 322.439 250.457 318.505 250.49C316.656 250.524 312.991 250.994 310.301 251.532Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_357u58" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#486BED"/>
+<stop offset="0.932692" stop-color="#A2B4F6"/>
+</linearGradient>
+<clipPath id="clip0_17_357u58">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div><b>Planner</b><div style="font-size:15px;line-height:1.4">From the brief: final pricing, a date, and sign-off from Sam.</div></div></div><div class="cm" style="margin-top:14px"><span class="who" style="width:32px;height:32px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div><b>Sam</b><div style="font-size:15px;line-height:1.4">I can sign off today.</div></div></div></div></div><div class="cap"><time>4.6s</time><span>The first question gets an answer straight from the brief. Hold 1.8 s.</span></div></div></div><div class="sb"><div class="info"><h2>Genius is one @ away</h2><p class="body">Mention an agent beside a question or a file. It joins the thread, does the reading and comes back with answers.</p><dl><dt>Replaces</dt><dd>Bring an agent into the thread</dd><dt>The idea</dt><dd>Type @ and the agent physically jumps out of the menu and into the conversation.</dd><dt>What plays there now</dt><dd>A message box with an @Researcher menu, then a “Summary is ready” reply.</dd><dt>Loop length and still image</dt><dd>7.5 s. Last frame for reduced motion.</dd></dl><div class="flag"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.3666 4.46232L2.7525 17.6551C2.58703 17.9417 2.49995 18.2668 2.5 18.5977C2.50005 18.9287 2.58724 19.2537 2.7528 19.5403C2.91836 19.8268 3.15645 20.0647 3.44313 20.2301C3.7298 20.3954 4.05496 20.4823 4.38589 20.4821H19.6141C19.945 20.4823 20.2702 20.3954 20.5569 20.2301C20.8435 20.0647 21.0816 19.8268 21.2472 19.5403C21.4128 19.2537 21.4999 18.9287 21.5 18.5977C21.5001 18.2668 21.413 17.9417 21.2475 17.6551L13.6334 4.46232C13.4681 4.17524 13.2301 3.93679 12.9434 3.77099C12.6566 3.60518 12.3312 3.51788 12 3.51788C11.6688 3.51788 11.3434 3.60518 11.0566 3.77099C10.7699 3.93679 10.5319 4.17524 10.3666 4.46232Z"
+        stroke="#8a5a00"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M11.9947 7.57839L11.9947 13.8552"
+        stroke="#8a5a00"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M12.0433 17.3258L12.0344 17.3258"
+        stroke="#8a5a00"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span>Shows page numbers in the answer. Confirm agents cite pages.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:36px;width:392px;height:150px;"><div class="cm" style=""><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b><div style="font-size:15px;line-height:1.4">Can someone pull the open questions?</div></div></div><div style="margin-left:42px"><div class="fil" style="margin-top:8px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Launch brief.pdf</b></div></div></div><div class="abs card comp" style="left:44px;top:396px;width:392px;height:52px;"><span style="font-size:16px;white-space:nowrap" class="mut">Reply in #launch-plan</span><span style="flex:1"></span><span class="send" style="background:#d5d7db"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M12 4L12 20"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M19.6606 11.0325L13.0877 4.45962C12.9454 4.31608 12.776 4.20207 12.5892 4.12433C12.4025 4.04647 12.2023 4.00642 12 4.00642C11.7977 4.00642 11.5975 4.04647 11.4108 4.12433C11.224 4.20207 11.0546 4.31608 10.9122 4.45962L4.3394 11.0325"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg></span></div></div><div class="cap"><time>0.0s</time><span>Maya posts a file with a question.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:36px;width:392px;height:150px;"><div class="cm" style=""><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b><div style="font-size:15px;line-height:1.4">Can someone pull the open questions?</div></div></div><div style="margin-left:42px"><div class="fil" style="margin-top:8px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Launch brief.pdf</b></div></div></div><div class="abs card comp" style="left:44px;top:396px;width:392px;height:52px;"><span style="font-size:16px;white-space:nowrap" class="">@Re<i class="caret"></i></span><span style="flex:1"></span><span class="send" style="background:#202020"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M12 4L12 20"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M19.6606 11.0325L13.0877 4.45962C12.9454 4.31608 12.776 4.20207 12.5892 4.12433C12.4025 4.04647 12.2023 4.00642 12 4.00642C11.7977 4.00642 11.5975 4.04647 11.4108 4.12433C11.224 4.20207 11.0546 4.31608 10.9122 4.45962L4.3394 11.0325"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg></span></div><div class="abs card pop" style="left:44px;top:216px;width:268px;height:168px;padding:8px;"><div class="pk sel"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u59)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u59)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u59" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u59">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<b class="t16">Researcher</b></div><div class="pk "><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_517u60)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_517u60)"/>
+<path d="M162.964 165.468C128.506 158.504 118.168 127.166 142.289 116.719C169.855 106.273 207.759 120.201 231.88 134.13C224.988 99.3094 238.771 74.9353 256 74.9353C280.121 74.9353 290.458 102.791 280.121 134.13C311.133 116.719 349.037 106.273 373.157 120.201C393.832 130.648 380.049 155.022 349.037 165.468C404.169 182.878 424.844 231.626 407.615 283.856C396.532 325.64 381.026 360.461 363.108 398.763C351.392 423.137 337.264 437.065 312.454 437.065H305.563C288.678 437.065 281.787 427.315 281.787 411.646C281.787 390.754 270.071 376.13 255.943 376.13C241.816 376.13 230.789 390.754 230.789 411.646C230.789 427.315 223.898 437.065 207.013 437.065H197.71C172.211 437.065 158.083 423.137 146.367 398.763C128.449 360.461 115.355 325.64 104.385 283.856C87.1563 231.626 107.831 182.878 162.964 165.468ZM188.563 219.937C177.925 222.339 168.959 227.959 162.485 236.288C159.246 240.453 155.958 246.961 154.425 252.243C153.543 255.279 153.147 258.518 152.937 264.385C152.702 270.994 152.843 273.299 153.75 277.634C156.785 292.133 165.272 303.711 177.019 309.383C179.779 310.716 183.794 312.21 185.94 312.701C191.009 313.864 199.92 313.885 204.758 312.746C217.762 309.689 227.931 301.576 234.15 289.299C236.101 285.441 238.079 278.525 238.079 275.552C238.079 273.953 237.924 273.713 237.103 274.051C231.869 276.203 224.919 276.99 219.957 275.99C218.117 275.618 215.04 274.58 213.121 273.685C209.596 272.035 204.065 267.198 204.065 265.767C204.065 265.342 206.009 262.48 208.386 259.405C213.886 252.295 214.306 251.71 214.041 251.446C213.92 251.327 209.958 251.024 205.237 250.77C198.107 250.391 196.553 250.154 196.061 249.377C195.64 248.716 195.657 246.961 196.119 243.315C196.622 239.373 197.249 237.236 198.834 234.067C201.16 229.411 204.73 225.588 208.665 223.544C210.123 222.789 211.312 221.991 211.312 221.775C211.312 221.559 209.995 220.981 208.386 220.494C204.248 219.24 193.049 218.924 188.563 219.937ZM310.516 220.125C304.655 221.347 297.842 224.505 292.653 228.398C285.3 233.917 278.629 244.231 276.048 254.071C274.411 260.307 274.029 270.294 275.173 276.784C277.822 291.799 285.889 303.544 297.591 309.421C304.028 312.652 313.362 314.216 321.077 313.352C326.391 312.757 333.169 310.521 337.793 307.837C341.956 305.42 350.532 296.949 352.954 292.857C353.985 291.12 355.456 288.16 356.225 286.276C357.748 282.544 359.615 274.472 359.078 273.939C358.895 273.758 357.145 274.155 355.194 274.827C352.386 275.788 350.356 276.046 345.508 276.06C340.532 276.074 338.744 275.848 336.029 274.859C331.901 273.358 327.376 270.339 325.398 267.773C324.189 266.206 324.013 265.614 324.475 264.646C324.785 263.991 327.083 260.871 329.578 257.713C332.073 254.555 334.02 251.7 333.91 251.366C333.779 250.972 330.805 250.707 325.426 250.606C320.027 250.509 316.867 250.223 316.343 249.795C315.709 249.273 315.612 248.246 315.892 244.98C316.563 237.141 318.628 232.563 323.803 227.441C325.767 225.498 328.496 223.447 329.999 222.785L332.683 221.605L330.929 220.891C328.472 219.892 322.711 219.032 318.745 219.073C316.901 219.091 313.2 219.564 310.516 220.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_517u60" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C3437E"/>
+<stop offset="0.932692" stop-color="#E09FBD"/>
+</linearGradient>
+<clipPath id="clip0_17_517u60">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<b class="t16">Reporter</b></div><div class="pk "><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_357u61)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_357u61)"/>
+<path d="M225.739 85.4986C245.913 60.8613 266.087 60.8613 286.261 85.4986C333.333 145.972 403.942 229.963 403.942 307.234C403.942 379.467 350.145 444.979 306.435 444.979C286.261 444.979 282.899 433.221 282.899 416.422C282.899 382.826 229.101 382.826 229.101 416.422C229.101 433.221 225.739 444.979 205.565 444.979C161.855 444.979 108.058 379.467 108.058 307.234C108.058 229.963 178.667 145.972 225.739 85.4986ZM188.821 251.33C178.23 253.715 169.286 259.259 162.864 267.456C159.636 271.555 156.341 277.972 154.828 283.179C153.954 286.169 153.55 289.361 153.348 295.14C153.113 301.624 153.248 303.908 154.155 308.175C157.182 322.454 165.621 333.843 177.322 339.453C180.079 340.764 184.08 342.242 186.198 342.712C191.275 343.854 200.152 343.888 204.96 342.746C217.905 339.756 228.026 331.76 234.246 319.665C236.162 315.869 238.146 309.049 238.146 306.126C238.146 304.547 237.978 304.312 237.171 304.647C231.959 306.764 225.033 307.537 220.09 306.562C218.275 306.193 215.215 305.151 213.299 304.278C209.768 302.665 204.254 297.895 204.254 296.484C204.254 296.08 206.204 293.258 208.558 290.235C214.038 283.213 214.475 282.642 214.206 282.373C214.072 282.272 210.138 281.97 205.431 281.701C198.336 281.332 196.79 281.096 196.285 280.357C195.882 279.685 195.882 277.972 196.353 274.377C196.857 270.48 197.496 268.397 199.042 265.273C201.362 260.67 204.926 256.907 208.86 254.891C210.306 254.152 211.483 253.379 211.483 253.144C211.483 252.943 210.172 252.372 208.558 251.901C204.456 250.658 193.293 250.356 188.821 251.33ZM310.301 251.532C304.451 252.741 297.693 255.832 292.515 259.696C285.185 265.105 278.527 275.284 275.972 284.96C274.325 291.108 273.955 300.952 275.098 307.335C277.754 322.118 285.79 333.708 297.424 339.487C303.846 342.679 313.126 344.19 320.825 343.35C326.104 342.779 332.863 340.562 337.469 337.908C341.638 335.556 350.178 327.191 352.566 323.159C353.608 321.446 355.054 318.556 355.827 316.675C357.34 313.013 359.223 305.051 358.685 304.547C358.483 304.345 356.769 304.748 354.818 305.42C352.028 306.361 349.977 306.596 345.169 306.63C340.192 306.63 338.41 306.428 335.72 305.454C331.618 303.976 327.113 300.985 325.129 298.466C323.919 296.92 323.751 296.349 324.221 295.375C324.524 294.737 326.81 291.679 329.298 288.555C331.787 285.43 333.703 282.642 333.602 282.306C333.468 281.903 330.509 281.668 325.163 281.567C319.783 281.466 316.623 281.164 316.118 280.76C315.479 280.257 315.378 279.215 315.647 276.023C316.32 268.296 318.371 263.794 323.549 258.721C325.499 256.806 328.223 254.791 329.702 254.152L332.392 252.976L330.643 252.271C328.189 251.297 322.439 250.457 318.505 250.49C316.656 250.524 312.991 250.994 310.301 251.532Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_357u61" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#486BED"/>
+<stop offset="0.932692" stop-color="#A2B4F6"/>
+</linearGradient>
+<clipPath id="clip0_17_357u61">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<b class="t16">Planner</b></div></div><div class="abs " style="left:250px;top:244px;"><svg style="position:relative;display:block" width="24" height="26" viewBox="0 0 24 26"><path d="M3 2.5v18l5-4.4 3.3 7.2 4.3-2-3.2-7 6.6-.4z" fill="#1a1a1a" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="tag">You</span></div></div><div class="cap"><time>0.8s</time><span>You type @Re. The menu opens with Researcher on top.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:36px;width:392px;height:150px;"><div class="cm" style=""><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b><div style="font-size:15px;line-height:1.4">Can someone pull the open questions?</div></div></div><div style="margin-left:42px"><div class="fil" style="margin-top:8px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Launch brief.pdf</b></div></div></div><div class="abs card comp" style="left:44px;top:396px;width:392px;height:52px;"><span style="font-size:16px;white-space:nowrap" class=""><span class="men">@Researcher</span> list what’s still open</span><span style="flex:1"></span><span class="send" style="background:#202020"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M12 4L12 20"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M19.6606 11.0325L13.0877 4.45962C12.9454 4.31608 12.776 4.20207 12.5892 4.12433C12.4025 4.04647 12.2023 4.00642 12 4.00642C11.7977 4.00642 11.5975 4.04647 11.4108 4.12433C11.224 4.20207 11.0546 4.31608 10.9122 4.45962L4.3394 11.0325"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg></span></div><div class="abs " style="left:186px;top:232px;"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="84" height="84" style="flex:none;display:block;filter:drop-shadow(0 14px 20px #0e213e50)">
+<g clip-path="url(#clip0_17_447u62)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u62)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u62" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u62">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+</div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M118 392 C 100 330 120 280 172 270" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M118 392 C 100 330 120 280 172 270" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(176 269) rotate(-8)"/></svg></div><div class="cap"><time>2.0s</time><span>Researcher leaps from the message box, growing as it goes.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:36px;width:392px;height:208px;"><div class="cm" style=""><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b><div style="font-size:15px;line-height:1.4">Can someone pull the open questions?</div></div></div><div style="margin-left:42px"><div class="fil" style="margin-top:8px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Launch brief.pdf</b></div></div><div class="cm" style="margin-top:16px"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u63)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u63)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u63" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u63">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div><b>Researcher</b><div style="font-size:15px;line-height:1.4"><span class="mut">Reading Launch brief.pdf</span></div></div></div></div><div class="abs card comp" style="left:44px;top:396px;width:392px;height:52px;"><span style="font-size:16px;white-space:nowrap" class="mut">Reply in #launch-plan</span><span style="flex:1"></span><span class="send" style="background:#d5d7db"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M12 4L12 20"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M19.6606 11.0325L13.0877 4.45962C12.9454 4.31608 12.776 4.20207 12.5892 4.12433C12.4025 4.04647 12.2023 4.00642 12 4.00642C11.7977 4.00642 11.5975 4.04647 11.4108 4.12433C11.224 4.20207 11.0546 4.31608 10.9122 4.45962L4.3394 11.0325"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg></span></div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M84 370 C 60 340 56 300 58 262" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M84 370 C 60 340 56 300 58 262" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(58 257) rotate(-88)"/></svg></div><div class="cap"><time>3.0s</time><span>It lands as the next person in the thread and starts reading the file.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:36px;width:392px;height:356px;"><div class="cm" style=""><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b><div style="font-size:15px;line-height:1.4">Can someone pull the open questions?</div></div></div><div style="margin-left:42px"><div class="fil" style="margin-top:8px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Launch brief.pdf</b></div></div><div class="cm" style="margin-top:16px"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_447u64)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_447u64)"/>
+<path d="M108.204 272.587C108.204 188.463 182.564 136.694 263.39 130.223C318.352 126.987 357.149 114.045 402.411 88.1609C415.343 81.6898 428.276 91.3964 425.043 107.574C412.11 165.814 431.509 217.583 408.877 275.822C393.595 319.093 367.731 351.449 335.4 374.097C322.468 383.804 328.934 403.217 316.002 416.16C303.07 429.102 270.739 429.102 264.273 416.16C257.807 403.217 264.273 387.04 248.108 387.04C231.942 387.04 238.408 403.217 231.942 416.16C225.476 429.102 196.379 429.102 183.447 416.16C173.747 406.453 180.214 390.275 167.281 383.804C157.582 380.568 151.116 377.333 147 372.889L114.67 408.48C101.737 421.422 79.1061 405.244 88.8053 389.067L127.602 343.769C114.67 321.12 108.204 298.471 108.204 272.587ZM195.564 215.528C185.376 217.806 176.79 223.135 170.585 231.036C167.485 234.987 164.336 241.16 162.868 246.172C162.024 249.052 161.643 252.125 161.442 257.69C161.216 263.958 161.352 266.145 162.221 270.257C165.131 284.012 173.256 294.993 184.507 300.374C187.151 301.639 190.999 303.056 193.055 303.522C197.908 304.625 206.443 304.645 211.076 303.564C223.533 300.665 233.271 292.968 239.226 281.323C241.098 277.663 242.993 271.102 242.993 268.28C242.993 266.766 242.844 266.536 242.058 266.857C237.044 268.902 230.387 269.646 225.634 268.698C223.872 268.345 220.927 267.362 219.088 266.511C215.709 264.945 210.413 260.36 210.413 259.001C210.413 258.596 212.275 255.882 214.552 252.967C219.821 246.224 220.222 245.664 219.967 245.418C219.851 245.305 216.058 245.014 211.535 244.777C204.707 244.415 203.216 244.192 202.744 243.454C202.344 242.823 202.36 241.16 202.803 237.705C203.284 233.964 203.886 231.939 205.402 228.933C207.63 224.516 211.05 220.889 214.82 218.951C216.213 218.233 217.355 217.476 217.355 217.272C217.355 217.065 216.094 216.518 214.552 216.055C210.588 214.865 199.861 214.567 195.564 215.528ZM312.374 215.706C306.758 216.864 300.234 219.86 295.261 223.552C288.22 228.791 281.831 238.572 279.358 247.906C277.79 253.821 277.425 263.294 278.521 269.448C281.059 283.695 288.786 294.835 299.995 300.409C306.157 303.477 315.099 304.959 322.49 304.14C327.579 303.577 334.071 301.454 338.5 298.908C342.487 296.614 350.702 288.577 353.023 284.698C354.006 283.051 355.416 280.242 356.153 278.456C357.611 274.917 359.402 267.258 358.888 266.753C358.71 266.578 357.035 266.96 355.167 267.594C352.477 268.507 350.53 268.753 345.891 268.766C341.122 268.779 339.409 268.562 336.809 267.627C332.855 266.2 328.523 263.336 326.625 260.903C325.468 259.418 325.3 258.855 325.743 257.936C326.04 257.315 328.239 254.358 330.628 251.362C333.02 248.366 334.886 245.657 334.779 245.34C334.653 244.968 331.808 244.716 326.654 244.622C321.482 244.525 318.455 244.256 317.951 243.849C317.346 243.354 317.253 242.383 317.521 239.283C318.164 231.845 320.143 227.503 325.099 222.646C326.981 220.802 329.593 218.857 331.035 218.23L333.605 217.11L331.924 216.431C329.571 215.483 324.052 214.667 320.253 214.706C318.491 214.726 314.944 215.175 312.374 215.706Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_447u64" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#28965A"/>
+<stop offset="0.932692" stop-color="#91C9AB"/>
+</linearGradient>
+<clipPath id="clip0_17_447u64">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div><b>Researcher</b><div style="font-size:15px;line-height:1.4">Three are still open:</div></div></div><div style="margin:8px 0 0 42px"><div class="qi"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M21.25 12C21.2516 13.2141 21.0135 14.4167 20.5493 15.5389C20.0852 16.6611 19.4041 17.6809 18.545 18.54C17.6859 19.3991 16.6656 20.0806 15.5426 20.5456C14.4196 21.0106 13.2158 21.25 12 21.25C10.6915 21.2531 9.39742 20.9767 8.20459 20.4394L4.33751 21.0116C4.14525 21.0433 3.94812 21.0275 3.76336 20.9656C3.57861 20.9037 3.41183 20.7976 3.27761 20.6565C3.14339 20.5154 3.04581 20.3436 2.99339 20.1562C2.94096 19.9687 2.93529 19.7713 2.97688 19.5812L3.51397 15.6595C3.00433 14.5069 2.74404 13.2599 2.7501 12C2.74854 10.7858 2.98663 9.58326 3.45079 8.46107C3.91494 7.33888 4.59603 6.31908 5.45513 5.45998C6.31422 4.60088 7.33446 3.91935 8.45749 3.45434C9.58052 2.98934 10.7843 2.75 12 2.75C13.2158 2.75 14.4196 2.98934 15.5426 3.45434C16.6656 3.91935 17.6859 4.60088 18.545 5.45998C19.4041 6.31908 20.0852 7.33888 20.5493 8.46107C21.0135 9.58326 21.2516 10.7858 21.25 12Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span>Who signs off pricing?</span><span class="mut">p. 2</span></div><div class="qi"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M21.25 12C21.2516 13.2141 21.0135 14.4167 20.5493 15.5389C20.0852 16.6611 19.4041 17.6809 18.545 18.54C17.6859 19.3991 16.6656 20.0806 15.5426 20.5456C14.4196 21.0106 13.2158 21.25 12 21.25C10.6915 21.2531 9.39742 20.9767 8.20459 20.4394L4.33751 21.0116C4.14525 21.0433 3.94812 21.0275 3.76336 20.9656C3.57861 20.9037 3.41183 20.7976 3.27761 20.6565C3.14339 20.5154 3.04581 20.3436 2.99339 20.1562C2.94096 19.9687 2.93529 19.7713 2.97688 19.5812L3.51397 15.6595C3.00433 14.5069 2.74404 13.2599 2.7501 12C2.74854 10.7858 2.98663 9.58326 3.45079 8.46107C3.91494 7.33888 4.59603 6.31908 5.45513 5.45998C6.31422 4.60088 7.33446 3.91935 8.45749 3.45434C9.58052 2.98934 10.7843 2.75 12 2.75C13.2158 2.75 14.4196 2.98934 15.5426 3.45434C16.6656 3.91935 17.6859 4.60088 18.545 5.45998C19.4041 6.31908 20.0852 7.33888 20.5493 8.46107C21.0135 9.58326 21.2516 10.7858 21.25 12Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span>Is the date fixed?</span><span class="mut">p. 4</span></div><div class="qi"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M21.25 12C21.2516 13.2141 21.0135 14.4167 20.5493 15.5389C20.0852 16.6611 19.4041 17.6809 18.545 18.54C17.6859 19.3991 16.6656 20.0806 15.5426 20.5456C14.4196 21.0106 13.2158 21.25 12 21.25C10.6915 21.2531 9.39742 20.9767 8.20459 20.4394L4.33751 21.0116C4.14525 21.0433 3.94812 21.0275 3.76336 20.9656C3.57861 20.9037 3.41183 20.7976 3.27761 20.6565C3.14339 20.5154 3.04581 20.3436 2.99339 20.1562C2.94096 19.9687 2.93529 19.7713 2.97688 19.5812L3.51397 15.6595C3.00433 14.5069 2.74404 13.2599 2.7501 12C2.74854 10.7858 2.98663 9.58326 3.45079 8.46107C3.91494 7.33888 4.59603 6.31908 5.45513 5.45998C6.31422 4.60088 7.33446 3.91935 8.45749 3.45434C9.58052 2.98934 10.7843 2.75 12 2.75C13.2158 2.75 14.4196 2.98934 15.5426 3.45434C16.6656 3.91935 17.6859 4.60088 18.545 5.45998C19.4041 6.31908 20.0852 7.33888 20.5493 8.46107C21.0135 9.58326 21.2516 10.7858 21.25 12Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span>Which regions go first?</span><span class="mut">p. 7</span></div></div></div><div class="abs card comp" style="left:44px;top:408px;width:392px;height:52px;"><span style="font-size:16px;white-space:nowrap" class="mut">Reply in #launch-plan</span><span style="flex:1"></span><span class="send" style="background:#d5d7db"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M12 4L12 20"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      ></path>
+      <path
+        d="M19.6606 11.0325L13.0877 4.45962C12.9454 4.31608 12.776 4.20207 12.5892 4.12433C12.4025 4.04647 12.2023 4.00642 12 4.00642C11.7977 4.00642 11.5975 4.04647 11.4108 4.12433C11.224 4.20207 11.0546 4.31608 10.9122 4.45962L4.3394 11.0325"
+        stroke="#fff"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg></span></div></div><div class="cap"><time>4.6s</time><span>It answers with three points and the pages they came from. Hold 2 s.</span></div></div></div><div class="sb"><div class="info"><h2>Go deep. Keep the momentum.</h2><p class="body">Chase the details in a thread while the project races ahead. The answer finds its way back to everyone.</p><dl><dt>Replaces</dt><dd>Keep side conversations connected</dd><dt>The idea</dt><dd>The channel slides over to make room for a thread, keeps moving, then folds the answer back in.</dd><dt>What plays there now</dt><dd>A message and a follow-up thread joined by a line, with reply counts ticking up.</dd><dt>Loop length and still image</dt><dd>8 s. Last frame for reduced motion.</dd></dl><div class="flag"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.3666 4.46232L2.7525 17.6551C2.58703 17.9417 2.49995 18.2668 2.5 18.5977C2.50005 18.9287 2.58724 19.2537 2.7528 19.5403C2.91836 19.8268 3.15645 20.0647 3.44313 20.2301C3.7298 20.3954 4.05496 20.4823 4.38589 20.4821H19.6141C19.945 20.4823 20.2702 20.3954 20.5569 20.2301C20.8435 20.0647 21.0816 19.8268 21.2472 19.5403C21.4128 19.2537 21.4999 18.9287 21.5 18.5977C21.5001 18.2668 21.413 17.9417 21.2475 17.6551L13.6334 4.46232C13.4681 4.17524 13.2301 3.93679 12.9434 3.77099C12.6566 3.60518 12.3312 3.51788 12 3.51788C11.6688 3.51788 11.3434 3.60518 11.0566 3.77099C10.7699 3.93679 10.5319 4.17524 10.3666 4.46232Z"
+        stroke="#8a5a00"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M11.9947 7.57839L11.9947 13.8552"
+        stroke="#8a5a00"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M12.0433 17.3258L12.0344 17.3258"
+        stroke="#8a5a00"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span>Shows an agent posting the thread’s answer to the channel. Confirm it does this.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:40px;width:392px;height:400px;"><b style="font-size:18px"><span style="font-size:18px;color:#7650c9;font-weight:600">#</span> launch-plan</b><div class="hr" style="margin:12px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Homepage copy is in.</div></div></div><div class=""><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div></div></div><div class="abs " style="left:214px;top:204px;"><svg style="position:relative;display:block" width="24" height="26" viewBox="0 0 24 26"><path d="M3 2.5v18l5-4.4 3.3 7.2 4.3-2-3.2-7 6.6-.4z" fill="#1a1a1a" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="tag">You</span></div><div class="abs " style="left:278px;top:166px;"><span class="chip v" style=""><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M21.25 12C21.2516 13.2141 21.0135 14.4167 20.5493 15.5389C20.0852 16.6611 19.4041 17.6809 18.545 18.54C17.6859 19.3991 16.6656 20.0806 15.5426 20.5456C14.4196 21.0106 13.2158 21.25 12 21.25C10.6915 21.2531 9.39742 20.9767 8.20459 20.4394L4.33751 21.0116C4.14525 21.0433 3.94812 21.0275 3.76336 20.9656C3.57861 20.9037 3.41183 20.7976 3.27761 20.6565C3.14339 20.5154 3.04581 20.3436 2.99339 20.1562C2.94096 19.9687 2.93529 19.7713 2.97688 19.5812L3.51397 15.6595C3.00433 14.5069 2.74404 13.2599 2.7501 12C2.74854 10.7858 2.98663 9.58326 3.45079 8.46107C3.91494 7.33888 4.59603 6.31908 5.45513 5.45998C6.31422 4.60088 7.33446 3.91935 8.45749 3.45434C9.58052 2.98934 10.7843 2.75 12 2.75C13.2158 2.75 14.4196 2.98934 15.5426 3.45434C16.6656 3.91935 17.6859 4.60088 18.545 5.45998C19.4041 6.31908 20.0852 7.33888 20.5493 8.46107C21.0135 9.58326 21.2516 10.7858 21.25 12Z"
+        stroke="#5a34a6"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg>Reply in thread</span></div></div><div class="cap"><time>0.0s</time><span>Leo asks a side question. You choose “Reply in thread”.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:22px;top:40px;width:210px;height:400px;"><b style="font-size:18px"><span style="font-size:18px;color:#7650c9;font-weight:600">#</span> launch-plan</b><div class="hr" style="margin:12px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Homepage copy is in.</div></div></div><div class="hlrow"><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div></div></div><div class="abs card pad pop" style="left:246px;top:72px;width:214px;height:336px;padding:16px;"><b class="t16">Thread</b><div class="hr" style="margin:10px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:28px;height:28px;font-size:12px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div><div style="margin-top:22px"><i class="sk" style="width:80%;height:8px;"></i><i class="sk" style="width:56%;height:8px;"></i></div></div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M200 226 C 216 250 226 250 240 244" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M200 226 C 216 250 226 250 240 244" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(243 242) rotate(-20)"/></svg></div><div class="cap"><time>0.8s</time><span>The channel narrows and the thread slides out of Leo’s message.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:22px;top:40px;width:210px;height:400px;"><b style="font-size:18px"><span style="font-size:18px;color:#7650c9;font-weight:600">#</span> launch-plan</b><div class="hr" style="margin:12px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Homepage copy is in.</div></div></div><div class=""><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div style="min-width:0"><b>Maya</b><div style="font-size:15px;line-height:1.35">Design review at 2.</div></div></div></div><div class="abs card pad pop" style="left:246px;top:72px;width:214px;height:336px;padding:16px;"><b class="t16">Thread</b><div class="hr" style="margin:10px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:28px;height:28px;font-size:12px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div><div class="cm" style="margin-top:14px;"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_317u65)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_317u65)"/>
+<path d="M134.793 358.97C85.6552 358.97 66 322.935 66 280.348C66 234.485 102.034 198.45 147.897 198.45C164.276 142.759 203.586 110 259.276 110C321.517 110 367.379 149.311 380.483 201.726C432.897 205.002 446 247.589 446 283.624C446 326.211 413.241 358.97 370.655 358.97C331.345 358.97 337.897 401.557 305.138 401.557C282.207 401.557 282.207 388.453 282.207 375.35C282.207 349.142 229.793 349.142 229.793 375.35C229.793 388.453 229.793 401.557 206.862 401.557C174.103 401.557 180.655 358.97 134.793 358.97ZM187.973 215.714C176.999 218.171 167.794 223.904 161.111 232.388C157.77 236.614 154.396 243.264 152.823 248.637C151.906 251.749 151.48 255.025 151.284 261.02C151.022 267.768 151.186 270.094 152.103 274.517C155.248 289.291 163.994 301.084 176.082 306.883C178.932 308.226 183.06 309.766 185.254 310.257C190.496 311.436 199.668 311.469 204.648 310.323C218.046 307.178 228.529 298.922 234.917 286.408C236.915 282.477 238.979 275.434 238.979 272.387C238.979 270.782 238.815 270.52 237.963 270.88C232.558 273.075 225.417 273.862 220.306 272.846C218.406 272.453 215.229 271.405 213.263 270.487C209.627 268.817 203.927 263.87 203.927 262.429C203.927 262.003 205.925 259.087 208.382 255.942C214.049 248.702 214.475 248.08 214.213 247.818C214.082 247.72 209.987 247.392 205.139 247.13C197.801 246.737 196.196 246.508 195.704 245.721C195.246 245.033 195.279 243.264 195.737 239.53C196.261 235.533 196.917 233.338 198.554 230.128C200.946 225.378 204.615 221.48 208.677 219.383C210.184 218.63 211.396 217.811 211.396 217.581C211.396 217.352 210.053 216.795 208.382 216.271C204.123 214.993 192.592 214.698 187.973 215.714ZM313.57 215.911C307.542 217.155 300.499 220.366 295.16 224.33C287.592 229.964 280.713 240.48 278.06 250.504C276.389 256.86 275.996 267.048 277.175 273.665C279.894 288.964 288.215 300.921 300.27 306.916C306.887 310.224 316.486 311.797 324.446 310.912C329.917 310.323 336.894 308.029 341.677 305.31C345.936 302.853 354.78 294.205 357.27 290.045C358.351 288.276 359.858 285.262 360.644 283.329C362.217 279.529 364.149 271.306 363.592 270.749C363.396 270.553 361.594 270.979 359.596 271.667C356.68 272.649 354.584 272.912 349.604 272.912C344.494 272.944 342.627 272.715 339.842 271.699C335.584 270.16 330.932 267.08 328.901 264.46C327.656 262.887 327.46 262.265 327.951 261.282C328.279 260.627 330.637 257.449 333.192 254.206C335.78 250.996 337.779 248.08 337.648 247.752C337.517 247.359 334.47 247.065 328.934 246.966C323.365 246.868 320.122 246.573 319.565 246.147C318.91 245.623 318.811 244.575 319.106 241.233C319.794 233.24 321.923 228.588 327.263 223.347C329.261 221.381 332.079 219.285 333.618 218.63L336.403 217.417L334.601 216.697C332.046 215.681 326.117 214.797 322.054 214.829C320.154 214.862 316.322 215.321 313.57 215.911Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_317u65" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#13A8AF"/>
+<stop offset="1" stop-color="#87D3D6"/>
+</linearGradient>
+<clipPath id="clip0_17_317u65">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div style="min-width:0"><b>Coordinator</b><div style="font-size:15px;line-height:1.35">The venue has confirmed Jan 15.</div></div></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:28px;height:28px;font-size:12px;background:#e9b89a;color:#3a2c22;">M</span><div style="min-width:0"><b>Maya</b><div style="font-size:15px;line-height:1.35">Then it’s final.</div></div></div></div></div><div class="cap"><time>2.2s</time><span>Both sides move at once: replies on the right, new posts on the left.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:40px;width:392px;height:400px;"><b style="font-size:18px"><span style="font-size:18px;color:#7650c9;font-weight:600">#</span> launch-plan</b><div class="hr" style="margin:12px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Homepage copy is in.</div></div></div><div class=""><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div><div class="rep"><span class="who" style="width:20px;height:20px;font-size:8px;background:#e9b89a;color:#3a2c22;">M</span><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_317u66)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_317u66)"/>
+<path d="M134.793 358.97C85.6552 358.97 66 322.935 66 280.348C66 234.485 102.034 198.45 147.897 198.45C164.276 142.759 203.586 110 259.276 110C321.517 110 367.379 149.311 380.483 201.726C432.897 205.002 446 247.589 446 283.624C446 326.211 413.241 358.97 370.655 358.97C331.345 358.97 337.897 401.557 305.138 401.557C282.207 401.557 282.207 388.453 282.207 375.35C282.207 349.142 229.793 349.142 229.793 375.35C229.793 388.453 229.793 401.557 206.862 401.557C174.103 401.557 180.655 358.97 134.793 358.97ZM187.973 215.714C176.999 218.171 167.794 223.904 161.111 232.388C157.77 236.614 154.396 243.264 152.823 248.637C151.906 251.749 151.48 255.025 151.284 261.02C151.022 267.768 151.186 270.094 152.103 274.517C155.248 289.291 163.994 301.084 176.082 306.883C178.932 308.226 183.06 309.766 185.254 310.257C190.496 311.436 199.668 311.469 204.648 310.323C218.046 307.178 228.529 298.922 234.917 286.408C236.915 282.477 238.979 275.434 238.979 272.387C238.979 270.782 238.815 270.52 237.963 270.88C232.558 273.075 225.417 273.862 220.306 272.846C218.406 272.453 215.229 271.405 213.263 270.487C209.627 268.817 203.927 263.87 203.927 262.429C203.927 262.003 205.925 259.087 208.382 255.942C214.049 248.702 214.475 248.08 214.213 247.818C214.082 247.72 209.987 247.392 205.139 247.13C197.801 246.737 196.196 246.508 195.704 245.721C195.246 245.033 195.279 243.264 195.737 239.53C196.261 235.533 196.917 233.338 198.554 230.128C200.946 225.378 204.615 221.48 208.677 219.383C210.184 218.63 211.396 217.811 211.396 217.581C211.396 217.352 210.053 216.795 208.382 216.271C204.123 214.993 192.592 214.698 187.973 215.714ZM313.57 215.911C307.542 217.155 300.499 220.366 295.16 224.33C287.592 229.964 280.713 240.48 278.06 250.504C276.389 256.86 275.996 267.048 277.175 273.665C279.894 288.964 288.215 300.921 300.27 306.916C306.887 310.224 316.486 311.797 324.446 310.912C329.917 310.323 336.894 308.029 341.677 305.31C345.936 302.853 354.78 294.205 357.27 290.045C358.351 288.276 359.858 285.262 360.644 283.329C362.217 279.529 364.149 271.306 363.592 270.749C363.396 270.553 361.594 270.979 359.596 271.667C356.68 272.649 354.584 272.912 349.604 272.912C344.494 272.944 342.627 272.715 339.842 271.699C335.584 270.16 330.932 267.08 328.901 264.46C327.656 262.887 327.46 262.265 327.951 261.282C328.279 260.627 330.637 257.449 333.192 254.206C335.78 250.996 337.779 248.08 337.648 247.752C337.517 247.359 334.47 247.065 328.934 246.966C323.365 246.868 320.122 246.573 319.565 246.147C318.91 245.623 318.811 244.575 319.106 241.233C319.794 233.24 321.923 228.588 327.263 223.347C329.261 221.381 332.079 219.285 333.618 218.63L336.403 217.417L334.601 216.697C332.046 215.681 326.117 214.797 322.054 214.829C320.154 214.862 316.322 215.321 313.57 215.911Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_317u66" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#13A8AF"/>
+<stop offset="1" stop-color="#87D3D6"/>
+</linearGradient>
+<clipPath id="clip0_17_317u66">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<b style="font-size:13px;color:#5a34a6">2 replies</b></div></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div style="min-width:0"><b>Maya</b><div style="font-size:15px;line-height:1.35">Design review is at 2 today.</div></div></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Great, I’ll bring the new copy.</div></div></div></div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M414 330 C 400 270 330 238 216 236" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M414 330 C 400 270 330 238 216 236" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(211 236) rotate(180)"/></svg></div><div class="cap"><time>4.4s</time><span>The thread folds back into its message as “2 replies”.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card pad" style="left:44px;top:40px;width:392px;height:400px;"><b style="font-size:18px"><span style="font-size:18px;color:#7650c9;font-weight:600">#</span> launch-plan</b><div class="hr" style="margin:12px 0 0"></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Homepage copy is in.</div></div></div><div class=""><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div style="min-width:0"><b>Leo</b><div style="font-size:15px;line-height:1.35">Is the date final?</div></div></div><div class="rep"><span class="who" style="width:20px;height:20px;font-size:8px;background:#e9b89a;color:#3a2c22;">M</span><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_317u67)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_317u67)"/>
+<path d="M134.793 358.97C85.6552 358.97 66 322.935 66 280.348C66 234.485 102.034 198.45 147.897 198.45C164.276 142.759 203.586 110 259.276 110C321.517 110 367.379 149.311 380.483 201.726C432.897 205.002 446 247.589 446 283.624C446 326.211 413.241 358.97 370.655 358.97C331.345 358.97 337.897 401.557 305.138 401.557C282.207 401.557 282.207 388.453 282.207 375.35C282.207 349.142 229.793 349.142 229.793 375.35C229.793 388.453 229.793 401.557 206.862 401.557C174.103 401.557 180.655 358.97 134.793 358.97ZM187.973 215.714C176.999 218.171 167.794 223.904 161.111 232.388C157.77 236.614 154.396 243.264 152.823 248.637C151.906 251.749 151.48 255.025 151.284 261.02C151.022 267.768 151.186 270.094 152.103 274.517C155.248 289.291 163.994 301.084 176.082 306.883C178.932 308.226 183.06 309.766 185.254 310.257C190.496 311.436 199.668 311.469 204.648 310.323C218.046 307.178 228.529 298.922 234.917 286.408C236.915 282.477 238.979 275.434 238.979 272.387C238.979 270.782 238.815 270.52 237.963 270.88C232.558 273.075 225.417 273.862 220.306 272.846C218.406 272.453 215.229 271.405 213.263 270.487C209.627 268.817 203.927 263.87 203.927 262.429C203.927 262.003 205.925 259.087 208.382 255.942C214.049 248.702 214.475 248.08 214.213 247.818C214.082 247.72 209.987 247.392 205.139 247.13C197.801 246.737 196.196 246.508 195.704 245.721C195.246 245.033 195.279 243.264 195.737 239.53C196.261 235.533 196.917 233.338 198.554 230.128C200.946 225.378 204.615 221.48 208.677 219.383C210.184 218.63 211.396 217.811 211.396 217.581C211.396 217.352 210.053 216.795 208.382 216.271C204.123 214.993 192.592 214.698 187.973 215.714ZM313.57 215.911C307.542 217.155 300.499 220.366 295.16 224.33C287.592 229.964 280.713 240.48 278.06 250.504C276.389 256.86 275.996 267.048 277.175 273.665C279.894 288.964 288.215 300.921 300.27 306.916C306.887 310.224 316.486 311.797 324.446 310.912C329.917 310.323 336.894 308.029 341.677 305.31C345.936 302.853 354.78 294.205 357.27 290.045C358.351 288.276 359.858 285.262 360.644 283.329C362.217 279.529 364.149 271.306 363.592 270.749C363.396 270.553 361.594 270.979 359.596 271.667C356.68 272.649 354.584 272.912 349.604 272.912C344.494 272.944 342.627 272.715 339.842 271.699C335.584 270.16 330.932 267.08 328.901 264.46C327.656 262.887 327.46 262.265 327.951 261.282C328.279 260.627 330.637 257.449 333.192 254.206C335.78 250.996 337.779 248.08 337.648 247.752C337.517 247.359 334.47 247.065 328.934 246.966C323.365 246.868 320.122 246.573 319.565 246.147C318.91 245.623 318.811 244.575 319.106 241.233C319.794 233.24 321.923 228.588 327.263 223.347C329.261 221.381 332.079 219.285 333.618 218.63L336.403 217.417L334.601 216.697C332.046 215.681 326.117 214.797 322.054 214.829C320.154 214.862 316.322 215.321 313.57 215.911Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_317u67" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#13A8AF"/>
+<stop offset="1" stop-color="#87D3D6"/>
+</linearGradient>
+<clipPath id="clip0_17_317u67">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<b style="font-size:13px;color:#5a34a6">2 replies</b></div></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div style="min-width:0"><b>Maya</b><div style="font-size:15px;line-height:1.35">Design review is at 2 today.</div></div></div><div class="cm" style="margin-top:14px;"><span class="who" style="width:30px;height:30px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div style="min-width:0"><b>Sam</b><div style="font-size:15px;line-height:1.35">Great, I’ll bring the new copy.</div></div></div><div class="ans"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="30" height="30" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_317u68)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_317u68)"/>
+<path d="M134.793 358.97C85.6552 358.97 66 322.935 66 280.348C66 234.485 102.034 198.45 147.897 198.45C164.276 142.759 203.586 110 259.276 110C321.517 110 367.379 149.311 380.483 201.726C432.897 205.002 446 247.589 446 283.624C446 326.211 413.241 358.97 370.655 358.97C331.345 358.97 337.897 401.557 305.138 401.557C282.207 401.557 282.207 388.453 282.207 375.35C282.207 349.142 229.793 349.142 229.793 375.35C229.793 388.453 229.793 401.557 206.862 401.557C174.103 401.557 180.655 358.97 134.793 358.97ZM187.973 215.714C176.999 218.171 167.794 223.904 161.111 232.388C157.77 236.614 154.396 243.264 152.823 248.637C151.906 251.749 151.48 255.025 151.284 261.02C151.022 267.768 151.186 270.094 152.103 274.517C155.248 289.291 163.994 301.084 176.082 306.883C178.932 308.226 183.06 309.766 185.254 310.257C190.496 311.436 199.668 311.469 204.648 310.323C218.046 307.178 228.529 298.922 234.917 286.408C236.915 282.477 238.979 275.434 238.979 272.387C238.979 270.782 238.815 270.52 237.963 270.88C232.558 273.075 225.417 273.862 220.306 272.846C218.406 272.453 215.229 271.405 213.263 270.487C209.627 268.817 203.927 263.87 203.927 262.429C203.927 262.003 205.925 259.087 208.382 255.942C214.049 248.702 214.475 248.08 214.213 247.818C214.082 247.72 209.987 247.392 205.139 247.13C197.801 246.737 196.196 246.508 195.704 245.721C195.246 245.033 195.279 243.264 195.737 239.53C196.261 235.533 196.917 233.338 198.554 230.128C200.946 225.378 204.615 221.48 208.677 219.383C210.184 218.63 211.396 217.811 211.396 217.581C211.396 217.352 210.053 216.795 208.382 216.271C204.123 214.993 192.592 214.698 187.973 215.714ZM313.57 215.911C307.542 217.155 300.499 220.366 295.16 224.33C287.592 229.964 280.713 240.48 278.06 250.504C276.389 256.86 275.996 267.048 277.175 273.665C279.894 288.964 288.215 300.921 300.27 306.916C306.887 310.224 316.486 311.797 324.446 310.912C329.917 310.323 336.894 308.029 341.677 305.31C345.936 302.853 354.78 294.205 357.27 290.045C358.351 288.276 359.858 285.262 360.644 283.329C362.217 279.529 364.149 271.306 363.592 270.749C363.396 270.553 361.594 270.979 359.596 271.667C356.68 272.649 354.584 272.912 349.604 272.912C344.494 272.944 342.627 272.715 339.842 271.699C335.584 270.16 330.932 267.08 328.901 264.46C327.656 262.887 327.46 262.265 327.951 261.282C328.279 260.627 330.637 257.449 333.192 254.206C335.78 250.996 337.779 248.08 337.648 247.752C337.517 247.359 334.47 247.065 328.934 246.966C323.365 246.868 320.122 246.573 319.565 246.147C318.91 245.623 318.811 244.575 319.106 241.233C319.794 233.24 321.923 228.588 327.263 223.347C329.261 221.381 332.079 219.285 333.618 218.63L336.403 217.417L334.601 216.697C332.046 215.681 326.117 214.797 322.054 214.829C320.154 214.862 316.322 215.321 313.57 215.911Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_317u68" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#13A8AF"/>
+<stop offset="1" stop-color="#87D3D6"/>
+</linearGradient>
+<clipPath id="clip0_17_317u68">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div><b>Coordinator</b><div style="font-size:15px">Date is final: Friday, Jan 15.</div></div></div></div></div><div class="cap"><time>5.4s</time><span>The answer posts to the channel, so nobody has to go looking. Hold 1.8 s.</span></div></div></div><div class="sb"><div class="info"><h2>Your team’s memory, on demand</h2><p class="body">Search once and land on the moment everyone agreed, with the files and the people behind it.</p><dl><dt>Replaces</dt><dd>Find the decision later</dd><dt>The idea</dt><dd>Searching rewinds the channel. Weeks blur past and it stops on the exact message.</dd><dt>What plays there now</dt><dd>A search box above one result card.</dd><dt>Loop length and still image</dt><dd>7 s. Last frame for reduced motion.</dd></dl><div class="flag"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.3666 4.46232L2.7525 17.6551C2.58703 17.9417 2.49995 18.2668 2.5 18.5977C2.50005 18.9287 2.58724 19.2537 2.7528 19.5403C2.91836 19.8268 3.15645 20.0647 3.44313 20.2301C3.7298 20.3954 4.05496 20.4823 4.38589 20.4821H19.6141C19.945 20.4823 20.2702 20.3954 20.5569 20.2301C20.8435 20.0647 21.0816 19.8268 21.2472 19.5403C21.4128 19.2537 21.4999 18.9287 21.5 18.5977C21.5001 18.2668 21.413 17.9417 21.2475 17.6551L13.6334 4.46232C13.4681 4.17524 13.2301 3.93679 12.9434 3.77099C12.6566 3.60518 12.3312 3.51788 12 3.51788C11.6688 3.51788 11.3434 3.60518 11.0566 3.77099C10.7699 3.93679 10.5319 4.17524 10.3666 4.46232Z"
+        stroke="#8a5a00"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M11.9947 7.57839L11.9947 13.8552"
+        stroke="#8a5a00"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M12.0433 17.3258L12.0344 17.3258"
+        stroke="#8a5a00"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span>Shows a “Decision” label on a message. Confirm this exists.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card comp" style="left:44px;top:36px;width:392px;height:56px;"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.7828 18.8276C12.3741 18.8298 13.9302 18.3601 15.2544 17.4781C16.5785 16.596 17.6112 15.3413 18.2216 13.8726C18.832 12.4039 18.9929 10.7872 18.6837 9.2271C18.3746 7.66702 17.6093 6.23364 16.4849 5.10831C15.3604 3.98299 13.9272 3.2163 12.3666 2.90525C10.8061 2.5942 9.18823 2.75277 7.71786 3.3609C6.24748 3.96902 4.99062 4.99937 4.10632 6.32158C3.22202 7.64379 2.75 9.19844 2.75 10.7888C2.75 12.919 3.59596 14.9621 5.10209 16.4693C6.60821 17.9766 8.65135 18.8248 10.7828 18.8276Z"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.4883 16.491L21.25 21.25"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span style="font-size:17px;margin-left:10px" class="mut">Search #launch-plan</span></div><div class="abs card cm " style="left:60px;top:116px;width:360px;height:70px;padding:14px;opacity:1;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div><b>Sam</b> <span class="mut" style="font-size:13px">Today</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Homepage copy is approved.</div></div></div><div class="abs card cm " style="left:60px;top:200px;width:360px;height:70px;padding:14px;opacity:1;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div><b>Leo</b> <span class="mut" style="font-size:13px">Today</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Slides are in the folder.</div></div></div><div class="abs card cm " style="left:60px;top:284px;width:360px;height:70px;padding:14px;opacity:1;"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_517u69)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_517u69)"/>
+<path d="M162.964 165.468C128.506 158.504 118.168 127.166 142.289 116.719C169.855 106.273 207.759 120.201 231.88 134.13C224.988 99.3094 238.771 74.9353 256 74.9353C280.121 74.9353 290.458 102.791 280.121 134.13C311.133 116.719 349.037 106.273 373.157 120.201C393.832 130.648 380.049 155.022 349.037 165.468C404.169 182.878 424.844 231.626 407.615 283.856C396.532 325.64 381.026 360.461 363.108 398.763C351.392 423.137 337.264 437.065 312.454 437.065H305.563C288.678 437.065 281.787 427.315 281.787 411.646C281.787 390.754 270.071 376.13 255.943 376.13C241.816 376.13 230.789 390.754 230.789 411.646C230.789 427.315 223.898 437.065 207.013 437.065H197.71C172.211 437.065 158.083 423.137 146.367 398.763C128.449 360.461 115.355 325.64 104.385 283.856C87.1563 231.626 107.831 182.878 162.964 165.468ZM188.563 219.937C177.925 222.339 168.959 227.959 162.485 236.288C159.246 240.453 155.958 246.961 154.425 252.243C153.543 255.279 153.147 258.518 152.937 264.385C152.702 270.994 152.843 273.299 153.75 277.634C156.785 292.133 165.272 303.711 177.019 309.383C179.779 310.716 183.794 312.21 185.94 312.701C191.009 313.864 199.92 313.885 204.758 312.746C217.762 309.689 227.931 301.576 234.15 289.299C236.101 285.441 238.079 278.525 238.079 275.552C238.079 273.953 237.924 273.713 237.103 274.051C231.869 276.203 224.919 276.99 219.957 275.99C218.117 275.618 215.04 274.58 213.121 273.685C209.596 272.035 204.065 267.198 204.065 265.767C204.065 265.342 206.009 262.48 208.386 259.405C213.886 252.295 214.306 251.71 214.041 251.446C213.92 251.327 209.958 251.024 205.237 250.77C198.107 250.391 196.553 250.154 196.061 249.377C195.64 248.716 195.657 246.961 196.119 243.315C196.622 239.373 197.249 237.236 198.834 234.067C201.16 229.411 204.73 225.588 208.665 223.544C210.123 222.789 211.312 221.991 211.312 221.775C211.312 221.559 209.995 220.981 208.386 220.494C204.248 219.24 193.049 218.924 188.563 219.937ZM310.516 220.125C304.655 221.347 297.842 224.505 292.653 228.398C285.3 233.917 278.629 244.231 276.048 254.071C274.411 260.307 274.029 270.294 275.173 276.784C277.822 291.799 285.889 303.544 297.591 309.421C304.028 312.652 313.362 314.216 321.077 313.352C326.391 312.757 333.169 310.521 337.793 307.837C341.956 305.42 350.532 296.949 352.954 292.857C353.985 291.12 355.456 288.16 356.225 286.276C357.748 282.544 359.615 274.472 359.078 273.939C358.895 273.758 357.145 274.155 355.194 274.827C352.386 275.788 350.356 276.046 345.508 276.06C340.532 276.074 338.744 275.848 336.029 274.859C331.901 273.358 327.376 270.339 325.398 267.773C324.189 266.206 324.013 265.614 324.475 264.646C324.785 263.991 327.083 260.871 329.578 257.713C332.073 254.555 334.02 251.7 333.91 251.366C333.779 250.972 330.805 250.707 325.426 250.606C320.027 250.509 316.867 250.223 316.343 249.795C315.709 249.273 315.612 248.246 315.892 244.98C316.563 237.141 318.628 232.563 323.803 227.441C325.767 225.498 328.496 223.447 329.999 222.785L332.683 221.605L330.929 220.891C328.472 219.892 322.711 219.032 318.745 219.073C316.901 219.091 313.2 219.564 310.516 220.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_517u69" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C3437E"/>
+<stop offset="0.932692" stop-color="#E09FBD"/>
+</linearGradient>
+<clipPath id="clip0_17_517u69">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div><b>Reporter</b> <span class="mut" style="font-size:13px">Yesterday</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Weekly summary is ready.</div></div></div><div class="abs card cm " style="left:60px;top:368px;width:360px;height:70px;padding:14px;opacity:1;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b> <span class="mut" style="font-size:13px">Yesterday</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Thanks, everyone.</div></div></div></div><div class="cap"><time>0.0s</time><span>Today’s channel, busy with other things.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card comp" style="left:44px;top:36px;width:392px;height:56px;"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.7828 18.8276C12.3741 18.8298 13.9302 18.3601 15.2544 17.4781C16.5785 16.596 17.6112 15.3413 18.2216 13.8726C18.832 12.4039 18.9929 10.7872 18.6837 9.2271C18.3746 7.66702 17.6093 6.23364 16.4849 5.10831C15.3604 3.98299 13.9272 3.2163 12.3666 2.90525C10.8061 2.5942 9.18823 2.75277 7.71786 3.3609C6.24748 3.96902 4.99062 4.99937 4.10632 6.32158C3.22202 7.64379 2.75 9.19844 2.75 10.7888C2.75 12.919 3.59596 14.9621 5.10209 16.4693C6.60821 17.9766 8.65135 18.8248 10.7828 18.8276Z"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.4883 16.491L21.25 21.25"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span style="font-size:17px;margin-left:10px" class="">launch date<i class="caret"></i></span></div><div class="abs card cm " style="left:60px;top:116px;width:360px;height:70px;padding:14px;opacity:0.55;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div><b>Sam</b> <span class="mut" style="font-size:13px">Today</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Homepage copy is approved.</div></div></div><div class="abs card cm " style="left:60px;top:200px;width:360px;height:70px;padding:14px;opacity:0.55;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div><b>Leo</b> <span class="mut" style="font-size:13px">Today</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Slides are in the folder.</div></div></div><div class="abs card cm " style="left:60px;top:284px;width:360px;height:70px;padding:14px;opacity:0.55;"><svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="flex:none;display:block;">
+<g clip-path="url(#clip0_17_517u70)">
+<rect width="512" height="512" fill="url(#paint0_linear_17_517u70)"/>
+<path d="M162.964 165.468C128.506 158.504 118.168 127.166 142.289 116.719C169.855 106.273 207.759 120.201 231.88 134.13C224.988 99.3094 238.771 74.9353 256 74.9353C280.121 74.9353 290.458 102.791 280.121 134.13C311.133 116.719 349.037 106.273 373.157 120.201C393.832 130.648 380.049 155.022 349.037 165.468C404.169 182.878 424.844 231.626 407.615 283.856C396.532 325.64 381.026 360.461 363.108 398.763C351.392 423.137 337.264 437.065 312.454 437.065H305.563C288.678 437.065 281.787 427.315 281.787 411.646C281.787 390.754 270.071 376.13 255.943 376.13C241.816 376.13 230.789 390.754 230.789 411.646C230.789 427.315 223.898 437.065 207.013 437.065H197.71C172.211 437.065 158.083 423.137 146.367 398.763C128.449 360.461 115.355 325.64 104.385 283.856C87.1563 231.626 107.831 182.878 162.964 165.468ZM188.563 219.937C177.925 222.339 168.959 227.959 162.485 236.288C159.246 240.453 155.958 246.961 154.425 252.243C153.543 255.279 153.147 258.518 152.937 264.385C152.702 270.994 152.843 273.299 153.75 277.634C156.785 292.133 165.272 303.711 177.019 309.383C179.779 310.716 183.794 312.21 185.94 312.701C191.009 313.864 199.92 313.885 204.758 312.746C217.762 309.689 227.931 301.576 234.15 289.299C236.101 285.441 238.079 278.525 238.079 275.552C238.079 273.953 237.924 273.713 237.103 274.051C231.869 276.203 224.919 276.99 219.957 275.99C218.117 275.618 215.04 274.58 213.121 273.685C209.596 272.035 204.065 267.198 204.065 265.767C204.065 265.342 206.009 262.48 208.386 259.405C213.886 252.295 214.306 251.71 214.041 251.446C213.92 251.327 209.958 251.024 205.237 250.77C198.107 250.391 196.553 250.154 196.061 249.377C195.64 248.716 195.657 246.961 196.119 243.315C196.622 239.373 197.249 237.236 198.834 234.067C201.16 229.411 204.73 225.588 208.665 223.544C210.123 222.789 211.312 221.991 211.312 221.775C211.312 221.559 209.995 220.981 208.386 220.494C204.248 219.24 193.049 218.924 188.563 219.937ZM310.516 220.125C304.655 221.347 297.842 224.505 292.653 228.398C285.3 233.917 278.629 244.231 276.048 254.071C274.411 260.307 274.029 270.294 275.173 276.784C277.822 291.799 285.889 303.544 297.591 309.421C304.028 312.652 313.362 314.216 321.077 313.352C326.391 312.757 333.169 310.521 337.793 307.837C341.956 305.42 350.532 296.949 352.954 292.857C353.985 291.12 355.456 288.16 356.225 286.276C357.748 282.544 359.615 274.472 359.078 273.939C358.895 273.758 357.145 274.155 355.194 274.827C352.386 275.788 350.356 276.046 345.508 276.06C340.532 276.074 338.744 275.848 336.029 274.859C331.901 273.358 327.376 270.339 325.398 267.773C324.189 266.206 324.013 265.614 324.475 264.646C324.785 263.991 327.083 260.871 329.578 257.713C332.073 254.555 334.02 251.7 333.91 251.366C333.779 250.972 330.805 250.707 325.426 250.606C320.027 250.509 316.867 250.223 316.343 249.795C315.709 249.273 315.612 248.246 315.892 244.98C316.563 237.141 318.628 232.563 323.803 227.441C325.767 225.498 328.496 223.447 329.999 222.785L332.683 221.605L330.929 220.891C328.472 219.892 322.711 219.032 318.745 219.073C316.901 219.091 313.2 219.564 310.516 220.125Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_17_517u70" x1="259.726" y1="7.64712e-06" x2="252.274" y2="512" gradientUnits="userSpaceOnUse">
+<stop stop-color="#C3437E"/>
+<stop offset="0.932692" stop-color="#E09FBD"/>
+</linearGradient>
+<clipPath id="clip0_17_517u70">
+<rect width="512" height="512" rx="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+<div><b>Reporter</b> <span class="mut" style="font-size:13px">Yesterday</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Weekly summary is ready.</div></div></div><div class="abs card cm " style="left:60px;top:368px;width:360px;height:70px;padding:14px;opacity:0.55;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b> <span class="mut" style="font-size:13px">Yesterday</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Thanks, everyone.</div></div></div></div><div class="cap"><time>0.7s</time><span>You search for “launch date”. The current messages step back.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card comp" style="left:44px;top:36px;width:392px;height:56px;"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.7828 18.8276C12.3741 18.8298 13.9302 18.3601 15.2544 17.4781C16.5785 16.596 17.6112 15.3413 18.2216 13.8726C18.832 12.4039 18.9929 10.7872 18.6837 9.2271C18.3746 7.66702 17.6093 6.23364 16.4849 5.10831C15.3604 3.98299 13.9272 3.2163 12.3666 2.90525C10.8061 2.5942 9.18823 2.75277 7.71786 3.3609C6.24748 3.96902 4.99062 4.99937 4.10632 6.32158C3.22202 7.64379 2.75 9.19844 2.75 10.7888C2.75 12.919 3.59596 14.9621 5.10209 16.4693C6.60821 17.9766 8.65135 18.8248 10.7828 18.8276Z"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.4883 16.491L21.25 21.25"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span style="font-size:17px;margin-left:10px" class="">launch date</span></div><div class="abs card cm" style="left:60px;top:112px;width:360px;height:56px;padding:12px;opacity:.6;"><i class="sk" style="width:32px;height:32px;border-radius:50%;margin:0"></i><div style="flex:1"><i class="sk" style="width:38%;height:8px;margin-top:2px"></i><i class="sk" style="width:82%;height:8px;"></i></div></div><div class="abs card cm" style="left:66px;top:178px;width:348px;height:56px;padding:12px;opacity:.6;"><i class="sk" style="width:32px;height:32px;border-radius:50%;margin:0"></i><div style="flex:1"><i class="sk" style="width:38%;height:8px;margin-top:2px"></i><i class="sk" style="width:64%;height:8px;"></i></div></div><div class="abs card cm" style="left:60px;top:244px;width:360px;height:56px;padding:12px;opacity:.6;"><i class="sk" style="width:32px;height:32px;border-radius:50%;margin:0"></i><div style="flex:1"><i class="sk" style="width:38%;height:8px;margin-top:2px"></i><i class="sk" style="width:76%;height:8px;"></i></div></div><div class="abs card cm" style="left:66px;top:310px;width:348px;height:56px;padding:12px;opacity:.6;"><i class="sk" style="width:32px;height:32px;border-radius:50%;margin:0"></i><div style="flex:1"><i class="sk" style="width:38%;height:8px;margin-top:2px"></i><i class="sk" style="width:58%;height:8px;"></i></div></div><div class="abs card cm" style="left:60px;top:376px;width:360px;height:56px;padding:12px;opacity:.6;"><i class="sk" style="width:32px;height:32px;border-radius:50%;margin:0"></i><div style="flex:1"><i class="sk" style="width:38%;height:8px;margin-top:2px"></i><i class="sk" style="width:70%;height:8px;"></i></div></div><div class="abs toast" style="left:184px;top:246px;padding:0 20px;"><b style="font-size:18px">3 weeks back</b></div><svg class="abs mv" style="left:0;top:0" width="480" height="480" viewBox="0 0 480 480"><path d="M30 430 L 30 140" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M30 430 L 30 140" fill="none" stroke="#ff2e93" stroke-width="2.5" stroke-dasharray="7 6" stroke-linecap="round"/><path d="M-11 -7L1 0L-11 7Z" fill="#ff2e93" stroke="#fff" stroke-width="2" stroke-linejoin="round" transform="translate(30 134) rotate(-90)"/></svg></div><div class="cap"><time>1.6s</time><span>The channel rewinds. Messages blur past, with a marker for how far back you are.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card comp" style="left:44px;top:36px;width:392px;height:56px;"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.7828 18.8276C12.3741 18.8298 13.9302 18.3601 15.2544 17.4781C16.5785 16.596 17.6112 15.3413 18.2216 13.8726C18.832 12.4039 18.9929 10.7872 18.6837 9.2271C18.3746 7.66702 17.6093 6.23364 16.4849 5.10831C15.3604 3.98299 13.9272 3.2163 12.3666 2.90525C10.8061 2.5942 9.18823 2.75277 7.71786 3.3609C6.24748 3.96902 4.99062 4.99937 4.10632 6.32158C3.22202 7.64379 2.75 9.19844 2.75 10.7888C2.75 12.919 3.59596 14.9621 5.10209 16.4693C6.60821 17.9766 8.65135 18.8248 10.7828 18.8276Z"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.4883 16.491L21.25 21.25"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span style="font-size:17px;margin-left:10px" class="">launch date</span></div><div class="abs card cm " style="left:60px;top:118px;width:360px;height:70px;padding:14px;opacity:0.7;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#b5cfa0;color:#3a2c22;">L</span><div><b>Leo</b> <span class="mut" style="font-size:13px">Dec 3</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Is the date final?</div></div></div><div class="abs card cm ringv" style="left:44px;top:204px;width:392px;height:82px;padding:14px;opacity:1;"><span class="who" style="width:34px;height:34px;font-size:14px;background:#e9b89a;color:#3a2c22;">M</span><div><b>Maya</b> <span class="mut" style="font-size:13px">Dec 3</span><div style="font-size:15px;margin-top:2px;white-space:nowrap"><span class="hv">Launch date is Friday, Jan 15.</span></div></div></div><div class="abs card cm " style="left:60px;top:302px;width:360px;height:70px;padding:14px;opacity:0.7;"><span class="who" style="width:32px;height:32px;font-size:13px;background:#9db7e0;color:#3a2c22;">S</span><div><b>Sam</b> <span class="mut" style="font-size:13px">Dec 3</span><div style="font-size:15px;margin-top:2px;white-space:nowrap">Booking the venue now.</div></div></div><div class="abs " style="left:320px;top:262px;"><svg style="position:relative;display:block" width="24" height="26" viewBox="0 0 24 26"><path d="M3 2.5v18l5-4.4 3.3 7.2 4.3-2-3.2-7 6.6-.4z" fill="#1a1a1a" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="tag">You</span></div></div><div class="cap"><time>2.8s</time><span>It stops on the message that settled it.</span></div></div><div class="fr"><div class="stage channels"><div class="abs card comp" style="left:44px;top:36px;width:392px;height:56px;"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M10.7828 18.8276C12.3741 18.8298 13.9302 18.3601 15.2544 17.4781C16.5785 16.596 17.6112 15.3413 18.2216 13.8726C18.832 12.4039 18.9929 10.7872 18.6837 9.2271C18.3746 7.66702 17.6093 6.23364 16.4849 5.10831C15.3604 3.98299 13.9272 3.2163 12.3666 2.90525C10.8061 2.5942 9.18823 2.75277 7.71786 3.3609C6.24748 3.96902 4.99062 4.99937 4.10632 6.32158C3.22202 7.64379 2.75 9.19844 2.75 10.7888C2.75 12.919 3.59596 14.9621 5.10209 16.4693C6.60821 17.9766 8.65135 18.8248 10.7828 18.8276Z"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.4883 16.491L21.25 21.25"
+        stroke="#4d4d4d"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><span style="font-size:17px;margin-left:10px" class="">launch date</span></div><div class="abs card pad pop" style="left:44px;top:112px;width:392px;height:330px;"><div class="row" style=""><span class="chip v" style="">Decision</span><span class="mut">Dec 3, 3:20 PM</span></div><div class="t20" style="margin-top:12px;font-size:22px">Launch date is Friday, Jan 15.</div><div class="mut" style="margin-top:6px">Agreed by Maya, Sam and Leo</div><div class="hr"></div><div class="mut" style="font-weight:600">What it was based on</div><div class="fil" style="margin-top:10px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Launch brief.pdf</b></div><div class="fil" style="margin-top:8px"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="">
+      <path
+        d="M20.2211 17.0837V8.97412C20.2251 8.42444 20.1203 7.8794 19.9127 7.3704C19.7052 6.86141 19.3989 6.39852 19.0116 6.00842C18.6244 5.61831 18.1637 5.3087 17.6562 5.09743C17.1488 4.88615 16.6045 4.77739 16.0548 4.7774H7.94522C6.84025 4.7774 5.78053 5.21635 4.9992 5.99769C4.21787 6.77902 3.77892 7.83873 3.77892 8.94371V17.0533C3.77491 17.603 3.87971 18.148 4.08729 18.657C4.29487 19.166 4.60112 19.6289 4.9884 20.019C5.37567 20.4091 5.83632 20.7187 6.34379 20.93C6.85126 21.1413 7.39553 21.25 7.94522 21.25H16.0548C17.1598 21.25 18.2195 20.8111 19.0008 20.0297C19.7822 19.2484 20.2211 18.1887 20.2211 17.0837Z"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M16.0548 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.94519 6.80479V2.75"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 10.8596H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.43835 15.9281H16.5616"
+        stroke="#7650c9"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </svg><b style="font-size:14px">Venue confirmation.pdf</b></div><div class="rep" style="margin:16px 0 0"><span class="who" style="width:24px;height:24px;font-size:10px;background:#b5cfa0;color:#3a2c22;">L</span><span class="who" style="width:24px;height:24px;font-size:10px;background:#e9b89a;color:#3a2c22;">M</span><span class="who" style="width:24px;height:24px;font-size:10px;background:#9db7e0;color:#3a2c22;">S</span><b style="color:#5a34a6;font-size:15px">Open the conversation</b></div></div></div><div class="cap"><time>4.0s</time><span>The message opens up: who agreed, which files, and the way back in. Hold 2 s.</span></div></div></div></section></body></html>

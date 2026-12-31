@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CalendlyCmsProductPage } from "@/components/calendly-product-adapters";
 import { JsonLd } from "@/components/json-ld";
 import { PlatformProductPage } from "@/components/platform-product-page";
+import { ProductOverviewPage } from "@/components/product-overview/product-overview-page";
 import { ProductPage } from "@/components/product-page";
 import { siteConfig } from "@/config/site";
-import { getProductDesign } from "@/content/product-design-rotation";
+import { getProductOverview } from "@/content/product-overviews";
 import { createPageMetadata } from "@/lib/metadata";
 import { getProductPage, getProductSlugs } from "@/lib/product-pages";
 
@@ -15,9 +15,7 @@ type ProductRouteProps = {
 
 export async function generateStaticParams() {
   const slugs = await getProductSlugs();
-  return slugs
-    .filter((slug) => slug !== "ai-agents")
-    .map((slug) => ({ slug }));
+  return slugs.filter((slug) => slug !== "ai-agents").map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -60,6 +58,7 @@ export default async function ProductRoute({ params }: ProductRouteProps) {
 
   if (!product) notFound();
 
+  const overview = getProductOverview(`/products/${product.slug}`);
   const canonical = new URL(
     `/products/${product.slug}`,
     siteConfig.marketingOrigin,
@@ -98,8 +97,8 @@ export default async function ProductRoute({ params }: ProductRouteProps) {
       />
       {product.slug === "platform" ? (
         <PlatformProductPage />
-      ) : getProductDesign(`/products/${product.slug}`) ? (
-        <CalendlyCmsProductPage product={product} />
+      ) : overview ? (
+        <ProductOverviewPage page={overview} />
       ) : (
         <ProductPage product={product} />
       )}

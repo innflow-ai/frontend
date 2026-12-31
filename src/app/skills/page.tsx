@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import { CalendlyProductPage } from "@/components/calendly-product-page";
+import { ProductOverviewPage } from "@/components/product-overview/product-overview-page";
 import { SkillsLibrary } from "@/components/skills-library";
-import { getProductFaqs } from "@/content/product-faqs";
-import { getPageFaqs } from "@/lib/faqs";
+import { agentSkillsOverview } from "@/content/product-overviews/agent-skills";
 import { createPageMetadata } from "@/lib/metadata";
 import { getSkillCategories, getSkills } from "@/lib/skills";
 import styles from "./page.module.css";
@@ -21,36 +20,18 @@ export default async function SkillsIndexPage() {
     getSkills(),
     getSkillCategories(),
   ]);
-  const { items: faqs, heading: faqHeading } = await getPageFaqs(
-    "/skills",
-    getProductFaqs("skills"),
-  );
 
   return (
-    <CalendlyProductPage
-      content={{
-        path: "/skills",
-        name: "Agent Skills",
-        title: "Start with a skill. Make it your own.",
-        description:
-          "Find a starting point for the work your team repeats. Explore skills for communication, finance, marketing, and operations, then adapt the tools and review steps to your process.",
-        faqs,
-        faqDescription:
-          "What a skill is, how review works, and how skills use the systems you already run.",
-        faqHeading: faqHeading || "Questions about agent skills.",
-      }}
-    >
-      <section className={styles.listing}>
-        <div className="shell">
-          {skills.length === 0 ? (
-            <div className={styles.empty}>
-              <p>No skills yet. The agent skills library is on the way.</p>
-            </div>
-          ) : (
-            <SkillsLibrary skills={skills} categories={categories} />
-          )}
-        </div>
-      </section>
-    </CalendlyProductPage>
+    <ProductOverviewPage page={agentSkillsOverview}>
+      <div className={styles.library}>
+        {skills.length === 0 ? (
+          <div className={styles.empty}>
+            <p>No skills yet. The agent skills library is on the way.</p>
+          </div>
+        ) : (
+          <SkillsLibrary skills={skills} categories={categories} />
+        )}
+      </div>
+    </ProductOverviewPage>
   );
 }

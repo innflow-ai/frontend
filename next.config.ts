@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+import { retiredBlogPosts } from "./src/config/retired-blog-posts";
 import { siteConfig } from "./src/config/site";
 
 const nextConfig: NextConfig = {
@@ -336,7 +337,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/chatgpt-pro-vs-free-key-differences",
-        destination: "/blog/chatgpt-pro-vs-free-key-differences-explained",
+        destination: "/blog",
         statusCode: 301,
       },
       {
@@ -344,6 +345,11 @@ const nextConfig: NextConfig = {
         destination: "/blog/the-enterprise-no-code-ai-future",
         statusCode: 301,
       },
+      ...Object.entries(retiredBlogPosts).map(([slug, destination]) => ({
+        source: `/blog/${slug}`,
+        destination,
+        statusCode: 301 as const,
+      })),
       {
         source: "/agent-skills",
         destination: "/skills",

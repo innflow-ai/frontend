@@ -1,0 +1,110 @@
+/**
+ * Blog posts retired on 2026-12-31, mapped to the page that replaces each one.
+ * Posts without a close replacement go to the blog index.
+ */
+export const retiredBlogPosts: Record<string, string> = {
+  "10-workflow-automation-myths-holding-you-back":
+    "/blog/busting-the-top-ai-workflow-myths",
+  "3-ways-ai-agents-outperform-traditional-automation-its-not-even-close":
+    "/blog/when-to-use-ai-agents-versus-automation",
+  "5-ai-workflow-myths-busting-small-business-growth":
+    "/blog/busting-the-top-ai-workflow-myths",
+  "5-ai-workflow-tactics-to-cut-task-time-in-half":
+    "/blog/5-ai-workflows-to-reclaim-20-hoursweek",
+  "5-automation-strategies-for-agencies-to-scale-revenue-300":
+    "/blog/ai-workflow-automation-the-complete-guide-for-2026",
+  "5-best-ai-automation-tools-for-teams-in-2026":
+    "/blog/the-8-best-ai-automation-tools-in-2026",
+  "5-ways-to-level-up-workflow-automation-with-ai-orchestration":
+    "/blog/why-orchestration-is-key-to-supercharging-ai-agents",
+  "7-ai-workflow-automations-revolutionizing-financial-services":
+    "/blog/ai-agents-in-finance-real-savings-uncovered",
+  "7-tools-for-saas-automation-stack-success":
+    "/blog/the-8-best-ai-automation-tools-in-2026",
+  "ai-agents-at-work-3-stories-of-customer-success":
+    "/blog/3-surprising-ways-ai-agents-are-transforming-customer-success",
+  "ai-agents-in-finance-real-savings-today":
+    "/blog/ai-agents-in-finance-real-savings-uncovered",
+  "ai-agents-vs-automation-the-future-of-workflows":
+    "/blog/when-to-use-ai-agents-versus-automation",
+  "ai-agents-why-theyre-your-next-secret-weapon":
+    "/blog/ai-agents-for-business-automation",
+  "ai-automation-in-remote-work-5-challenges-solved":
+    "/blog/ai-automation-in-remote-work-challenges-solutions",
+  "ai-powered-remote-collaboration-tools":
+    "/blog/boost-remote-work-with-ai-powered-tools",
+  "ai-tools-for-business-processes-in-2026":
+    "/blog/the-8-best-ai-automation-tools-in-2026",
+  "ai-workflow-automation-evolution-unveiled":
+    "/blog/ai-workflow-automation-the-complete-guide-for-2026",
+  "ai-workflow-automation-navigating-chaos":
+    "/blog/ai-workflow-automation-the-next-frontier",
+  "ai-workflow-automation-security-challenges":
+    "/blog/10-best-practices-for-ai-workflow-security",
+  "automate-data-migration-efficiently":
+    "/blog/revolutionizing-data-migration-with-autonomous-ai-agents",
+  "best-locations-to-invest-in-real-estate-rentals":
+    "/blog/best-places-to-buy-rental-property",
+  "beyond-apis-ai-agents-redefining-data-flow":
+    "/blog/ai-integration-for-multiple-systems",
+  "boost-efficiency-40-optimize-workflow-with-ai-powered-agents":
+    "/blog/ai-workflow-automation-the-complete-guide-for-2026",
+  "boost-remote-work-productivity-with-ai-automation":
+    "/blog/boost-remote-work-with-ai-powered-tools",
+  "bust-7-ai-integration-myths-costing-you-50k-per-year":
+    "/blog/busting-the-top-ai-workflow-myths",
+  "chatgpt-pro-vs-free-key-differences-explained": "/blog",
+  "claude-vs-chatgpt-a-business-automation-guide":
+    "/blog/openai-vs-anthropic-ai-platform",
+  "connect-10-tools-without-code-easily":
+    "/blog/ai-integration-for-multiple-systems",
+  "discover-7-ai-tools-that-will-revolutionize-your-business-today":
+    "/blog/the-8-best-ai-automation-tools-in-2026",
+  "from-ai-agents-to-enterprise-budgets-20-vcs-share-their-predictions":
+    "/blog",
+  "future-of-no-code-workflow-automation":
+    "/blog/the-enterprise-no-code-ai-future",
+  "how-ai-integrations-boost-roi-effectively":
+    "/blog/ai-integrations-boost-roi-why-most-fail-and-how-to-fix",
+  "investors-spill-what-they-aren-t-looking-for-anymore-in-ai-saas": "/blog",
+  "jensen-huang-reinstated-nvidia-ceo": "/blog",
+  "master-ai-driven-crm-automation-close-30-more-deals":
+    "/blog/automate-lead-routing-in-4-clicks",
+  "maximize-efficiency-with-ai-productivity-tools":
+    "/blog/ai-productivity-tools-that-truly-save-time",
+  "monday-com-lays-off-hundreds-to-focus-on-ai": "/blog",
+  "multi-platform-integration-ai-guide":
+    "/blog/ai-integration-for-multiple-systems",
+  "n8n-vs-innflow-a-detailed-comparison-of-self-hosted-and-cloud-automation-solutio":
+    "/blog/innflow-vs-n8n",
+  "n8n-vs-innflow-why-teams-switch": "/blog/innflow-vs-n8n",
+  "openai-vs-perplexity-automation-insights":
+    "/blog/openai-vs-anthropic-ai-platform",
+  "property-management-case-study-20-hours-saved":
+    "/blog/top-10-property-management-workflows",
+  "shopify-automation-with-innflowai-six-workflows": "/blog",
+  "streamline-with-multi-app-integration-automation":
+    "/blog/ai-integration-for-multiple-systems",
+  "the-5-leading-platforms-for-ai-agent-evals-in-2026":
+    "/blog/the-5-best-ai-evaluation-platforms-in-2026",
+  "the-future-of-workflow-how-ai-agents-are-transforming-business-ops":
+    "/blog/how-ai-agents-change-everyday-business-operations",
+  "top-10-ai-tools-transforming-workflow-automation-in-2026":
+    "/blog/the-8-best-ai-automation-tools-in-2026",
+  "top-5-ai-chatbots-2026-transform-customer-service-today":
+    "/blog/ai-chatbots-reshaping-workflow-automation",
+  "top-7-ai-workflow-hacks-from-2026-that-increase-roi":
+    "/blog/automate-lead-routing-in-4-clicks",
+  "transform-customer-support-with-ai-cut-response-time-by-80":
+    "/blog/ai-customer-support-strategy-5-effective-playbooks",
+  "transforming-customer-service-with-real-time-ai-data":
+    "/blog/accelerating-customer-service-with-real-time-ai-data",
+  "transitioning-to-automated-workflows-top-7-tasks":
+    "/blog/maximize-efficiency-transitioning-to-automated-workflows",
+  "unlock-ai-in-workflow-no-code-revolution-for-ops-teams":
+    "/blog/ai-workflow-automation-the-complete-guide-for-2026",
+  "unlock-ai-orchestration-automate-90-of-manual-work":
+    "/blog/why-orchestration-is-key-to-supercharging-ai-agents",
+  "why-ai-integration-is-your-secret-weapon-for-2026-success":
+    "/blog/ai-integrations-boost-roi-why-most-fail-and-how-to-fix",
+};

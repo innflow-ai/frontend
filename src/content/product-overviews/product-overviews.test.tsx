@@ -1,12 +1,13 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ProductOverviewPage } from "@/components/product-overview/product-overview-page";
+import { getPageFaqs } from "@/lib/faqs";
 import { getProductOverview, productOverviews } from "./index";
 
 vi.mock("@/lib/faqs", () => ({
-  getPageFaqs: async (_path: string, fallback: unknown) => ({
+  getPageFaqs: vi.fn(async (_path: string, fallback: unknown) => ({
     items: fallback,
-  }),
+  })),
 }));
 
 afterEach(cleanup);
@@ -54,4 +55,16 @@ describe("product overview pages", () => {
       expect(container).not.toHaveTextContent(/Northwind|Coming soon/i);
     },
   );
+
+  it("uses the FAQ heading set in the CMS", async () => {
+    vi.mocked(getPageFaqs).mockResolvedValueOnce({
+      heading: "Asked by our customers",
+      items: [{ id: "one", question: "Is it live?", answer: "Yes." }],
+    });
+    const page = productOverviews[0] as (typeof productOverviews)[number];
+    render(await ProductOverviewPage({ page }));
+    expect(
+      screen.getByRole("heading", { name: "Asked by our customers" }),
+    ).toBeInTheDocument();
+  });
 });

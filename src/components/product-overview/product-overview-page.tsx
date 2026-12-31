@@ -234,7 +234,11 @@ export async function ProductOverviewPage({
         </ol>
       </section>
       <section className={styles.section} aria-labelledby="faq">
-        <Heading id="faq" parts={["Questions", page.faqTopic]} />
+        {faqs.heading ? (
+          <h2 id="faq">{faqs.heading}</h2>
+        ) : (
+          <Heading id="faq" parts={["Questions", page.faqTopic]} />
+        )}
         <div className={styles.faq}>
           {faqs.items.map((faq, index) => (
             <details key={faq.question} open={index === 0}>

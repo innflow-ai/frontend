@@ -24,19 +24,31 @@ Done means, for each loop you build:
 - Never skip, disable or delete a test to get a green run. If an existing test encodes the old animation (for example it asserts on old text), update the assertion to the new content and say so in the pull request.
 - If something here conflicts with what you find in the code, trust the code, say what differed, and carry on with the closest reading. If a decision listed under "Open questions" blocks you, stop and ask Julian. Do not guess.
 
+## Lessons from the live site review (2026-12-31)
+
+A review of the animations now on innflow.ai found faults that the new loops must not repeat. Each is a pass or fail check on every loop you build:
+
+- **The square is never empty.** The old Flows and Channels scenes go blank for one to two seconds at every loop restart, and one Computer scene shows an empty frame. Each loop below has a "Loop restart" line. Cards stay mounted and only their contents change. Check this by sampling screenshots every 100 ms across two full loops, including the restart.
+- **A cursor never covers a label.** On the live site a cursor icon sits on top of the word "Approve". A pressing cursor's tip rests on the lower edge or the end of its target, so the label stays readable through the press.
+- **Steps have names and icons, never 1, 2, 3.** The live Trigger scene numbers its steps, which `AGENTS.md` forbids.
+- **Artwork fills the square.** The old scenes sit in the top of the box with the lower half empty. Use the full 480 by 480 layout from the frames.
+- **Labels stay on one line and aligned.** The live "Follow-up thread" label is broken across another name. Check every label at desktop and at 342 px mobile stage width.
+
 ## Where everything is
 
 Storyboards, in Julian's Figma file "HP_ANI" (`https://www.figma.com/design/MceXVXD2xs047AOeIbcKhz`). You do not need Figma access, because every board is exported into this folder:
 
 | Section | Current storyboard to build from | Image | Frame source (HTML and CSS) | Figma node |
 |---|---|---|---|---|
-| Flows | "Flows, rebuilt (light, detailed bottom panel)" | `storyboards/flows-rebuilt.jpg` | `frames/flows-rebuilt.html` | `9:2` |
-| Bot mode | "Bot mode, screen recording direction" (Julian's preferred direction, blocked on open questions) | `storyboards/bot-screen-recording.jpg` | `frames/bot-screen-recording.html` | `5:2` |
-| Bot mode, fallback | "Bot mode" five separate loops | `storyboards/bot-five-loops.jpg` | `frames/bot-five-loops.html` | `3:65` |
-| Channels | "Channels" | `storyboards/channels.jpg` | `frames/channels.html` | `3:3247` |
-| Computer | "Computer" | `storyboards/computer.jpg` | `frames/computer.html` | `3:4586` |
+| Flows | "Flows (updated Dec 31, Trigger redone)" | `storyboards/flows-rebuilt.jpg` | `frames/flows-rebuilt.html` | `34:2` |
+| Bot mode | "Bot mode, screen recording direction (updated Dec 31)" (Julian's preferred direction, blocked on open questions) | `storyboards/bot-screen-recording.jpg` | `frames/bot-screen-recording.html` | `34:2194` |
+| Bot mode, fallback | "Bot mode (updated Dec 31)" five separate loops | `storyboards/bot-five-loops.jpg` | `frames/bot-five-loops.html` | `31:2194` |
+| Channels | "Channels (updated Dec 31)" | `storyboards/channels.jpg` | `frames/channels.html` | `31:5093` |
+| Computer | "Computer (updated Dec 31)" | `storyboards/computer.jpg` | `frames/computer.html` | `34:3237` |
 
-Older boards in the same Figma file are superseded and must not be built: the first "Flows" board (`3:1876`), "Flows, second direction (light, first pass)" (`7:2`) and "Flows, second direction (dark, earlier)" (`5:1030`).
+Every board in the Figma file whose name starts with "Earlier:" is superseded and must not be built. That includes the pre-review versions of all five boards and the three older Flows directions.
+
+The boards were revised on 2026-12-31 after a review of the live homepage. The Flows Trigger loop was redrawn from scratch (a demo request form starts a lead follow-up flow), and the rules under "Lessons from the live site review" below were applied to every board.
 
 How to use the references:
 
@@ -55,7 +67,7 @@ Current code, all under `src/app/preview/scroll-showcase/`:
 - Tests beside these files (`*.test.tsx`) cover routing and content.
 - Background reading: `docs/HOMEPAGE_ANIMATION_FIXES.md`, `docs/HOMEPAGE_RIVE_ANIMATIONS.md`, `docs/design-tokens/innflow-brand/BRAND-GUIDELINES.md`, `docs/CLAIM_VERIFICATION_MATRIX.md`. The Lottie and Rive files under `public/brand/homepage/` are mostly unused legacy.
 
-Verify this map against the code before you rely on it. It was checked on 2026-12-30 against `main` at `7feb9a6`.
+Verify this map against the code before you rely on it. It was checked on 2026-12-30 against `main` at `7feb9a6`, and `main` had no animation changes as of 2026-12-31.
 
 ## Open questions (Julian has not answered these)
 
@@ -98,7 +110,7 @@ Layout: build each scene at the storyboard's 480 by 480 design size and scale it
 - One thing moves at a time. Finish a move before the next starts, except where a row says items follow each other at a short stagger.
 - Moves take 400 to 600 ms with a soft landing (ease out, slight overshoot only where a frame says "pops" or "bounce"). Small state changes such as a tick or a color change take about 150 ms.
 - Things turn into other things. A row of numbers folds into a report, a phrase drops down and becomes a step. Avoid plain fade-in where the storyboard describes a transformation.
-- Every loop holds on its result for the time given in its last frame (at least 1.5 s), then settles back into the first frame so the loop has no visible cut. Reset in reverse order of arrival, quickly (about 400 ms total).
+- Every loop holds on its result for the time given in its last frame (at least 1.5 s), then settles back into the first frame so the loop has no visible cut. Follow the loop's "Loop restart" line: contents change in place over 400 to 500 ms and no card unmounts, so there is never a blank frame.
 - Text that "types" appears word by word, with a caret while typing.
 - Spinners rotate while a step is active and become a green tick when it finishes.
 - Use transforms and opacity for movement. Keep re-renders to the marks in `useCycleTime`, as the existing scenes do.
@@ -131,12 +143,13 @@ Times are when each storyboard frame is reached. Between frames, animate from on
 
 - Story number in `homepage-storyboards.json`: 7
 - Loop length: 8 s. Reduced-motion still: last frame.
+- Loop restart: The strip slides back a week while the finished report dims into last week's report, 500 ms. The panel is never empty.
 - Idea: The calendar only starts things. The bottom panel is the show: three sources fill in, pick up their change from last week, then fold into a written report with a file.
 - Proposed copy (gated, see "Copy"): **It already knows what Monday means** Set the rhythm once. Every Monday the numbers are collected, compared and written up before you sit down.
 
 | Time | What happens |
 |---|---|
-| 0.0s | The week sits quiet. The lower panel is an empty outline, waiting for Monday. |
+| 0.0s | The week sits quiet. The panel holds last week's report, dimmed, until Monday. |
 | 1.0s | Monday fills in. The panel opens and three sources appear one under another, each still loading. |
 | 2.4s | Numbers count up into each row. A change badge slides in beside it and the row ticks. The rows run top to bottom, 200 ms apart. |
 | 4.2s | The rows fold into a report: the bars grow from the baseline and the summary types out word by word. |
@@ -145,30 +158,32 @@ Times are when each storyboard frame is reached. Between frames, animate from on
 ### Trigger
 
 - Story number in `homepage-storyboards.json`: 8
-- Loop length: 8.5 s. Reduced-motion still: last frame.
-- Idea: The event card only fires the starting gun. The bottom panel shows the thinking: three checks tick, then the email writes itself in the same panel.
-- Proposed copy (gated, see "Copy"): **Something happens. Innflow is already on it.** A shopper walks away from a full cart. Before you have noticed, the checks are done and the email is written.
-- CLAIM TO CONFIRM: Shopify is a stand-in here. Please confirm which apps can trigger a flow today, so we only show real ones.
+- Loop length: 9 s. Reduced-motion still: last frame.
+- Loop restart: The post fades down into the dimmed last-run card while the rail greys out in place, 500 ms. Both cards stay on screen the whole time.
+- Idea: The top card is a trigger that listens, fires once and goes back to listening. The bottom panel never empties: a three-part rail shows where the flow is, and the space under it shows the actual work for that part.
+- Proposed copy (gated, see "Copy"): **A request lands. The follow-up is already done.** Someone asks for a demo. Before you open your inbox, Innflow has read the request, looked up the company and briefed the right person.
+- CLAIM TO CONFIRM: This shows a website form starting a flow, a company lookup, and a post to a channel. Please confirm all three work today, or tell me which trigger to show instead.
 
 | Time | What happens |
 |---|---|
-| 0.0s | Checkout abandoned drops in with a red pulse. The lower panel is still an empty outline. |
-| 1.0s | The panel opens with three checks. The first ticks at once and shows the cart value. The second is spinning. |
-| 2.6s | All three tick and the header turns to Eligible. The checklist slides up to make room and a draft starts with the recipient. |
-| 4.4s | The checks collapse away. The subject lands, then the message types out with the two cart items under it. |
-| 6.4s | The draft settles into a saved chip with Send and Edit below it. Your cursor rests near Send. Hold 1.8 s. |
+| 0.0s | The form trigger is listening. The panel shows the flow at rest with the last run dimmed, so the square is full from the first frame. |
+| 1.0s | A request arrives. The top card rings blue and names who sent it. Read lights up and the two facts that matter are marked in the message, then lift out as chips. |
+| 2.8s | Read ticks. Look up takes over and the company rows fill in one by one, 250 ms apart. The last is still loading. |
+| 4.8s | Brief takes over. The summary types out from the facts above and the owner appears under it. |
+| 6.6s | All three tick and the brief posts to the sales channel with the owner tagged. Up top the trigger goes back to listening and counts the run. Hold 1.8 s. |
 
 ### Advanced automation
 
 - Story number in `homepage-storyboards.json`: 9
 - Loop length: 9 s. Reduced-motion still: last frame.
+- Loop restart: The ticks clear and the steps fade to outlines in place while the sentence retypes, 500 ms. The panel is never empty.
 - Idea: Each phrase in the sentence takes a color and drops into the bottom panel as a step in the same color. Then the finished flow runs once, top to bottom.
 - Proposed copy (gated, see "Copy"): **Say the rule. Watch it become a flow.** Describe what you want in one sentence. Innflow turns each part of it into a step you can see, then runs it.
 - CLAIM TO CONFIRM: Please confirm that a plain sentence can build a multi-step flow like this in the product today.
 
 | Time | What happens |
 |---|---|
-| 0.0s | You type the rule. The caret is still moving and the lower panel is empty. |
+| 0.0s | You type the rule. The caret is still moving and the panel shows three step outlines waiting. |
 | 1.6s | The first phrase takes a color and falls into the panel as the first step. Detect changes follows on its own, because a rule needs a check. |
 | 3.2s | The other two phrases color in and land as steps three and four. Each new step pushes a connector line out before it. |
 | 5.0s | The flow runs. Steps tick from the top, and the compare step opens to show the two prices side by side. |
@@ -178,6 +193,7 @@ Times are when each storyboard frame is reached. Between frames, animate from on
 
 - Story number in `homepage-storyboards.json`: 10
 - Loop length: 8 s. Reduced-motion still: last frame.
+- Loop restart: The ticks clear from the bottom up and the top card turns back to Approval needed, 500 ms. Nothing leaves the screen.
 - Idea: The bottom panel runs until it reaches the approval step and visibly stops there. The top card is where Maya says yes, and the panel picks up from the exact step it paused on.
 - Proposed copy (gated, see "Copy"): **One yes moves everything** The flow does the groundwork, then stops where a person should decide. One click and it finishes the job.
 
@@ -187,7 +203,7 @@ Times are when each storyboard frame is reached. Between frames, animate from on
 | 1.4s | It reaches the approval step and stops. The panel gets an amber outline, a pause mark, and the header says who it is waiting for. |
 | 3.0s | Maya moves to Approve and clicks. Nothing in the panel has moved in the meantime. |
 | 4.4s | The top card turns to Approved and the pulse travels down. The amber outline drops and the send step counts up. |
-| 6.2s | All 38 are sent and every step is ticked. Hold 1.6 s, then the ticks clear from the bottom up. |
+| 6.2s | All 38 are sent and every step is ticked. Hold 1.6 s. |
 
 ## Bot mode, screen recording film (reference: `storyboards/bot-screen-recording.jpg`, `frames/bot-screen-recording.html`)
 
@@ -214,6 +230,7 @@ Proposed section heading: **Give your team superpowers. Agents that work the way
 
 - Story number in `homepage-storyboards.json`: 2
 - Loop length: 6.5 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: Access is something you hand over. Drag sources to the agent; the one it doesn’t need gets turned away.
 - Proposed copy (gated, see "Copy"): **Hand over the keys. Just the right ones.** Connect your CRM, your files and your tools, and your agent gets to work with everything it needs and nothing it doesn’t.
 
@@ -229,6 +246,7 @@ Proposed section heading: **Give your team superpowers. Agents that work the way
 
 - Story number in `homepage-storyboards.json`: 1
 - Loop length: 7 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: The brief never leaves the top of the screen, and a chat message visibly edits it.
 - Proposed copy (gated, see "Copy"): **Change your mind mid-flight** Say it once, in plain words. Your agent rewrites the brief and carries on, so the work keeps up with your thinking.
 
@@ -244,6 +262,7 @@ Proposed section heading: **Give your team superpowers. Agents that work the way
 
 - Story number in `homepage-storyboards.json`: 4
 - Loop length: 7.5 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: The report builds itself out of its sources, so the gap is obvious before anyone asks.
 - Proposed copy (gated, see "Copy"): **Watch the work build itself** See scattered sources become a finished report in front of you. If something’s missing, you’ll know before it matters.
 
@@ -259,6 +278,7 @@ Proposed section heading: **Give your team superpowers. Agents that work the way
 
 - Story number in `homepage-storyboards.json`: 5
 - Loop length: 8 s. Reduced-motion still: fourth frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: The agent hits a blank in the sentence and stops there. Your answer drops into the blank.
 - Proposed copy (gated, see "Copy"): **You make the call. It does the rest.** Your agent carries the job and comes to you for the decisions that deserve you. One tap and it’s moving again.
 
@@ -274,6 +294,7 @@ Proposed section heading: **Give your team superpowers. Agents that work the way
 
 - Story number in `homepage-storyboards.json`: 6
 - Loop length: 8 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: Every sentence can show where it came from. Point at a line and its source slides out.
 - Proposed copy (gated, see "Copy"): **Finished work, with proof** Open a draft that’s ready to go, with its sources right beside it. Leave one comment and watch it get sharper.
 - CLAIM TO CONFIRM: Shows a source for each sentence. Confirm the product can link sources that closely.
@@ -294,6 +315,7 @@ Proposed section heading: **One conversation. People and agents, building togeth
 
 - Story number in `homepage-storyboards.json`: 11
 - Loop length: 7 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: You name it, and the room fills up: people, agents, then the brief.
 - Proposed copy (gated, see "Copy"): **Open a channel. Get a whole team.** Name the project and everyone’s in the room: your teammates, your agents and the brief that drives them.
 
@@ -309,6 +331,7 @@ Proposed section heading: **One conversation. People and agents, building togeth
 
 - Story number in `homepage-storyboards.json`: 12
 - Loop length: 7.5 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: Type @ and the agent physically jumps out of the menu and into the conversation.
 - Proposed copy (gated, see "Copy"): **Genius is one @ away** Mention an agent beside a question or a file. It joins the thread, does the reading and comes back with answers.
 - CLAIM TO CONFIRM: Shows page numbers in the answer. Confirm agents cite pages.
@@ -325,6 +348,7 @@ Proposed section heading: **One conversation. People and agents, building togeth
 
 - Story number in `homepage-storyboards.json`: 13
 - Loop length: 8 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: The channel slides over to make room for a thread, keeps moving, then folds the answer back in.
 - Proposed copy (gated, see "Copy"): **Go deep. Keep the momentum.** Chase the details in a thread while the project races ahead. The answer finds its way back to everyone.
 - CLAIM TO CONFIRM: Shows an agent posting the thread’s answer to the channel. Confirm it does this.
@@ -341,6 +365,7 @@ Proposed section heading: **One conversation. People and agents, building togeth
 
 - Story number in `homepage-storyboards.json`: 14
 - Loop length: 7 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: Searching rewinds the channel. Weeks blur past and it stops on the exact message.
 - Proposed copy (gated, see "Copy"): **Your team’s memory, on demand** Search once and land on the moment everyone agreed, with the files and the people behind it.
 - CLAIM TO CONFIRM: Shows a “Decision” label on a message. Confirm this exists.
@@ -361,6 +386,7 @@ Proposed section heading: **Give your agent a computer. Take back your day.** (t
 
 - Story number in `homepage-storyboards.json`: 15
 - Loop length: 8 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: Every click you make drops into a strip of steps below. Then the agent plays the strip back.
 - Proposed copy (gated, see "Copy"): **Show it once. Hand it off for good.** Walk through a browser task one time. Your agent picks up the steps and takes it from there.
 - CLAIM TO CONFIRM: “For good” promises it repeats the task reliably. Confirm you’re comfortable with that.
@@ -377,6 +403,7 @@ Proposed section heading: **Give your agent a computer. Take back your day.** (t
 
 - Story number in `homepage-storyboards.json`: 16
 - Loop length: 7.5 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: A crowded list narrows to one row, and the one detail you wanted lifts out of the page.
 - Proposed copy (gated, see "Copy"): **Straight to the needle in the haystack** A site full of records, one question. Your agent goes to the right page and brings back exactly what you asked for.
 
@@ -392,6 +419,7 @@ Proposed section heading: **Give your agent a computer. Take back your day.** (t
 
 - Story number in `homepage-storyboards.json`: 17
 - Loop length: 8 s. Reduced-motion still: third frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: Values fly into place quickly, then everything stops dead in front of Submit.
 - Proposed copy (gated, see "Copy"): **It does the typing. You take the bow.** Your agent fills in every field you gave it, then stops cold before Submit. Nothing goes out until you say so.
 
@@ -407,6 +435,7 @@ Proposed section heading: **Give your agent a computer. Take back your day.** (t
 
 - Story number in `homepage-storyboards.json`: 18
 - Loop length: 8 s. Reduced-motion still: last frame.
+- Loop restart: The last frame crossfades into the first over 400 ms. Cards stay where they are and only their contents change, so the square is never empty.
 - Idea: The file opens and gets checked cell by cell, so the one gap stands out.
 - Proposed copy (gated, see "Copy"): **Catch the gap before it costs you** Your agent goes through the results and points you to the one thing that needs a human.
 - CLAIM TO CONFIRM: Shows an automatic check of each cell. Confirm the product checks exports this way.

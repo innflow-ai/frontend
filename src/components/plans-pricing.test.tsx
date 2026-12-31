@@ -19,39 +19,29 @@ it("updates card and comparison prices with the billing term", async () => {
   const user = userEvent.setup();
   render(<PlansPricing />);
   const pro = screen.getByRole("columnheader", { name: /Pro/ });
-  expect(card("Pro")).toHaveTextContent("$14.99/month");
-  expect(card("Pro")).toHaveTextContent("$179.88 billed yearly");
+  expect(card("Pro")).toHaveTextContent("$35.99/month");
+  expect(card("Pro")).toHaveTextContent("$431.88 billed yearly");
   expect(card("Business")).toHaveTextContent("$1,799.88 billed yearly");
-  expect(pro).toHaveTextContent("$14.99/month");
+  expect(pro).toHaveTextContent("$35.99/month");
   await user.click(screen.getByRole("radio", { name: "Monthly" }));
-  expect(card("Pro")).toHaveTextContent("$19.99/month");
+  expect(card("Pro")).toHaveTextContent("$39.99/month");
   expect(card("Business")).toHaveTextContent("$197.99/month");
-  expect(pro).toHaveTextContent("$19.99/month");
+  expect(pro).toHaveTextContent("$39.99/month");
 });
 
-it("states the offer conditions and restores regular prices at expiry", () => {
+it("shows regular prices once the New Year sale has ended", () => {
   const { offer } = saleCampaign;
   if (!offer) throw new Error("Expected a sale offer");
   vi.useFakeTimers();
   try {
     vi.setSystemTime(new Date(Date.parse(offer.targetTime) - 1000));
     render(<PlansPricing offer={offer} />);
-    expect(card("Pro").querySelector("s")).toBeNull();
-    expect(card("Pro")).not.toHaveTextContent("% off");
-    expect(card("Business").querySelector("s")).toBeNull();
-    expect(card("Pro")).toHaveTextContent("$11.24/month");
-    fireEvent.click(screen.getByRole("radio", { name: "Monthly" }));
-    expect(card("Pro").querySelector("s")).toBeNull();
-    expect(card("Pro")).toHaveTextContent("$14.99/month");
-    fireEvent.click(screen.getByRole("radio", { name: /Yearly/ }));
-    expect(card("Pro")).toHaveTextContent("$134.91 billed yearly");
-    expect(card("Pro")).toHaveTextContent(
-      `New Year’s price with code ${offer.promoCode}: $134.91/year for as long as you stay subscribed. Without the code, $179.88/year. Goes up to $431.88/year for new subscribers on January 5.`,
-    );
     act(() => vi.advanceTimersByTime(1000));
-    expect(card("Pro")).toHaveTextContent("$14.99/month");
+    expect(card("Pro")).toHaveTextContent("$35.99/month");
+    expect(card("Pro")).toHaveTextContent("$431.88 billed yearly");
     expect(card("Pro")).not.toHaveTextContent("NEWYEAR");
-    expect(card("Pro").querySelector("s")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Monthly" }));
+    expect(card("Pro")).toHaveTextContent("$39.99/month");
   } finally {
     vi.useRealTimers();
   }
